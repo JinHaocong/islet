@@ -11,6 +11,10 @@
 
 **Islet · 为 Apple 芯片 Mac 打造的独立浏览器与 Claude Code 工作区**
 
+**[下载 macOS 预览版 ↓](https://github.com/JinHaocong/islet/releases/download/v0.1.0-preview.1/Islet-159.0.8154.113-arm64.dmg)**　·　[版本说明](https://github.com/JinHaocong/islet/releases/tag/v0.1.0-preview.1)　·　[SHA256SUMS](https://github.com/JinHaocong/islet/releases/download/v0.1.0-preview.1/SHA256SUMS)
+
+<sub>v0.1.0-preview.1 · Apple 芯片 · macOS 13 及以上 · 仅本机临时签名，未经 Apple 公证</sub>
+
 [开始使用](#start)　·　[终端与 Orca](#clients)　·　[隔离范围](#isolation)　·　[构建与测试](#build)　·　[源码导航](#source)　·　[设计致谢](#credits)
 
 </div>
@@ -20,7 +24,9 @@
 
 **Islet** brings Chromium tabs and the native Claude Code terminal into one macOS window. Pick a project, start a conversation, then look up documentation while a test runs. The new tab page shows which session needs your approval.
 
-On Apple silicon, open a trusted build of `Islet.app`, select a local HTTP or SOCKS5 proxy, set the language and time zone, then complete the isolation checks. You can skip Claude sign-in and browse first. Run `islet-claude` in a terminal or copy the launcher path from **Settings → Orca** into Orca’s Claude **Command** field.
+[Download the preview and checksum](https://github.com/JinHaocong/islet/releases/tag/v0.1.0-preview.1) for Apple silicon Macs running macOS 13 or later. This build is ad hoc signed and has not been notarized by Apple. Verify the DMG with `shasum -a 256 -c SHA256SUMS` in the folder containing both files, then drag Islet to Applications.
+
+Open `Islet.app`, select a local HTTP or SOCKS5 proxy, set the language and time zone, then complete the isolation checks. You can skip Claude sign-in and browse first. Run `islet-claude` in a terminal or copy the launcher path from **Settings → Orca** into Orca’s Claude **Command** field.
 
 Islet keeps its browser profile and Claude sign-in separate. Claude skills, project history and memory are shared with the regular CLI. **Shell commands run on the Mac with its network and environment by default.** See [build instructions](#build) and [verification notes](docs/isolation-review.md).
 
@@ -56,7 +62,16 @@ Claude 开始工作后，你可以切回网页继续查文档。需要批准命�
 
 ## 开始使用
 
-准备一台 **Apple 芯片 Mac**，以及一个正在本机 `127.0.0.1` 监听的 **HTTP 或 SOCKS5 代理**。已有可信的 DMG 时，[将 Islet 拖进「应用程序」](docs/installer.png) 并打开。只有源码时，先看[构建与测试](#build)。
+准备一台 **Apple 芯片 Mac** 和一个在本机 `127.0.0.1` 监听的 **HTTP 或 SOCKS5 代理**。从[预览版发布页](https://github.com/JinHaocong/islet/releases/tag/v0.1.0-preview.1)将 DMG 和 `SHA256SUMS` 下载到同一文件夹，在该文件夹中运行以下命令。
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+看到 `Islet-159.0.8154.113-arm64.dmg: OK` 后，打开镜像，[将 Islet 拖进「应用程序」](docs/installer.png)，复制完成后推出镜像，再打开 Islet。已有安装请先看[原地更新与回退](docs/update.md)。
+
+> [!WARNING]
+> 预览版仅使用本机临时签名，未使用 Developer ID 签名，也未经过 Apple 公证。macOS 可能阻止首次打开。校验值只能确认文件与发布包一致，请先确认来源可信。
 
 1. **上网端口**　选择代理协议，填写代理软件的本机端口。连接测试通过后再继续。
 2. **时区和语言**　为网页和 Claude 选择环境。Mac 的系统设置保持原样。
@@ -115,7 +130,7 @@ Claude 主进程可以查询电脑和 CPU 型号。沙箱继续限制系统主�
 
 ## 构建与测试
 
-仓库保存 Chromium 补丁、原生资源、Rust 程序、React 界面和验收资料。完整 Chromium 源码、编译产物、安装镜像和个人资料均留在仓库之外。
+仓库保存 Chromium 补丁、原生资源、Rust 程序、React 界面和验收资料。安装镜像和校验清单通过 [GitHub Releases](https://github.com/JinHaocong/islet/releases) 分发。完整 Chromium 源码、编译产物和个人资料不纳入 Git 版本管理。
 
 | 组件 | 本项目的构建基准 |
 | --- | --- |
