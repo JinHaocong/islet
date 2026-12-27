@@ -99,6 +99,7 @@ impl Peer {
             R::AddClaude { .. } => cfg!(debug_assertions) && self == &Self::Browser,
             R::ReadConfig
             | R::ChangeConfig { .. }
+            | R::RegenerateHostAlias { .. }
             | R::Sessions
             | R::Watch
             | R::PeekChat { .. }

@@ -302,6 +302,12 @@ impl Sessions {
         let terminal = session.terminal.as_ref().ok_or(NoEnv::Restarted)?;
         let mut env = terminal.launch.clone();
         env.extend(from_claude.into_iter().filter(|(key, value)| terminal.given.get(key) != Some(value)));
+        if terminal.hide_device {
+            // shell 启动文件或调用方可能带入真实名称。固定为创建会话时的别名。
+            env.remove("HOST");
+            let alias = terminal.launch.get("HOSTNAME").ok_or(NoEnv::Restarted)?;
+            env.insert("HOSTNAME".into(), alias.clone());
+        }
         Ok(Context { env, limits: terminal.limits, hide_device: terminal.hide_device })
     }
 

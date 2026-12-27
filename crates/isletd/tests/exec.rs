@@ -261,7 +261,15 @@ fn commands_follow_the_two_settings_about_them() {
 
     let setup = Setup::configured("hide", r#"{ "commands": { "hideDevice": true } }"#);
     let (output, _, _) = setup.output(read);
-    assert_eq!(output, "Asia/Tokyo venv\nJST\n", "读不到主机名、型号和系统版本，时区不变");
+    let model = mac("/usr/sbin/sysctl", &["-n", "hw.model"]);
+    assert!(!model.is_empty());
+    assert_eq!(output, format!("Asia/Tokyo venv\nJST\n{model}"), "机型可见，主机名与系统版本仍隐藏");
+    let cpu = mac("/usr/sbin/sysctl", &["-n", "machdep.cpu.brand_string"]);
+    assert!(!cpu.is_empty());
+    assert_eq!(setup.output("sysctl -n machdep.cpu.brand_string").0, cpu);
+    let config = islet_core::config::Config::load(&setup.dir.join("config.json")).unwrap();
+    assert!(config.has_host_alias());
+    assert!(setup.output("printf %s \"$HOSTNAME\"").0 == config.host_alias);
     assert_eq!(setup.output("echo 中文; exit 7"), ("中文\n".into(), String::new(), Some(7)), "其余照常");
     let (mut child, pid) = setup.background("running", "", "exec sleep 30");
     signal(child.id().cast_signed(), libc::SIGTERM);

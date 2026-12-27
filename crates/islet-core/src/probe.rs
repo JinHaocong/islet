@@ -14,8 +14,7 @@ use crate::sandbox::Rules;
 const OUTSIDE: Ipv4Addr = Ipv4Addr::new(192, 0, 2, 1);
 const RESOLVER: &str = "/private/var/run/mDNSResponder";
 
-const DEVICE_KEYS: &[&CStr] =
-    &[c"kern.hostname", c"kern.uuid", c"kern.bootsessionuuid", c"hw.model", c"machdep.cpu.brand_string"];
+const DEVICE_KEYS: &[&CStr] = &[c"kern.hostname", c"kern.hostid", c"kern.uuid", c"kern.bootsessionuuid"];
 const VERSION_KEYS: &[&CStr] =
     &[c"kern.osrelease", c"kern.osversion", c"kern.version", c"kern.osproductversion"];
 
@@ -50,13 +49,21 @@ pub fn device() -> Leaks {
     if host_name().is_some_and(|name| !name.is_empty()) {
         leaks.push("hostname");
     }
-    if has_serial_number() {
+    if has_platform_property(c"IOPlatformSerialNumber") {
         leaks.push("serial");
+    }
+    if has_platform_property(c"IOPlatformUUID") {
+        leaks.push("uuid");
     }
     if has_interfaces() {
         leaks.push("interfaces");
     }
     leaks
+}
+
+/// 只读取字段长度，确认型号查询可用，不记录设备型号。
+pub fn models_readable() -> bool {
+    readable_sysctl(c"hw.model") && readable_sysctl(c"machdep.cpu.brand_string")
 }
 
 pub fn os_version() -> Leaks {
@@ -199,7 +206,8 @@ unsafe extern "C" {
     fn CFRelease(object: *const c_void);
 }
 
-fn has_serial_number() -> bool {
+/// 只测试属性是否存在，不转换、存储或输出任何硬件标识。
+fn has_platform_property(property: &CStr) -> bool {
     const UTF8: u32 = 0x0800_0100;
 
     // SAFETY: 名称以 0 结尾；matching 由系统函数接管；其余创建的对象都在返回前释放。
@@ -208,7 +216,7 @@ fn has_serial_number() -> bool {
         if service == 0 {
             return false;
         }
-        let key = CFStringCreateWithCString(ptr::null(), c"IOPlatformSerialNumber".as_ptr(), UTF8);
+        let key = CFStringCreateWithCString(ptr::null(), property.as_ptr(), UTF8);
         let value = IORegistryEntryCreateCFProperty(service, key, ptr::null(), 0);
         CFRelease(key);
         IOObjectRelease(service);

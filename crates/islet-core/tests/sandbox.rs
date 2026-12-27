@@ -23,7 +23,7 @@ fn without_rules_every_probe_reports_a_leak() {
         probe(&["none"]),
         [
             "network=tcp,udp,tcp6,udp6,dns",
-            "device=sysctl,hostname,serial,interfaces",
+            "device=sysctl,hostname,serial,uuid,interfaces",
             "version=sysctl,file",
             "git=file",
             "locale=timezone,language",
@@ -33,7 +33,7 @@ fn without_rules_every_probe_reports_a_leak() {
 }
 
 #[test]
-fn default_rules_hide_everything_except_git_user() {
+fn identity_hidden_models_visible_git_user_optional() {
     assert_eq!(probe(&[]), ["network=", "device=", "version=", "git=file", "locale=", "identity="]);
 }
 

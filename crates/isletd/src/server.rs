@@ -190,6 +190,10 @@ fn handle(stream: UnixStream, state: &Arc<State>, peer: Peer) {
             Request::RollBackClaude => claude::roll_back(state),
             Request::Take { chat, session } => open::take(state, &chat, session.as_deref(), &stream),
             Request::ReadConfig => Reply::Config { config: Box::new(state.config()) },
+            Request::RegenerateHostAlias { previous } => match state.regenerate_host_alias(&previous) {
+                Ok(config) => Reply::Config { config: Box::new(config) },
+                Err(error) => failed(reason(&error)),
+            },
             Request::ChangeConfig { patch } => match state.change_config(&patch) {
                 Ok(config) => {
                     apply_command(state);
@@ -237,6 +241,7 @@ fn reason(error: &ConfigError) -> &'static str {
         ConfigError::Port => "port",
         ConfigError::Timezone => "timezone",
         ConfigError::Language => "language",
+        ConfigError::HostAlias => "host-alias",
         ConfigError::Format(_) => "format",
         ConfigError::Io(_) => "save",
     }
@@ -307,9 +312,17 @@ fn watch_session(state: &Arc<State>, id: String, pid: i32) {
 fn open(state: &Arc<State>, opening: &Opening, config: islet_core::config::Config) -> Reply {
     let Ok(session) = random_id() else { return failed("random") };
     let rules = || CommandRules {
-        env: if config.commands.use_locale { setup::locale_env(&config) } else { Env::new() },
+        env: {
+            let mut env = if config.commands.use_locale { setup::locale_env(&config) } else { Env::new() };
+            if config.commands.hide_device {
+                env.insert("HOSTNAME".into(), config.host_alias.clone());
+            }
+            env
+        },
         hide_device: config.commands.hide_device,
         environment: Some(islet_core::protocol::SessionEnvironment {
+            host_alias: Some(config.host_alias.clone()),
+            commands: Some(config.commands),
             timezone: setup::locale_env(&config).remove("TZ").unwrap_or_else(|| config.timezone.clone()),
             language: config.language.clone(),
             hide: config.hide,

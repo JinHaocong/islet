@@ -15,7 +15,7 @@ function complete(items: Checked[], state: Snapshot) {
 }
 
 function scope({ config, macTimezone }: Snapshot) {
-  return JSON.stringify([config.proxy, config.hide, config.commands, config.language,
+  return JSON.stringify([config.proxy, config.hide, config.commands, config.hostAlias, config.language,
     config.timezone, config.timezone === 'system' ? macTimezone : null]);
 }
 

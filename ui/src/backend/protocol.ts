@@ -10,6 +10,8 @@ export interface Config {
   language: string;
   uiLanguage: 'zh' | 'en';
   theme: Theme;
+  /** 由后台生成和保存，重新生成时必须核对用户看到的旧值。 */
+  readonly hostAlias: string;
   hide: { osVersion: boolean; gitUser: boolean; telemetry: boolean; gpu: boolean };
   commands: { useLocale: boolean; hideDevice: boolean };
   permissionMode: PermissionMode;
@@ -18,7 +20,7 @@ export interface Config {
   setupDone: boolean;
 }
 
-export type ConfigPatch = { [Key in keyof Config]?: Config[Key] extends object ? Partial<Config[Key]> : Config[Key] };
+export type ConfigPatch = { [Key in Exclude<keyof Config, 'hostAlias'>]?: Config[Key] extends object ? Partial<Config[Key]> : Config[Key] };
 
 export type CheckItem = 'network' | 'device' | 'osVersion' | 'gitUser' | 'locale' | 'identity' | 'shared' | 'commands';
 export interface Checked { item: CheckItem; outcome: 'pass' | 'fail' | 'off' }
@@ -32,7 +34,7 @@ export interface Session {
   /** 这两项只有在 Islet 里打开的才有。 */
   activity?: 'running' | 'waiting' | 'declined' | 'done';
   mode?: string;
-  environment?: { timezone: string; language: string; hide: Config['hide'] };
+  environment?: { timezone: string; language: string; hide: Config['hide']; hostAlias?: string; commands?: Config['commands'] };
 }
 
 export interface Chat { chat: string; title: string; cwd: string; updated: number; mode: string | null }
@@ -74,6 +76,7 @@ export type Request =
   | { op: 'watch' | 'sessions' | 'testProxy' | 'signOut' | 'check' | 'terminalCommand' | 'testLaunch' | 'claudeVersions' | 'latestClaude' | 'rollBackClaude' }
   | { op: 'browserVersions'; check: boolean }
   | { op: 'changeConfig'; patch: ConfigPatch }
+  | { op: 'regenerateHostAlias'; previous: string }
   | { op: 'reveal'; file: string }
   | { op: 'installClaude'; version: string }
   | { op: 'newChat'; folder: string; mode: PermissionMode; prompt: string }
@@ -120,6 +123,7 @@ export type ScreenInput = { type: 'type'; text: string } | { type: 'resize'; col
 
 /** 每种请求成功时的答复。`signIn` 和 `attach` 会答复多次，不用 `ask`。 */
 export interface Answers {
+  regenerateHostAlias: 'config';
   peekChat: 'chatPreview';
   checkProjectFiles: 'fileStatus'; revealProjectFile: 'done';
   reusePrompt: 'promptDraft'; projectFiles: 'projectFiles';

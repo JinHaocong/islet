@@ -93,6 +93,10 @@ pub enum Request {
     ChangeConfig {
         patch: Value,
     },
+    /// 仅接受界面确认过的旧别名，重复或迟到的操作不能再次更换。
+    RegenerateHostAlias {
+        previous: String,
+    },
     /// 启动器登记一个会话。
     Open(Box<Opening>),
     /// 进入受限区之前，告诉后台实际交给 Claude 的变量，用来分辨哪些是 Claude 自己加的。
@@ -272,6 +276,11 @@ pub enum TerminalCommand {
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct SessionEnvironment {
+    /// 旧版的正在运行会话还没有这两项，不能按当前设置猜测。
+    #[serde(default, rename = "hostAlias", skip_serializing_if = "Option::is_none")]
+    pub host_alias: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub commands: Option<crate::config::Commands>,
     pub timezone: String,
     pub language: String,
     pub hide: crate::config::Hide,

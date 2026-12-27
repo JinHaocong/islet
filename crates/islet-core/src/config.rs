@@ -99,6 +99,8 @@ pub struct Config {
     pub proxy: Proxy,
     pub timezone: String,
     pub language: String,
+    /// 每份 Islet 资料首次启动时由后台生成，不使用机器信息或 Claude 账号作为种子。
+    pub host_alias: String,
     pub ui_language: UiLanguage,
     pub theme: Theme,
     pub hide: Hide,
@@ -119,6 +121,7 @@ impl Default for Config {
             proxy: Proxy { kind: ProxyKind::Http, port: 7890 },
             timezone: "America/Los_Angeles".into(),
             language: "en-US".into(),
+            host_alias: String::new(),
             ui_language: UiLanguage::Zh,
             theme: Theme::System,
             hide: Hide::default(),
@@ -138,6 +141,7 @@ pub enum ConfigError {
     Port,
     Timezone,
     Language,
+    HostAlias,
     /// 内容不是有效的设置，附带位置说明。
     Format(serde_json::Error),
     Io(io::Error),
@@ -175,7 +179,14 @@ impl Config {
         Ok(config)
     }
 
+    pub fn has_host_alias(&self) -> bool {
+        crate::host_alias::valid(&self.host_alias)
+    }
+
     pub fn validate(&self) -> Result<(), ConfigError> {
+        if !self.host_alias.is_empty() && !self.has_host_alias() {
+            return Err(ConfigError::HostAlias);
+        }
         if self.proxy.port == 0 {
             return Err(ConfigError::Port);
         }
@@ -190,6 +201,10 @@ impl Config {
 
     /// 合并界面传来的部分改动。对象逐层合并，其余直接替换；校验不通过时原设置不变。
     pub fn patched(&self, patch: &Value) -> Result<Self, ConfigError> {
+        // 普通设置及旧页面的整份回写都不能轮换主机别名。
+        if patch.get("hostAlias").is_some() {
+            return Err(ConfigError::HostAlias);
+        }
         let mut value = serde_json::to_value(self)?;
         merge(&mut value, patch);
         if !matches!(value.pointer("/proxy/port").and_then(Value::as_u64), Some(1..=65535)) {
@@ -282,6 +297,31 @@ mod tests {
         assert!(!config.commands.use_locale && !config.commands.hide_device);
         assert_eq!(config.on_close, OnClose::Ask);
         config.validate().unwrap();
+    }
+
+    #[test]
+    fn aliases_are_restricted_and_cannot_be_set_by_a_patch() {
+        let original = Config { host_alias: "islet-ffeeddcc00112233".into(), ..Config::default() };
+        assert!(original.has_host_alias());
+        for value in [
+            "my-mac",
+            "Hazel123",
+            "Alice\n",
+            "islet-1234",
+            "islet-ffeeddcc0011223g",
+            "islet-ffeeddcc00112233\n",
+        ] {
+            let config = Config { host_alias: value.into(), ..original.clone() };
+            assert!(matches!(config.validate(), Err(ConfigError::HostAlias)));
+        }
+        assert!(matches!(
+            original.patched(&json!({"hostAlias":"islet-2233445566778899"})),
+            Err(ConfigError::HostAlias)
+        ));
+        assert_eq!(
+            original.patched(&json!({"hide":{"telemetry":false}})).unwrap().host_alias,
+            original.host_alias
+        );
     }
 
     #[test]

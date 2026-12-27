@@ -11,7 +11,7 @@ const tests = {
     await open('environment'); await see('当前环境'); await see('隔离检查通过'); await pages();
     const shown = await rows(), time = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Los_Angeles', hour: '2-digit', minute: '2-digit' }).format(Date.now());
     must(shown[0] === `网络 ${PROXY} · 端口有监听，代理未测试`, shown[0]); must(shown[1].startsWith('时区 洛杉矶 ') && /\d\d:\d\d$/.test(shown[1]), shown[1] + ' 现在是 ' + time);
-    must(shown[2] === '语言 英语（美国）' && shown[3] === '设备信息 已隐藏' && shown[4] === 'Claude 已登录，单独保存', shown.join('；'));
+    must(shown[2] === '语言 英语（美国）' && shown[3] === '设备信息 部分隐藏' && shown[4] === 'Claude 已登录，单独保存', shown.join('；'));
     must((await size()).startsWith('310x'), await size());
     for (const name of ['网络', '时区', '语言', '设备信息', 'Claude']) await page.evaluate(name => [...document.querySelectorAll('.islet-env-row')].find(row => row.innerText.startsWith(name)).click(), name);
     await click('.islet-popover button', '设置');

@@ -11,6 +11,7 @@ use std::thread;
 use std::time::Duration;
 
 use islet_core::config::{Config, ConfigError, Proxy};
+use islet_core::host_alias;
 use islet_core::paths::Paths;
 use islet_core::protocol::EgressAddress;
 use serde_json::Value;
@@ -55,8 +56,13 @@ pub struct State {
 
 impl State {
     pub fn start(paths: Paths) -> io::Result<Arc<Self>> {
-        let config = Config::load(&paths.config())
+        let mut config = Config::load(&paths.config())
             .map_err(|error| io::Error::other(format!("设置文件有错误，没有启动：{error:?}")))?;
+        // 只有取得后台监听权的进程会走到这里。升级旧资料时只生成一次，落盘成功后才提供给会话。
+        if config.host_alias.is_empty() {
+            config.host_alias = host_alias::generate("");
+            config.save(&paths.config()).map_err(|_| io::Error::other("无法保存主机别名"))?;
+        }
         let (proxy, receiver) = watch::channel(config.proxy);
         let egress = start_egress(&paths.run().join("egress.json"), receiver)?;
         Ok(Arc::new(Self {
@@ -121,6 +127,18 @@ impl State {
             test.last = None;
         }
         test.last
+    }
+
+    pub fn regenerate_host_alias(&self, previous: &str) -> Result<Config, ConfigError> {
+        let mut config = self.config.lock().unwrap_or_else(PoisonError::into_inner);
+        if previous != config.host_alias {
+            return Err(ConfigError::HostAlias);
+        }
+        let next = Config { host_alias: host_alias::generate(previous), ..config.clone() };
+        next.save(&self.paths.config())?;
+        self.checks.invalidate();
+        *config = next.clone();
+        Ok(next)
     }
 
     /// 先保存成功，再让新设置生效；端口有变化时，旧端口上的连接随即断开。

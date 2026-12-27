@@ -55,12 +55,14 @@ function Inspector({ item, onClose }: { item: ChatItem; onClose: () => void }) {
   const now = useNow();
   const env = item.environment;
   const changed = env && (env.timezone !== zoneOf(state) || env.language !== state.config.language ||
+    env.hostAlias !== state.config.hostAlias || env.commands?.hideDevice !== state.config.commands.hideDevice ||
+    env.commands?.useLocale !== state.config.commands.useLocale ||
     Object.keys(env.hide).some(key => env.hide[key as keyof typeof env.hide] !== state.config.hide[key as keyof typeof env.hide]));
   const facts: [string, React.ReactNode][] = [
     [t('状态'), <SessionBadge state={item.state} />], [t('使用位置'), outsidePlace(item.state) || 'Islet'],
     [t('权限'), modeName(item.mode)], [t('上网'), <span title={proxyTime(state, now)}>{state.online ? `${proxy.port} · ${proxyLabel(state)}` : t('已停止')}</span>],
     [t('时区'), env ? city(env.timezone) : t('未知')], [t('语言'), env ? languageName(env.language) : t('未知')],
-    [t('设备信息'), !env ? t('未知') : env.hide.osVersion ? t('已隐藏') : t('部分隐藏')],
+    [t('设备信息'), env ? t('部分隐藏') : t('未知')], [t('主机别名'), env?.hostAlias || t('未知')],
     [t('登录'), t('Islet 单独一份')], [t('命令'), t('在 Mac 上执行')],
   ];
   const end = async () => {

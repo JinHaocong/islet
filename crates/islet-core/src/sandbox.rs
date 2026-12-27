@@ -29,15 +29,17 @@ const NETWORK: &str = r#"
 (deny network-outbound (literal "/private/var/run/mDNSResponder"))
 "#;
 
-/// 主机名、型号、芯片、序列号、硬件编号和网卡。
+/// 隐藏主机名、序列号、硬件编号和网卡，保留标准机型与 CPU 名称查询。
 /// `ByHost` 目录的文件名里带硬件编号，系统配置服务会返回电脑名称，所以一起禁止。
 const DEVICE: &str = r#"
 (deny sysctl-read
   (sysctl-name "kern.hostname") (sysctl-name "kern.hostid") (sysctl-name "kern.uuid")
   (sysctl-name "kern.bootuuid") (sysctl-name "kern.bootsessionuuid") (sysctl-name "kern.bootsignature")
-  (sysctl-name "hw.model") (sysctl-name "hw.targettype") (sysctl-name "hw.jetsam_properties_product_type")
+  (sysctl-name "hw.targettype") (sysctl-name "hw.jetsam_properties_product_type")
   (sysctl-name "hw.cpufamily") (sysctl-name "hw.cpusubfamily")
   (sysctl-name-prefix "machdep.cpu") (sysctl-name-prefix "net.routetable"))
+; 仅开放 CPU 型号字符串，其余 machdep.cpu 字段仍按原规则限制。
+(allow sysctl-read (sysctl-name "machdep.cpu.brand_string"))
 (deny iokit-get-properties)
 (deny mach-lookup
   (global-name "com.apple.SystemConfiguration.configd")

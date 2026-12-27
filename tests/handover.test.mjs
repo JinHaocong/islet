@@ -115,12 +115,19 @@ scene('无权限或未知权限的历史只恢复为每次询问，旧会话环�
     await watch.until(s=>s.sessions.some(item=>item.chat===chat && item.mode==='default'),'安全默认权限');
   }
   const before=await sessions();
+  const previous=(await user.ask({op:'readConfig'})).config.hostAlias;
+  assert.ok(before.length>0 && before.every(item=>item.environment.hostAlias===previous));
+  const rotation=await user.ask({op:'regenerateHostAlias',previous});
+  assert.equal(rotation.type,'config');
+  assert.notEqual(rotation.config.hostAlias,previous);
+  assert.deepEqual(await sessions(),before,'更换别名不改变运行中的会话');
   assert.ok(before.every(item=>item.environment.timezone==='America/Los_Angeles' && item.environment.language==='en-US' && item.environment.hide.gpu));
   await user.ask({op:'changeConfig',patch:{timezone:'Asia/Tokyo', language:'ja-JP', hide:{gpu:false}}});
   assert.deepEqual(await sessions(),before);
   assert.deepEqual(await user.ask({op:'openChat',chat:chats.vite}),{type:'done'});
   const latest=await watch.until(s=>s.sessions.some(item=>item.chat===chats.vite),'变更后的新会话');
   const { environment }=latest.sessions.find(item=>item.chat===chats.vite);
+  assert.equal(environment.hostAlias,rotation.config.hostAlias,'后续会话采用新别名');
   assert.deepEqual([environment.timezone,environment.language,environment.hide.gpu],['Asia/Tokyo','ja-JP',false]);
 });
 

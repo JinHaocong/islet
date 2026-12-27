@@ -132,6 +132,7 @@ pub fn take(state: &Arc<State>, chat: &str, expected: Option<&str>, client: &Uni
     if !current.setup_done
         || current.timezone != config.timezone
         || current.language != config.language
+        || current.host_alias != config.host_alias
         || current.hide != config.hide
         || current.commands != config.commands
     {

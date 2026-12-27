@@ -3,8 +3,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import scenes from '../design/v7/draft/prd-scenes.mjs';
 
 const file = new URL('../docs/acceptance.md', import.meta.url);
-// 保留 V7 原稿，以下验收口径由用户在 2026-12-27 确认。
+// 保留 V7 原稿，以下验收口径按后续确认的行为更新。
 const confirmed = new Map([
+  ['isolation.图', '隔离与隐私页列出主机别名、可读型号、受限硬件标识和命令兼容性提示。'],
+  ['isolation.规1', 'Claude 主进程允许查询电脑与 CPU 型号，限制真实主机名、序列号、硬件 UUID 和网卡枚举，环境变量按允许列表传入。'],
+  ['isolation.规5', 'HOSTNAME 使用首次启动时随机选取的英文名，旧版别名沿用到手动确认更换。系统接口仍受限，不生成虚构的硬件序列号或 UUID。'],
+  ['isolation.异1', '开启命令设备隐藏时提示 npm、pnpm 和 Xcode 等可能失败，默认关闭。'],
   ['newtab.图', '新标签页对照 V8 的 newtab 与 dark-newtab，核对主题切换、快捷入口和最近会话。'],
   ['claude-new.图', '新建会话对照 V8 的 claude-new，核对项目、权限、输入和历史列表。'],
   ['claude-ask.图', '审批对照 V8 的 claude-ask，两侧栏跟随主题，中央保留深色原生终端。'],

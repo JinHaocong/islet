@@ -168,13 +168,13 @@
 
 | 编号 | 要求 | 阶段 | 结果 | 依据 |
 | --- | --- | --- | --- | --- |
-| isolation.图 | 隔离与隐私：画面与 `frames/isolation.png` 一致 | 4 | 通过 | `scripts/compare.sh` 对照图 |
-| isolation.规1 | 主机名、型号、芯片、序列号、网卡和环境变量始终隐藏。 | 4 | 通过 | `sandbox.rs` default_rules_hide_everything_except_git_user |
+| isolation.图 | 隔离与隐私页列出主机别名、可读型号、受限硬件标识和命令兼容性提示。 | 4 | 通过 | `settings.flow.js` 核对新字段、取消与确认，`packaged.mjs` 核对签名包的显示和手动更换。 |
+| isolation.规1 | Claude 主进程允许查询电脑与 CPU 型号，限制真实主机名、序列号、硬件 UUID 和网卡枚举，环境变量按允许列表传入。 | 4 | 通过 | `sandbox.rs` 的 `identity_hidden_models_visible_git_user_optional` 和 `probe.rs` 的硬件属性检查，`exec.rs` 对照系统型号。 |
 | isolation.规2 | 系统版本、使用统计、显卡默认隐藏，可以关掉。 | 4 | 通过 | `config.rs` 默认值，`settings.flow.js` 三个开关，`identity.mjs` 核对隐藏和恢复显卡型号 |
 | isolation.规3 | Git 用户名默认不隐藏，可以打开。 | 4 | 通过 | `settings.flow.js` 隔离：开关生效；`launcher.test.mjs` 打开“隐藏 Git 用户名”后不再发送 |
 | isolation.规4 | 命令能看到真实信息，默认不隐藏。 | 4 | 通过 | `exec.rs` commands_follow_the_two_settings_about_them |
-| isolation.规5 | 读不到时为空或通用名称，不编造假信息。 | 4 | 通过 | `sandbox.rs` 逐项实际读取 |
-| isolation.异1 | 开启“对命令也隐藏”后，Xcode 等工具可能出错。 | 4 | 通过 | `Isolation.tsx` 显示 Xcode 兼容性提示，`settings.flow.js` 验证开关。未运行 Xcode 工程 |
+| isolation.规5 | HOSTNAME 使用首次启动时随机选取的英文名，旧版别名沿用到手动确认更换。系统接口仍受限，不生成虚构的硬件序列号或 UUID。 | 4 | 通过 | `host-alias.test.mjs` 验证重启、旧资料升级、重复确认、写入失败和命令环境。`handover.test.mjs` 验证运行中的会话不改变。 |
+| isolation.异1 | 开启命令设备隐藏时提示 npm、pnpm 和 Xcode 等可能失败，默认关闭。 | 4 | 通过 | [命令兼容性实测](isolation-review.md#command-compatibility)，`settings.flow.js` 验证提示和开关。 |
 | isolation.验1 | 修改后重新打开会话，检查结果与设置一致。 | 4 | 通过 | `launcher.test.mjs` 重新检查：设置和共用内容变化后，结果跟着变 |
 | isolation-check.图 | 检查通过：画面与 `frames/isolation-check.png` 一致 | 4 | 通过 | 已确认阶段 4 对照，检查面板只覆盖网页区域 |
 | isolation-check.规1 | 点“重新检查”会重新实际测试一遍。 | 4 | 通过 | `settings.flow.js` 隔离：开关生效，检查结果跟着变 |

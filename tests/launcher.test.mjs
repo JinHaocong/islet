@@ -138,7 +138,7 @@ scene('端口连不上时不启动', {}, async (user, proxy) => {
   assert.ok(Date.now() - began < 3000);
 });
 
-for (const [rule, name] of [['network', '只能通过指定端口上网'], ['device', '读不到主机名、型号、芯片和序列号'], ['os', '看不到系统版本']]) {
+for (const [rule, name] of [['network', '只能通过指定端口上网'], ['device', '读不到真实主机名、序列号、硬件 UUID 和网卡'], ['os', '看不到系统版本']]) {
   scene(`限制失效时不启动：${name}`, {}, async (user, proxy) => {
     const result = await user.run(['-p', 'hi'], { ISLET_TEST_BREAK: rule });
     assert.deepEqual([result.code, result.err], [1, `隔离检查没有通过，Claude 没有启动。\n没有生效的项目：${name}。请先更新 Islet，再重新运行。\n`]);

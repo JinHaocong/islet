@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { connect } from 'node:net';
 import { home, upstream, TEST_VERSION } from '../fake.mjs';
@@ -42,6 +42,28 @@ try {
   // 后台的隔离子进程本身允许 20 秒，另留出首次启动和页面同步时间。
   await waitFor('检查通过', 250);
   console.log('通过 同包 WebUI、服务、启动器、命令助手完成受限自检');
+  // 实测发布版的同包通道也允许授权页面更换别名。只用该次临时资料。
+  const readAlias = () => JSON.parse(readFileSync(user.at('.islet/config.json'), 'utf8')).hostAlias;
+  const previous = readAlias();
+  assert.match(previous, /^[A-Z][a-z]{2,15}$/);
+  await waitFor(previous);
+  const press = async label => {
+    await waitFor(label);
+    assert.ok(await page.run(text => {
+      const button = [...document.querySelectorAll('button')].find(b => b.innerText.trim() === text);
+      if (!button || button.disabled) return false;
+      button.click();
+      return true;
+    }, label));
+  };
+  await press('重新生成');
+  await press('确认更换');
+  for (let i=0; i<80 && readAlias()===previous; i++) await pause(50);
+  assert.match(readAlias(), /^[A-Z][a-z]{2,15}$/);
+  assert.notEqual(readAlias(), previous);
+  await waitFor(readAlias());
+  await waitFor('检查通过', 250);
+  console.log('通过 临时安装主机别名显示、确认更换和隔离复检');
   await page.go('chrome://islet/newtab/claude');
   await waitFor('安装 Claude Code');
   const versions=user.at('.islet/versions'); mkdirSync(versions,{recursive:true});

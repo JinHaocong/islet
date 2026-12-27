@@ -54,7 +54,7 @@ function Environment() {
   const now = useNow();
   const [busy, setBusy] = React.useState(false);
   const { config, online, checkedAt, macTimezone } = state;
-  const zone = zoneOf(state), hidden = config.hide.osVersion && config.hide.gpu;
+  const zone = zoneOf(state);
   const retry = async () => {
     setBusy(true);
     await ask({ op: 'testProxy' }).catch(() => undefined);
@@ -64,7 +64,7 @@ function Environment() {
     [proxyFailed(state) ? WifiOff : Wifi, t('网络'), online ? `${config.proxy.port} · ${proxyLabel(state)}` : t('端口断开，已停止上网'), 'settings/network?focus=port'],
     [Clock, t('时区'), `${city(zone)} ${timeIn(now, zone)}`, 'settings/locale?focus=timezone'],
     [Globe, t('语言'), languageName(config.language), 'settings/locale?focus=language'],
-    [EyeOff, t('设备信息'), hidden ? t('已隐藏') : t('部分隐藏'), 'settings/isolation'],
+    [EyeOff, t('设备信息'), t('部分隐藏'), 'settings/isolation'],
     [Terminal, 'Claude', authorized(state) ? t('已登录，单独保存') : accountLabel(state), 'settings/claude'],
   ];
   const status = isolation === 'passed' ? 'pass' : isolation === 'pending' ? 'pending' : 'fail';

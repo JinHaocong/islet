@@ -4,6 +4,7 @@ pub mod check;
 pub mod claude;
 pub mod config;
 pub mod group;
+pub mod host_alias;
 pub mod paths;
 pub mod peer;
 pub mod probe;

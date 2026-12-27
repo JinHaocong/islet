@@ -106,3 +106,40 @@ HTTP、SOCKS5 各测有窗口和无窗口两种情况。四组各 8 次断开后
 轻量构建中的 `isletd` 保留原路径检查。仅对浏览器主程序的备用路径，同时核对当前用户的签名副本目录、硬链接文件身份以及 `NSRunningApplication` 返回的原始可执行位置。缺少证据时拒绝连接。启动器、命令助手、同用户和会话归属判断保持原样。
 
 修改后 6 个新副本全部通过，其中 3 次观察到签名副本路径。单元测试覆盖其他目录、不同文件、普通硬链接、缺失文件及符号链接。实际镜像复制件通过正式后台的非应用连接拒绝测试、同包自检和独立 CLI 版本查询。安装包产出到 `dist/`，未切换日常使用的应用。
+
+<a id="command-compatibility"></a>
+
+### 2026 年 12 月 28 日　设备信息与命令兼容性
+
+**结论**　命令设备隐藏继续默认关闭。Claude 主进程和开启设备隐藏的命令都允许通过 `hw.model`、`machdep.cpu.brand_string` 查询电脑与 CPU 型号。系统主机名、序列号、硬件 UUID 及网卡枚举仍受限制。Xcode 与 Node.js 的实测结果说明，仅放行型号无法恢复所有工具。遇到失败时不会自动降低限制重试。
+
+| 临时命令环境 | 通过项数 | 观察结果 |
+| --- | ---: | --- |
+| 关闭隐藏 | 16 / 16 | 用作对照 |
+| 原安装版开启隐藏 | 4 / 16 | Git、简单 Node.js 脚本、Java 8、ripgrep 通过 |
+| 允许读取电脑和 CPU 型号 | 4 / 16 | 签名候选包重复测试结果相同 |
+| 对照实验中再允许读取系统版本 | 11 / 16 | 仍有 Node.js `os`、npm、pnpm、Python `platform`、Swift 编译失败 |
+| 对照实验中再允许读取系统主机名 | 16 / 16 | 可读真实主机名，未采用这一放宽方案 |
+
+在 Apple 芯片 Mac 上运行临时示例工程。16 项分别为 Git 本地操作、Python 3 基本模块和 `platform`、Node.js 22 脚本和 `os`、npm 和 pnpm 离线脚本、`xcodebuild -version`、`xcrun` 获取 SDK、Clang、Swift、rustc、Cargo、Java 8、Java 27 编译运行，以及 ripgrep 搜索。另测 `tsc` 与 Vite 的版本查询，命令隐藏开启后两者均在 Node.js 获取系统信息时失败。未运行完整 Xcode 工程、联网安装或 Go 编译。主机名、系统版本、机型、CPU 的读取结果单独核对，不计入分母。
+
+**别名的范围**　后台在新资料或尚无别名的旧资料首次启动时，通过系统随机源从 96 个英文名中选一个，保存至 `~/.islet/config.json` 的 `hostAlias` 字段。保持这份配置时，重启、普通设置更新和版本更新会保留别名。清空资料后创建的是新配置。旧版 `islet-` 加十六进制的别名继续沿用。手动更换前需要确认，后台核对旧值并排除当前名字，写入成功后才更新内存并重新检查隔离。已运行会话继续使用原别名。更换别名不会修改硬件、macOS 系统设置、Claude 登录或 Claude 的设备标识。
+
+`HOSTNAME` 只提供给读取环境变量的程序。`gethostname()`、`sysctl` 和 IOKit 查询不会返回别名。`IOPlatformSerialNumber` 和 `IOPlatformUUID` 均测试了属性是否可读，未保存实际值。默认命令仍继承本机环境，输出可能包含真实设备信息。命令隐藏开启时，后台固定 `HOSTNAME` 并去除调用方的 `HOST`，网络仍按本机命令处理。
+
+**复验**　`tests/host-alias.test.mjs` 覆盖旧资料、重启、重复确认、保存失败、真实官方 CLI 经本机假接口执行 `printenv HOSTNAME`，以及更换别名后 Claude 身份保持不变。`tests/handover.test.mjs` 核对已启动会话与新会话的区别。`ui/tests/settings.flow.js` 覆盖取消、确认、重开及复检。`tests/browser/packaged.mjs` 使用临时资料、模拟钥匙串和同包发布程序，实际更换测试别名并检查新值。未使用真实订阅或用户的聊天内容。
+
+
+<a id="claude-identifiers"></a>
+
+### Claude Code 中几种标识的用途
+
+| 标识 | 适用范围 | 在 Islet 中的处理 |
+| --- | --- | --- |
+| 主机名 | [Remote Control](https://code.claude.com/docs/en/remote-control) 可以用主机名为未指定名称的远程会话自动命名。 | 把英文名写入 `HOSTNAME` 和 `CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFIX`。只指定自动命名的默认前缀，不开启远程控制，不修改系统主机名。 |
+| Mac 硬件 UUID | [OpenTelemetry 主机属性](https://code.claude.com/docs/en/monitoring-usage#identify-the-machine-a-session-ran-on) 默认不包含主机名和机器标识。启用监控并设置 `OTEL_RESOURCE_INCLUDE_HOST=1` 时，macOS 的 `host.id` 可取自 `IOPlatformUUID`。 | 限制 IOKit 属性读取。无法读取时，官方文档说明会省略机器标识。 |
+| Mac 序列号 | 在本次核对的官方说明和本机普通对话请求中，均未确认有读取或上报序列号的用途。 | 继续阻止读取 `IOPlatformSerialNumber`。生成一个独立的随机字符串不会改变系统接口的返回值。 |
+| Claude 本地资料标识 | [监控文档](https://code.claude.com/docs/en/monitoring-usage#standard-attributes) 说明 `user.id` 在首次运行时随机生成。本机测试中请求里的 `device_id` 对应临时 Claude 配置中的 `userID`。 | 在独立的 Claude 资料内保存，手动更换主机别名不会重置该值。 |
+| 会话编号 | 本次模拟请求的 `session_id` 与会话请求头一致。 | 新建会话使用新编号，恢复旧会话沿用原编号。 |
+
+**证据范围**　使用 Claude Code 2.1.358、临时用户资料和本机模拟接口对比普通对话、新建、恢复及更换别名后的请求。未记录标识原值，未访问真实账号，没有验证真实 OAuth、在线监控导出、远程控制或服务端处理。普通请求中未见对应字段，不能推断其他路径永远不会读取。运行在命令沙箱外的工具仍可能在输出中带回真实信息。

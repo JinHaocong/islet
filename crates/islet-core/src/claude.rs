@@ -183,6 +183,12 @@ fn pinned(launch: &Launch) -> Env {
     for name in ["DISABLE_AUTOUPDATER", "DISABLE_INSTALLATION_CHECKS"] {
         set(name, "1".into());
     }
+    // 仅为读取环境变量的程序提供别名，不改系统主机名或 Claude 的设备标识。
+    if launch.config.has_host_alias() {
+        set("HOSTNAME", launch.config.host_alias.clone());
+        // 仅控制远程会话自动命名时的前缀，不启用 Remote Control。
+        set("CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFIX", launch.config.host_alias.clone());
+    }
     set("CLAUDE_CONFIG_DIR", display(launch.paths.claude()));
     set("CLAUDE_CODE_SHELL_PREFIX", display(launch.exec.to_owned()));
     // Claude 用它打开登录页等网页，再由后台转给 Islet，不会用到 Mac 的默认浏览器。
@@ -377,7 +383,7 @@ mod tests {
         fs::create_dir_all(home.join(".claude")).unwrap();
         let paths = Paths { root: home.join(".islet"), home: home.clone() };
         let egress = EgressAddress { port: 4000, token: "口令".into() };
-        let config = Config::default();
+        let config = Config { host_alias: "Hazel".into(), ..Config::default() };
         let exec = Path::new("/app/islet-exec");
         test(&Launch {
             paths: &paths,
@@ -401,6 +407,8 @@ mod tests {
             ("ALL_PROXY", "socks5://mac:1"),
             ("AWS_SECRET_ACCESS_KEY", "x"),
             ("SSH_CONNECTION", "x"),
+            ("HOSTNAME", "outer-host"),
+            ("HOST", "outer-host"),
             ("ANTHROPIC_BASE_URL", "x"),
             ("CLAUDE_CODE_OAUTH_TOKEN", "x"),
             ("CLAUDE_CODE_USE_BEDROCK", "1"),
@@ -420,12 +428,15 @@ mod tests {
                 ("CLAUDE_CODE_ENTRYPOINT", "orca"),
                 ("CLAUDE_CODE_MAX_OUTPUT_TOKENS", "9000"),
                 ("DISABLE_TELEMETRY", "1"),
+                ("DISABLE_ERROR_REPORTING", "1"),
+                ("HOSTNAME", "Hazel"),
+                ("CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFIX", "Hazel"),
                 (SESSION_VAR, "s1"),
             ] {
                 assert_eq!(result.get(name).map(String::as_str), Some(value), "{name}");
             }
             for name in terminal.keys().filter(|name| {
-                !["PATH", "TERM", "TZ", "LANG", "HTTPS_PROXY"].contains(&name.as_str())
+                !["PATH", "TERM", "TZ", "LANG", "HTTPS_PROXY", "HOSTNAME"].contains(&name.as_str())
                     && !name.ends_with("_ENTRYPOINT")
                     && !name.ends_with("_OUTPUT_TOKENS")
             }) {
@@ -451,6 +462,8 @@ mod tests {
             assert_eq!(merged["fastMode"], json!(false));
             assert!(merged["env"].get("A").is_none(), "未登记的调用方变量不会落盘");
             assert_eq!(merged["env"]["HTTPS_PROXY"], json!(launch.egress.url()));
+            assert_eq!(merged["env"]["HOSTNAME"], "Hazel");
+            assert_eq!(merged["env"]["CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFIX"], "Hazel");
             assert!(merged.get("apiKeyHelper").is_none() && merged.get("theme").is_none());
             assert!(merged["env"].get("SECRET").is_none());
             assert_eq!(merged["disableDeepLinkRegistration"], json!("disable"));

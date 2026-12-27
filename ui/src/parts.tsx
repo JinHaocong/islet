@@ -171,7 +171,7 @@ export function CheckList() {
   const { state, checking, isolation } = useIslet();
   const texts: Record<CheckItem, { title: string; pass: string; fail: string }> = {
     network: { title: t('直连探测'), pass: t('本次直连探测已被拦截，代理可用性单独测试'), fail: t('直连探测未被完全拦截') },
-    device: { title: t('读不到主机名、型号、芯片和序列号'), pass: t('返回空或“未知”'), fail: t('限制没有生效，能读到这些信息') },
+    device: { title: t('读不到真实主机名、序列号、硬件 UUID 和网卡'), pass: t('系统读取已受限，电脑和 CPU 型号可正常读取'), fail: t('设备信息检查未通过') },
     osVersion: { title: t('看不到系统版本'), pass: t('只显示 Darwin，没有版本号'), fail: t('限制没有生效，能读到版本号') },
     gitUser: { title: t('看不到 Git 用户名'), pass: t('提交代码时仍用你原来的名字'), fail: t('限制没有生效，能读到用户名') },
     locale: { title: t('时区和语言环境'), pass: t('已检查进程环境值和相关系统设置文件'), fail: t('时区或语言环境检查未通过') },

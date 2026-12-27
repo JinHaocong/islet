@@ -20,6 +20,7 @@ fn main() {
     if !has("none") {
         rules.apply(&home).expect("限制没有生效");
     }
+    assert!(probe::models_readable(), "应允许读取机型和 CPU 型号");
     for (name, leaks) in [
         ("network", probe::network()),
         ("device", probe::device()),

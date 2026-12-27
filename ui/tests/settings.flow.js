@@ -59,6 +59,30 @@ const tests = {
       await toggle(label); await until(async () => read() === before && await shown() === before, label + '恢复');
     }
   },
+  '隔离：重开页面和取消确认保留主机别名，手动确认才更换': async () => {
+    await open('isolation'); await see('检查通过');
+    const previous = config().hostAlias, dialog = '重新生成主机别名？';
+    const display = () => page.evaluate(() => document.querySelector('.islet-settings-rows .islet-path')?.textContent);
+    must(/^[A-Z][a-z]{2,15}$/.test(previous) && await display() === previous, '未显示持久化的主机别名');
+    await see('电脑型号和 CPU 型号'); await see('正常读取'); await see('HOSTNAME'); await see('npm、pnpm 和 Xcode');
+    await click('button', '重新生成'); await see(dialog);
+    must(await page.evaluate(old => document.querySelector('.islet-dialog')?.innerText.includes(old), previous), '需要确认正在更换的别名');
+    await click('.islet-dialog button', '取消'); await gone(dialog);
+    await open('isolation'); await see(previous);
+    must(config().hostAlias === previous && await display() === previous, '取消后别名发生变化');
+    await click('button', '重新生成'); await see(dialog);
+    await click('.islet-dialog button', '确认更换'); await gone(dialog);
+    await until(async () => {
+      const next = config().hostAlias;
+      return next !== previous && /^[A-Z][a-z]{2,15}$/.test(next) && await display() === next;
+    }, '新主机别名写入设置并显示');
+    const saved = config().hostAlias;
+    await see('检查通过');
+    await open('isolation'); await see(saved);
+    must(config().hostAlias === saved && await display() === saved, '重新进入页面时别名发生变化');
+    await click('button', '查看检查'); await see('读不到真实主机名、序列号、硬件 UUID 和网卡');
+    await click('.nfc-v2-sheet button', '关闭');
+  },
   '隔离：没通过时说明是哪一项': async () => {
     await open('isolation'); await see('检查通过');
     rmSync(at('.islet/claude/skills')); mkdirSync(at('.islet/claude/skills/other'), { recursive: true });

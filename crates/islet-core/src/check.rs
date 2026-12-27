@@ -31,7 +31,7 @@ impl Item {
     pub const fn title(self) -> &'static str {
         match self {
             Self::Network => "只能通过指定端口上网",
-            Self::Device => "读不到主机名、型号、芯片和序列号",
+            Self::Device => "读不到真实主机名、序列号、硬件 UUID 和网卡",
             Self::OsVersion => "看不到系统版本",
             Self::GitUser => "看不到 Git 用户名",
             Self::Locale => "时区和语言与设置一致",
@@ -110,7 +110,14 @@ pub fn run(paths: &Paths, rules: Rules, exec: &Path, env: &Env, config: &Config)
     let works = |ok: bool| if ok { Outcome::Pass } else { Outcome::Fail };
     [
         (Item::Network, hidden(rules.network, probe::network())),
-        (Item::Device, hidden(rules.device, probe::device())),
+        (
+            Item::Device,
+            works(
+                probe::device().is_empty()
+                    && config.has_host_alias()
+                    && env.get("HOSTNAME") == Some(&config.host_alias),
+            ),
+        ),
         (Item::OsVersion, hidden(rules.os_version, probe::os_version())),
         (Item::GitUser, hidden(rules.git_user, probe::git_user(&paths.home))),
         (Item::Locale, works(probe::locale(&paths.home, rules).is_empty() && locale_matches(config, env))),
