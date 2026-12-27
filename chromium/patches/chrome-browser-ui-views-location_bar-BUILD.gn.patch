@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/views/location_bar/BUILD.gn b/chrome/browser/ui/views/location_bar/BUILD.gn
+index b58241b75d0839bfab0545981854cf42d815b9e6..9572926fc50fe2bfbe29e257575d30aad73ddab4 100644
+--- a/chrome/browser/ui/views/location_bar/BUILD.gn
++++ b/chrome/browser/ui/views/location_bar/BUILD.gn
+@@ -117,6 +117,7 @@ source_set("impl") {
+       "//chrome/browser/extensions",
+       "//chrome/browser/extensions/api/omnibox",
+       "//chrome/browser/glic",
++      "//chrome/browser/islet:fonts",
+       "//chrome/browser/page_info",
+       "//chrome/browser/record_replay:impl",
+       "//chrome/browser/search_engines",

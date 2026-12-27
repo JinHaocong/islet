@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/color/BUILD.gn b/chrome/browser/ui/color/BUILD.gn
+index b1ded4077a15b0c326c5a5ef44bf721b757f7e45..c57faae3694a053d425cc455f911ee1f73edab7a 100644
+--- a/chrome/browser/ui/color/BUILD.gn
++++ b/chrome/browser/ui/color/BUILD.gn
+@@ -52,6 +52,7 @@ source_set("mixers") {
+     ":color_headers",
+     "//build:branding_buildflags",
+     "//chrome/app/theme:theme_resources",
++    "//chrome/browser/islet:colors",
+     "//chrome/browser/task_manager/common",
+     "//chrome/browser/themes",
+     "//chrome/browser/ui:ui_features",

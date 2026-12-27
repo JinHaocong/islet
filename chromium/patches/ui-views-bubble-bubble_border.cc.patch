@@ -1,0 +1,23 @@
+diff --git a/ui/views/bubble/bubble_border.cc b/ui/views/bubble/bubble_border.cc
+index b5db4fbe6e3a4d4271aa26a81de37b6e503ce611..3a3253ffd8ae56b04bb7af9438e6f7118cd6735d 100644
+--- a/ui/views/bubble/bubble_border.cc
++++ b/ui/views/bubble/bubble_border.cc
+@@ -157,7 +157,17 @@ const gfx::ShadowValues& GetShadowValues(
+   }
+ 
+   gfx::ShadowValues shadows;
+-  if (elevation.has_value()) {
++  if (elevation == BubbleBorder::kIsletElevation) {
++    // 数值来自稿件的 --nfc-shadow-overlay。
++    const bool dark = color == SK_ColorBLACK;
++    const SkColor base = dark ? SK_ColorBLACK : SkColorSetRGB(20, 20, 18);
++    shadows = gfx::ShadowValues({
++        {gfx::Vector2d(0, dark ? 24 : 22), dark ? 80 : 70.0,
++         SkColorSetA(base, dark ? 0x80 : 0x2B)},
++        {gfx::Vector2d(0, dark ? 8 : 6), dark ? 24 : 20.0,
++         SkColorSetA(base, dark ? 0x33 : 0x0E)},
++    });
++  } else if (elevation.has_value()) {
+     CHECK_GE(elevation.value(), 0, base::NotFatalUntil::M163);
+     auto shadow_colors_map =
+         ShadowElevationToColorsMap(shadow_type, color_provider);

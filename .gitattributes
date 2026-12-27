@@ -1,0 +1,9 @@
+# 补丁中的空白上下文行和已签名内核的输入必须逐字节保留。
+chromium/** -text
+chromium/patches/*.patch whitespace=-blank-at-eol,-blank-at-eof
+ui/src/browser/page.mojom-webui.ts -text linguist-generated=true
+
+# 已确认的设计预览带校验清单，保留导出时的换行与空白。
+design/** -text
+design/v7/try.html linguist-generated=true whitespace=-blank-at-eol
+design/v7/index.html linguist-generated=true

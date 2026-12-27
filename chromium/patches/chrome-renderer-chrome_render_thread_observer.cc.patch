@@ -1,0 +1,27 @@
+diff --git a/chrome/renderer/chrome_render_thread_observer.cc b/chrome/renderer/chrome_render_thread_observer.cc
+index e8a78b8b848dd0548f564af82e69c6a92187574c..e51deb57c5b783c99ce9cd8d0c109dbac9bbccd8 100644
+--- a/chrome/renderer/chrome_render_thread_observer.cc
++++ b/chrome/renderer/chrome_render_thread_observer.cc
+@@ -50,6 +50,7 @@
+ #include "third_party/blink/public/platform/web_url.h"
+ #include "third_party/blink/public/web/web_document.h"
+ #include "third_party/blink/public/web/web_frame.h"
++#include "third_party/blink/public/web/web_islet_identity.h"
+ #include "third_party/blink/public/web/web_security_policy.h"
+ #include "third_party/blink/public/web/web_view.h"
+ 
+@@ -225,6 +226,14 @@ void ChromeRenderThreadObserver::SetConfiguration(
+   dynamic_params_ = std::move(params);
+ }
+ 
++void ChromeRenderThreadObserver::SetIsletIdentity(const std::string& timezone,
++                                                  const std::string& language,
++                                                  bool hide_gpu) {
++  blink::WebIsletIdentity::Change(blink::WebString::FromUtf8(timezone),
++                                  blink::WebString::FromUtf8(language),
++                                  hide_gpu);
++}
++
+ void ChromeRenderThreadObserver::SetConfigurationOnProcessLockUpdate(
+     chrome::mojom::StaticParamsPtr params) {
+   // Ensure static renderer configuration parameters are set once.

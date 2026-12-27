@@ -1,0 +1,12 @@
+diff --git a/third_party/blink/public/BUILD.gn b/third_party/blink/public/BUILD.gn
+index f0870ad97cc82c8efa949632698d7976024d88b2..ba2343be0817ecf56ff0ece7dc084213cff83647 100644
+--- a/third_party/blink/public/BUILD.gn
++++ b/third_party/blink/public/BUILD.gn
+@@ -331,6 +331,7 @@ source_set("blink_headers") {
+     "web/web_input_method_controller.h",
+     "web/web_interaction_effects_monitor.h",
+     "web/web_interaction_effects_monitor_observer.h",
++    "web/web_islet_identity.h",
+     "web/web_label_element.h",
+     "web/web_language_detection_details.h",
+     "web/web_lifecycle_update.h",

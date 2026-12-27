@@ -1,0 +1,122 @@
+.nfc-plan-detail-page,
+.nfc-scan-detail-page,
+.nfc-advanced-dedupe-page,
+.nfc-organizer-preview-page,
+.nfc-workflow-builder-page {
+  gap: 18px;
+}
+
+.nfc-plan-header-meta {
+  gap: 6px;
+}
+
+.nfc-plan-detail-page .nfc-plan-summary,
+.nfc-scan-detail-page .nfc-scan-summary,
+.nfc-advanced-dedupe-page > .nfc-data-panel:first-of-type {
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+  box-shadow: none;
+}
+
+.nfc-root-list {
+  padding: 12px 14px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+.nfc-root-list-values {
+  gap: 6px;
+}
+
+.nfc-plan-detail-page .nfc-plan-action-surface {
+  margin-bottom: 18px;
+  padding: 11px 13px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft)) !important;
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control)) !important;
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+  box-shadow: none;
+}
+
+.nfc-plan-detail-page .nfc-plan-alert-stack,
+.nfc-advanced-dedupe-page .nfc-dedupe-stage-stack {
+  gap: 10px;
+}
+
+.nfc-plan-detail-page .nfc-page-alert,
+.nfc-scan-detail-page .nfc-page-alert,
+.nfc-advanced-dedupe-page .nfc-page-alert {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+}
+
+.nfc-duplicate-member-table,
+.nfc-duplicate-member-list,
+.nfc-plan-item-paths {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft));
+}
+
+.nfc-duplicate-member,
+.nfc-plan-item-path-row {
+  border-bottom-color: var(--nfc-v49-line, var(--nfc-border-soft));
+}
+
+.nfc-dedupe-editor-wrap {
+  padding: 18px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-lg, var(--nfc-radius-workspace));
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+.nfc-dedupe-config-actions {
+  margin-top: 16px;
+  padding: 13px 0 0;
+  border-top: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  background: transparent;
+}
+
+.nfc-dedupe-plan-surface {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+.nfc-workflow-preview-panel {
+  overflow: hidden;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-lg, var(--nfc-radius-workspace));
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+  box-shadow: var(--nfc-v49-shadow-soft, none);
+}
+
+.nfc-workflow-preview-body {
+  background: transparent;
+}
+
+.nfc-organizer-preview-page .nfc-organizer-metric-grid {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.nfc-organizer-preview-page .nfc-organizer-preview-filter {
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+.nfc-overlay-section {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft)) !important;
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control)) !important;
+  background: var(--nfc-v49-surface, var(--nfc-surface-1)) !important;
+}
+
+.nfc-code-block {
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+@media (max-width: 767px) {
+  .nfc-dedupe-editor-wrap {
+    padding: 13px 12px;
+  }
+}

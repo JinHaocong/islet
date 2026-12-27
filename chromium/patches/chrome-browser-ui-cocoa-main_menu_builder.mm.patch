@@ -1,0 +1,52 @@
+diff --git a/chrome/browser/ui/cocoa/main_menu_builder.mm b/chrome/browser/ui/cocoa/main_menu_builder.mm
+index 5e507eb268a573f8dd8f2b68facffe2c85344e0c..0d04943a9a620074f4ad69d855d82a23316b87d8 100644
+--- a/chrome/browser/ui/cocoa/main_menu_builder.mm
++++ b/chrome/browser/ui/cocoa/main_menu_builder.mm
+@@ -6,10 +6,12 @@
+ 
+ #include <AvailabilityVersions.h>
+ 
++#include "base/strings/sys_string_conversions.h"
+ #include "base/feature_list.h"
+ #include "base/i18n/rtl.h"
+ #include "base/mac/mac_util.h"
+ #include "build/branding_buildflags.h"
++#include "chrome/browser/islet/text.h"
+ #include "chrome/app/chrome_command_ids.h"
+ #include "chrome/browser/browser_features.h"
+ #include "chrome/browser/browser_process.h"
+@@ -88,11 +90,6 @@ NSMenuItem* BuildAppMenu(NSApplication* nsapp,
+               Item(IDS_SHOW_ALL_MAC)
+                   .action(@selector(unhideAllApplications:)),
+               Item().is_separator(),
+-              Item(IDS_CONFIRM_TO_QUIT_OPTION)
+-                  .target(app_delegate)
+-                  .action(@selector(toggleConfirmToQuit:))
+-                  .remove_if(is_pwa),
+-              Item().is_separator(),
+               Item(IDS_EXIT_MAC)
+                   .string_format_1(product_name)
+                   .tag(IDC_EXIT)
+@@ -123,6 +120,11 @@ NSMenuItem* BuildFileMenu(NSApplication* nsapp,
+               Item(IDS_NEW_TAB_MAC)
+                   .command_id(IDC_NEW_TAB)
+                   .remove_if(is_pwa),
++              Item()
++                  .string_format_1(islet::Text(u"新建 Claude 会话",
++                                               u"New Claude Session"))
++                  .command_id(IDC_ISLET_NEW_CLAUDE)
++                  .remove_if(is_pwa),
+               Item(IDS_NEW_WINDOW_MAC)
+                   .command_id(IDC_NEW_WINDOW),
+               Item(IDS_NEW_INCOGNITO_WINDOW_MAC)
+@@ -676,7 +678,9 @@ NSMenuItem* MenuItemBuilder::Build() const {
+   }
+ 
+   NSString* title;
+-  if (!string_arg1_.empty()) {
++  if (!string_id_ && !string_arg1_.empty()) {
++    title = base::SysUTF16ToNSString(string_arg1_);
++  } else if (!string_arg1_.empty()) {
+     title = l10n_util::GetNSStringFWithFixup(string_id_, string_arg1_);
+   } else {
+     title = l10n_util::GetNSStringWithFixup(string_id_);

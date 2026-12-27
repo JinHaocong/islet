@@ -1,0 +1,31 @@
+diff --git a/third_party/blink/renderer/core/timezone/timezone_controller.cc b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+index 270c78bfd0332ed53e21db79b02abac8cc1209a5..d968307e7c64932ab8eef82b3dbbaaab1c71c879 100644
+--- a/third_party/blink/renderer/core/timezone/timezone_controller.cc
++++ b/third_party/blink/renderer/core/timezone/timezone_controller.cc
+@@ -110,6 +110,10 @@ void TimeZoneController::Init() {
+       base::FeatureList::IsEnabled(features::kWebUIBypassMojoConnections)) {
+     return;
+   }
++  // Islet 的时区由浏览器设置，不跟随 Mac 的变化。
++  if (base::CommandLine::ForCurrentProcess()->HasSwitch("islet-timezone")) {
++    return;
++  }
+   // monitor must not use HeapMojoRemote. TimeZoneController is not managed by
+   // Oilpan. monitor is only used to bind receiver_ here and never used
+   // again.
+@@ -274,4 +278,15 @@ const String& TimeZoneController::GetHostTimezoneId() {
+ void TimeZoneController::ChangeTimeZoneForTesting(const String& timezone) {
+   instance().OnTimeZoneChange(timezone);
+ }
++
++// static
++void TimeZoneController::SetIsletTimeZone(const String& timezone_id) {
++  {
++    base::AutoLock locker(instance().lock_);
++    if (timezone_id.empty() || timezone_id == instance().GetHostTimezoneId()) {
++      return;
++    }
++  }
++  instance().OnTimeZoneChange(timezone_id);
++}
+ }  // namespace blink

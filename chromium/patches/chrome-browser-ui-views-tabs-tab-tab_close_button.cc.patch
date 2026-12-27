@@ -1,0 +1,49 @@
+diff --git a/chrome/browser/ui/views/tabs/tab/tab_close_button.cc b/chrome/browser/ui/views/tabs/tab/tab_close_button.cc
+index 775a64fad9668c12ab3d2ae8cb94c494571637f0..134b4998ceeaf4170b5eb5ef7d4cc5710c67ee70 100644
+--- a/chrome/browser/ui/views/tabs/tab/tab_close_button.cc
++++ b/chrome/browser/ui/views/tabs/tab/tab_close_button.cc
+@@ -33,10 +33,12 @@
+ #endif
+ 
+ namespace {
++constexpr int kCornerRadius = 6;
++
+ gfx::Size GetButtonSize() {
+   // The close button is larger than the icon inside to provide a larger hit
+   // target.
+-  constexpr int kButtonPadding = 12;
++  constexpr int kButtonPadding = 9;
+   const int icon_size = GetLayoutConstant(LayoutConstant::kTabCloseButtonSize);
+   const int button_size = icon_size + kButtonPadding;
+   return gfx::Size(button_size, button_size);
+@@ -58,8 +60,8 @@ TabCloseButton::TabCloseButton(PressedCallback pressed_callback,
+   SetHasInkDropActionOnClick(true);
+ 
+   views::InkDrop::Get(this)->SetMode(views::InkDropHost::InkDropMode::ON);
+-  views::InkDrop::Get(this)->SetHighlightOpacity(0.16f);
+-  views::InkDrop::Get(this)->SetVisibleOpacity(0.14f);
++  views::InkDrop::Get(this)->SetHighlightOpacity(0.07f);
++  views::InkDrop::Get(this)->SetVisibleOpacity(0.07f);
+ 
+   SetImageCentered(true);
+ 
+@@ -77,7 +79,8 @@ TabCloseButton::TabCloseButton(PressedCallback pressed_callback,
+   // TODO(http://crbug.com/40120351): Make ink drops in RTL work the same way as
+   // focus rings.
+   auto ink_drop_highlight_path =
+-      std::make_unique<views::CircleHighlightPathGenerator>(gfx::Insets());
++      std::make_unique<views::RoundRectHighlightPathGenerator>(gfx::Insets(),
++                                                               kCornerRadius);
+   ink_drop_highlight_path->set_use_contents_bounds(true);
+   ink_drop_highlight_path->set_use_mirrored_rect(true);
+   views::HighlightPathGenerator::Install(this,
+@@ -87,7 +90,8 @@ TabCloseButton::TabCloseButton(PressedCallback pressed_callback,
+   // TODO(http://crbug.com/40120351): Once this bug is solved and explicit
+   // mirroring for ink drops is not needed, we can combine these two.
+   auto ring_highlight_path =
+-      std::make_unique<views::CircleHighlightPathGenerator>(gfx::Insets());
++      std::make_unique<views::RoundRectHighlightPathGenerator>(gfx::Insets(),
++                                                               kCornerRadius);
+   ring_highlight_path->set_use_contents_bounds(true);
+   views::FocusRing::Get(this)->SetPathGenerator(std::move(ring_highlight_path));
+ 

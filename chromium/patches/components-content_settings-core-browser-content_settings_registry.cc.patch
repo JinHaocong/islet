@@ -1,0 +1,14 @@
+diff --git a/components/content_settings/core/browser/content_settings_registry.cc b/components/content_settings/core/browser/content_settings_registry.cc
+index 7857beaf61f4c83ff6d47350d305823cf14b11ce..d33ec7cade735e7ba89f3199b7ab0e866b4d10a3 100644
+--- a/components/content_settings/core/browser/content_settings_registry.cc
++++ b/components/content_settings/core/browser/content_settings_registry.cc
+@@ -145,7 +145,8 @@ void ContentSettingsRegistry::Init() {
+            ContentSettingsInfo::INHERIT_IN_INCOGNITO,
+            PermissionSettingsInfo::EXCEPTIONS_ON_SECURE_AND_INSECURE_ORIGINS);
+ 
+-  Register(ContentSettingsType::GEOLOCATION, "geolocation", CONTENT_SETTING_ASK,
++  // 定位会给出 Mac 的真实位置，所以默认拒绝。
++  Register(ContentSettingsType::GEOLOCATION, "geolocation", CONTENT_SETTING_BLOCK,
+            WebsiteSettingsInfo::UNSYNCABLE, /*allowlisted_primary_schemes=*/{},
+            /*valid_settings=*/
+            {CONTENT_SETTING_ALLOW, CONTENT_SETTING_BLOCK, CONTENT_SETTING_ASK},

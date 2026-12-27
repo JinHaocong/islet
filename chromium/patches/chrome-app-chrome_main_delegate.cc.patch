@@ -1,0 +1,28 @@
+diff --git a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc
+index 2a95c14be1b94fc7f4b2f8fd949c8aa215c4c6c9..1c2ceb87ddf60e5d01a6cbe65fc128a71a9b498f 100644
+--- a/chrome/app/chrome_main_delegate.cc
++++ b/chrome/app/chrome_main_delegate.cc
+@@ -51,6 +51,7 @@
+ #include "chrome/common/chrome_switches.h"
+ #include "chrome/common/chrome_version.h"
+ #include "chrome/common/crash_keys.h"
++#include "chrome/common/islet/identity.h"
+ #include "chrome/common/logging_chrome.h"
+ #include "chrome/common/profiler/chrome_thread_group_profiler_client.h"
+ #include "chrome/common/profiler/chrome_thread_profiler_client.h"
+@@ -1711,6 +1712,15 @@ void ChromeMainDelegate::PreSandboxStartup() {
+         ui::ResourceBundle::InitSharedInstanceWithLocale(
+             locale, nullptr, ui::ResourceBundle::LOAD_COMMON_RESOURCES);
+ 
++    if (process_type == switches::kRendererProcess) {
++      islet::ApplyTimezone(command_line);
++      // 没有对应的界面翻译时，上面会退回 Mac 的语言，所以在这里再设置一次。
++      if (auto language = base::i18n::GetLanguageTagFromString(locale)) {
++        base::i18n::SetDefaultIcuLocale(base::i18n::DefaultIcuLocaleSetterKey(),
++                                        *language);
++      }
++    }
++
+     base::FilePath resources_pack_path;
+     base::PathService::Get(chrome::FILE_RESOURCES_PACK, &resources_pack_path);
+     ui::ResourceBundle::GetSharedInstance().AddDataPackFromPath(

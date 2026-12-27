@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/net/proxy_service_factory.cc b/chrome/browser/net/proxy_service_factory.cc
+index d60463495c24bba79d06ce5fddc025c109a7e1e0..fb8d79032a16a940d5f89dca127b10e14c6ee82b 100644
+--- a/chrome/browser/net/proxy_service_factory.cc
++++ b/chrome/browser/net/proxy_service_factory.cc
+@@ -9,6 +9,7 @@
+ #include "base/task/single_thread_task_runner.h"
+ #include "build/build_config.h"
+ #include "build/chromeos_buildflags.h"
++#include "chrome/browser/islet/proxy_config_service.h"
+ #include "components/proxy_config/pref_proxy_config_tracker_impl.h"
+ #include "content/public/browser/browser_task_traits.h"
+ #include "content/public/browser/browser_thread.h"
+@@ -31,6 +32,11 @@ ProxyServiceFactory::CreateProxyConfigService(PrefProxyConfigTracker* tracker,
+             !BrowserThread::IsThreadInitialized(BrowserThread::UI),
+         base::NotFatalUntil::M161);
+ 
++  // Islet 只用设置里的端口，系统代理、扩展程序和命令行都不能改。
++  if (tracker) {
++    return std::make_unique<islet::ProxyConfigService>();
++  }
++
+   std::unique_ptr<net::ProxyConfigService> base_service;
+ 
+ #if !BUILDFLAG(IS_CHROMEOS)

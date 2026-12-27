@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/views/extensions/BUILD.gn b/chrome/browser/ui/views/extensions/BUILD.gn
+index bd7c40c02973c453be3977cc67b73fc4ea9c7819..b488f3a41b357ba7e30d24b27195ea3f06d1a106 100644
+--- a/chrome/browser/ui/views/extensions/BUILD.gn
++++ b/chrome/browser/ui/views/extensions/BUILD.gn
+@@ -937,6 +937,7 @@ source_set("extensions_toolbar_desktop") {
+     ":extensions_toolbar_button",
+     ":extensions_toolbar_desktop_view_controller",
+     ":extensions_views_utils",
++    "//chrome/browser/islet",
+     "//chrome/browser/ui:ui_features",
+     "//chrome/browser/ui/user_education",
+     "//chrome/browser/ui/views/frame:browser_view_header",

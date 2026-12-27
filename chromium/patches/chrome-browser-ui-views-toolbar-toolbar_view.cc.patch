@@ -1,0 +1,56 @@
+diff --git a/chrome/browser/ui/views/toolbar/toolbar_view.cc b/chrome/browser/ui/views/toolbar/toolbar_view.cc
+index 92f0a46aa4976d206b03b5552c710d4217fe177c..35037cfc75bd47fc1255a634e6332964a8153650 100644
+--- a/chrome/browser/ui/views/toolbar/toolbar_view.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_view.cc
+@@ -38,6 +38,9 @@
+ #include "chrome/browser/glic/public/service/legacy_glic_activity_manager.h"
+ #include "chrome/browser/media/router/media_router_feature.h"
+ #include "chrome/browser/performance_manager/public/user_tuning/user_tuning_utils.h"
++#include "chrome/browser/islet/ui/views/environment_button.h"
++#include "chrome/browser/islet/ui/views/panels.h"
++#include "chrome/browser/islet/ui/views/setup_mode.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/profiles/profiles_state.h"
+ #include "chrome/browser/themes/theme_properties.h"
+@@ -134,6 +137,7 @@
+ #include "components/send_tab_to_self/features.h"
+ #include "components/signin/public/base/signin_buildflags.h"
+ #include "components/strings/grit/components_strings.h"
++#include "components/vector_icons/vector_icons.h"
+ #include "content/public/browser/render_view_host.h"
+ #include "content/public/browser/web_contents.h"
+ #include "third_party/skia/include/core/SkPath.h"
+@@ -411,6 +415,8 @@ void ToolbarView::Init() {
+ 
+   PrefService* const prefs = browser_->GetProfile()->GetPrefs();
+ 
++  islet_panels_ = std::make_unique<islet::Panels>(*browser_view_);
++
+   std::unique_ptr<ExtensionsToolbarDesktop> extensions_container;
+   std::unique_ptr<ToolbarDivider> toolbar_divider;
+ 
+@@ -612,6 +618,13 @@ void ToolbarView::Init() {
+     overflow_button_->SetVisible(false);
+   }
+ 
++  islet_environment_ =
++      AddChildView(std::make_unique<islet::EnvironmentButton>(*islet_panels_));
++  // 与 ⌘, 共用设置命令，重复点击会切换到已打开的设置页。
++  auto* const islet_settings = AddChildView(std::make_unique<ToolbarButton>(
++      base::BindRepeating(callback, browser_, IDC_OPTIONS)));
++  islet_settings->SetVectorIcon(vector_icons::kSettingsIcon);
++
+   // WebUI app menu button handles these internally, so no need to set these
+   // properties here, and the control is added as part of the WebUI toolbar.
+   if (!features::IsWebUIAppMenuButtonEnabled()) {
+@@ -680,6 +693,10 @@ void ToolbarView::Init() {
+   }
+ 
+   InitLayout();
++  if (app_menu_button_) {
++    islet_setup_ = std::make_unique<islet::SetupMode>(
++        *this, *islet_environment_, *islet_settings, *app_menu_button_);
++  }
+ 
+   for (auto* button : std::array<views::Button*, 5>{back_, forward_, reload_,
+                                                     home_, avatar_}) {

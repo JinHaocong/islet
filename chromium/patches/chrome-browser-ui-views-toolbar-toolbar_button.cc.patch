@@ -1,0 +1,32 @@
+diff --git a/chrome/browser/ui/views/toolbar/toolbar_button.cc b/chrome/browser/ui/views/toolbar/toolbar_button.cc
+index 5b68946051efeac5e7cf3747b6312281b1f6cfb5..e702f48366ec05cc7ed4e24d9efd61e6702a70cc 100644
+--- a/chrome/browser/ui/views/toolbar/toolbar_button.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_button.cc
+@@ -134,6 +134,8 @@ ToolbarButton::ToolbarButton(PressedCallback callback,
+ 
+   SetFocusBehavior(FocusBehavior::ACCESSIBLE_ONLY);
+   views::FocusRing::Get(this)->SetOutsetFocusRingDisabled(true);
++  // 窗口在后台时按钮不变淡，变淡只表示不可用。
++  SetAppearDisabledInInactiveWidget(false);
+ }
+ 
+ ToolbarButton::~ToolbarButton() = default;
+@@ -165,8 +167,7 @@ void ToolbarButton::ClearHighlight() {
+ }
+ 
+ int ToolbarButton::GetRoundedCornerRadius() const {
+-  return ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+-      views::Emphasis::kMaximum, GetTargetSize());
++  return kToolbarInkDropCornerRadius;
+ }
+ 
+ float ToolbarButton::GetCornerRadiusFor(ToolbarButton::Edge edge) const {
+@@ -253,7 +254,7 @@ SkColor ToolbarButton::GetForegroundColor(ButtonState state) const {
+     case ButtonState::STATE_PRESSED:
+       return color_provider->GetColor(kColorToolbarButtonIconPressed);
+     case ButtonState::STATE_DISABLED:
+-      return color_provider->GetColor(kColorToolbarButtonIconInactive);
++      return color_provider->GetColor(kColorToolbarButtonIconDisabled);
+     case ButtonState::STATE_NORMAL:
+       return color_provider->GetColor(kColorToolbarButtonIcon);
+     default:

@@ -1,0 +1,14 @@
+diff --git a/ui/views/bubble/bubble_border.h b/ui/views/bubble/bubble_border.h
+index 77bb3f25905e2c76f1f62513e99965713836b552..dc1daa41d4e07d6b3db485ab29943a4d66d94559 100644
+--- a/ui/views/bubble/bubble_border.h
++++ b/ui/views/bubble/bubble_border.h
+@@ -201,6 +201,9 @@ class VIEWS_EXPORT BubbleBorder : public Border {
+   void set_arrow_offset(int offset) { arrow_offset_ = offset; }
+   int arrow_offset() const { return arrow_offset_; }
+ 
++  // Islet 环境浮层和主菜单的阴影。
++  static constexpr int kIsletElevation = 1000;
++
+   // Sets the shadow elevation for MD shadows. A null |shadow_elevation| will
+   // yield the default BubbleBorder MD shadow.
+   void set_md_shadow_elevation(int shadow_elevation) {

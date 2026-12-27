@@ -1,0 +1,22 @@
+# 开发用的编译参数。正式版本（步骤 5.8）另用一份。
+target_cpu = "arm64"
+is_debug = false
+dcheck_always_on = false
+# 与正式版本一样合成一个程序，断网保护和受限区的检查结果才有参考价值。
+is_component_build = false
+# 不带调试信息，减少时间、内存和占用空间。
+symbol_level = 0
+blink_symbol_level = 0
+v8_symbol_level = 0
+# 本机 24 GB 内存，同时只做两个大的链接。
+concurrent_links = 2
+# 不带谷歌正在试验的功能，与正式版本的默认值相同。
+disable_fieldtrial_testing_config = true
+# 只在本机编译，不连接谷歌的远程编译服务。
+use_siso = true
+use_remoteexec = false
+# 本机的 Xcode 比官方用的新，新增的警告不当成错误。
+treat_warnings_as_errors = false
+# 普通网站的视频多数是 H.264 和 AAC，默认的 Chromium 不带。
+proprietary_codecs = true
+ffmpeg_branding = "Chrome"

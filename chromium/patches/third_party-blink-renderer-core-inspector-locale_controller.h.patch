@@ -1,0 +1,14 @@
+diff --git a/third_party/blink/renderer/core/inspector/locale_controller.h b/third_party/blink/renderer/core/inspector/locale_controller.h
+index 92f53136cfa9aeb95e975d294789d4a21266f259..a24cc085af1033c482f698e1546a5e36569e1f4e 100644
+--- a/third_party/blink/renderer/core/inspector/locale_controller.h
++++ b/third_party/blink/renderer/core/inspector/locale_controller.h
+@@ -20,6 +20,9 @@ class LocaleController {
+ 
+   String SetLocaleOverride(const String& locale, bool is_claiming_override);
+ 
++  // Islet 的自定义语言。开发者工具里的临时设置优先。
++  void SetEmbedderLocale(const String& locale);
++
+  private:
+   LocaleController();
+   ~LocaleController() = default;

@@ -1,0 +1,12 @@
+diff --git a/chrome/app/chrome_command_ids.h b/chrome/app/chrome_command_ids.h
+index 0756115e0919cdf653be6ef80d3f8cee860541cd..54e0b834c5609eef79364eba793797ddc158c288 100644
+--- a/chrome/app/chrome_command_ids.h
++++ b/chrome/app/chrome_command_ids.h
+@@ -39,6 +39,7 @@
+ #define IDC_CLOSE_WINDOW                34012
+ #define IDC_NEW_TAB                     34014
+ #define IDC_CLOSE_TAB                   34015
++#define IDC_ISLET_NEW_CLAUDE            34999
+ #define IDC_SELECT_NEXT_TAB             34016
+ #define IDC_SELECT_PREVIOUS_TAB         34017
+ #define IDC_CYCLE_TO_NEXT_TAB           34062

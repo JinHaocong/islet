@@ -1,0 +1,32 @@
+diff --git a/chrome/browser/ui/unload_controller.cc b/chrome/browser/ui/unload_controller.cc
+index e359e9cc62b7ed934bb44b4c7fe7aeec0b799e12..49d03f164e48a150f294ee327b2dff20d9a12f9d 100644
+--- a/chrome/browser/ui/unload_controller.cc
++++ b/chrome/browser/ui/unload_controller.cc
+@@ -14,6 +14,8 @@
+ #include "chrome/browser/devtools/devtools_window.h"
+ #include "chrome/browser/download/download_core_service.h"
+ #include "chrome/browser/download/download_core_service_factory.h"
++#include "chrome/browser/islet/address.h"
++#include "chrome/browser/islet/ui/tabs.h"
+ #include "chrome/browser/lifetime/application_lifetime_desktop.h"
+ #include "chrome/browser/lifetime/browser_shutdown.h"
+ #include "chrome/browser/sessions/session_service_base.h"
+@@ -240,11 +242,17 @@ UnloadController::~UnloadController() {
+ bool UnloadController::ShouldRunUnloadListenerBeforeClosing(
+     content::WebContents* web_contents) {
+   return !force_skip_warning_user_on_close_ &&
+-         ShouldRunUnloadEventsHelper(web_contents);
++         (islet::PageKind(web_contents->GetVisibleURL()) == "claude" ||
++          ShouldRunUnloadEventsHelper(web_contents));
+ }
+ 
+ bool UnloadController::RunUnloadListenerBeforeClosing(
+     content::WebContents* web_contents) {
++  // Claude 会话还在运行时先问一下。关闭整个窗口时不问，会话留在后台。
++  if (!force_skip_warning_user_on_close_ && !is_attempting_to_close_browser() &&
++      islet::AskBeforeClosing(web_contents)) {
++    return true;
++  }
+   return !force_skip_warning_user_on_close_ &&
+          RunUnloadEventsHelper(web_contents);
+ }

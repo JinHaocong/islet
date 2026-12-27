@@ -1,0 +1,17 @@
+diff --git a/chrome/browser/ui/views/tabs/tab/tab_icon.cc b/chrome/browser/ui/views/tabs/tab/tab_icon.cc
+index 63c5e6a47e9387bb878d959e985d4d8931bede3d..3a8fa9e6bd9617dd102d308b9cfdf99d2d8c45fb 100644
+--- a/chrome/browser/ui/views/tabs/tab/tab_icon.cc
++++ b/chrome/browser/ui/views/tabs/tab/tab_icon.cc
+@@ -588,10 +588,10 @@ void TabIcon::UpdateThemedFavicon() {
+     return;
+   }
+ 
+-  if (!GetNonDefaultFavicon() || should_themify_favicon_) {
++  if (should_themify_favicon_) {
+     themed_favicon_ = tabs::ThemeFaviconForTab(
+         favicon_.Rasterize(GetColorProvider()), *GetColorProvider());
+-  } else if (is_monochrome_favicon_) {
++  } else if (is_monochrome_favicon_ || !GetNonDefaultFavicon()) {
+     themed_favicon_ = tabs::ThemeMonochromeFaviconForTab(
+         favicon_.Rasterize(GetColorProvider()), *GetColorProvider(),
+         is_active_tab_);

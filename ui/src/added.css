@@ -1,0 +1,27 @@
+/* 原生页面、xterm 和 WebUI 浮层共用的基础布局。 */
+.islet-terminal.is-live { display: flex; overflow: hidden; padding: 14px 12px 8px 20px; white-space: normal; overflow-wrap: normal; }
+.islet-terminal.is-live > div { flex: 1; min-width: 0; min-height: 0; }
+.islet-terminal.is-live .xterm { height: 100%; }
+.islet-terminal.is-live .xterm .xterm-viewport { background: none !important; }
+.islet-terminal.is-live[data-phase='ended'], .islet-terminal.is-live[data-phase='lost'] { opacity: .62; }
+.islet-terminal > .islet-halt { margin-block: 8vh 0; }
+/* 稿件里的高度包含标签栏和地址栏（90 像素），真实页面不含，补上才能留出同样的空白。 */
+.islet-halt.is-page { padding-block: clamp(60px, 18 * (100vh + 90px) / 100, 170px); }
+
+html[lang='en'] .islet-claude .nfc-file-workspace-detail-fact { grid-template-columns: 82px minmax(0, 1fr); }
+
+/* 弹出的内容。边框、圆角、阴影和位置由浏览器窗口负责，稿件里的 312 和 238 都含两边各 1 像素的边框。 */
+html[data-panel], html[data-panel] body { background: transparent; }
+.islet-panel { position: absolute; font-family: var(--studio-font); font-size: 13px; }
+.islet-panel > .islet-popover { position: static; outline: 0; box-sizing: border-box; width: 310px; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+.islet-panel > .islet-popover.islet-menu { width: 236px; }
+/* 弹出内容的页面很窄，会用上手机尺寸的按钮，改回电脑上的高度。 */
+.islet-panel > .islet-popover .nfc-console-button-sm { height: 32px; min-height: 32px; }
+.islet-panel button:focus-visible { outline: 2px solid var(--nfc-tint); outline-offset: -2px; }
+
+.islet-update-check { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; }
+.islet-update-check [role=status] { color: var(--studio-muted); }
+.islet-update-steps { padding: 0; }
+.islet-update-steps li { line-height: 1.6; }
+.islet-update-steps li > div { gap: 6px; }
+.islet-update-steps button { flex: none; }

@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/ui/views/omnibox/omnibox_view_views.cc b/chrome/browser/ui/views/omnibox/omnibox_view_views.cc
+index 818a6ddcda496892a142b786a118102e7b4c9981..adf2bda7c429472bf6720d7d9f72e8f09690cdc6 100644
+--- a/chrome/browser/ui/views/omnibox/omnibox_view_views.cc
++++ b/chrome/browser/ui/views/omnibox/omnibox_view_views.cc
+@@ -2715,9 +2715,7 @@ void OmniboxViewViews::PerformDrop(
+ }
+ 
+ void OmniboxViewViews::UpdatePlaceholderTextColor() {
+-  SetPlaceholderTextColorId(omnibox::ShouldUseDimPlaceholderColor(*controller())
+-                                ? kColorOmniboxForegroundDisabled
+-                                : kColorOmniboxText);
++  SetPlaceholderTextColorId(kColorOmniboxForegroundDisabled);
+ }
+ 
+ BEGIN_METADATA(OmniboxViewViews)

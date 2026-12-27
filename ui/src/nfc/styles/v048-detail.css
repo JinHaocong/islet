@@ -1,0 +1,318 @@
+/* v0.4.8 detail polish
+ * Third-pass micro refinement for the right workspace.
+ * Navigation/sidebar selectors are intentionally forbidden here.
+ */
+
+:root {
+  --nfc-detail-row: 46px;
+  --nfc-detail-soft-fill: color-mix(in srgb, var(--nfc-premium-surface-subtle) 62%, transparent);
+  --nfc-detail-hover-fill: color-mix(in srgb, var(--nfc-premium-accent) 3.6%, transparent);
+  --nfc-detail-focus: 0 0 0 3px var(--nfc-premium-accent-soft);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Route-aware command rail                                                   */
+/* -------------------------------------------------------------------------- */
+
+
+.nfc-header-workspace {
+  padding-right: 16px;
+}
+
+.nfc-header-workspace-kicker {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nfc-header-workspace-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nfc-header-status-badge.is-safe {
+  color: var(--nfc-success) !important;
+  background: color-mix(in srgb, var(--nfc-success-soft) 54%, transparent) !important;
+}
+
+.nfc-header-status-badge.is-warning {
+  color: var(--nfc-warning) !important;
+  background: color-mix(in srgb, var(--nfc-warning-soft) 56%, transparent) !important;
+}
+
+.nfc-header-status-badge.is-danger {
+  color: var(--nfc-danger) !important;
+  background: color-mix(in srgb, var(--nfc-danger-soft) 60%, transparent) !important;
+}
+
+.nfc-header-status-badge.is-processing {
+  color: var(--nfc-premium-accent) !important;
+  background: var(--nfc-premium-accent-soft) !important;
+}
+
+.nfc-header-status-badge.is-idle,
+.nfc-header-status-badge.is-loading {
+  color: var(--nfc-premium-muted) !important;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Page header precision                                                      */
+/* -------------------------------------------------------------------------- */
+
+
+.nfc-page-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* Definition/spec surfaces                                                   */
+/* -------------------------------------------------------------------------- */
+
+.nfc-responsive-descriptions {
+  border-top: 1px solid var(--nfc-premium-line) !important;
+  border-bottom: 1px solid var(--nfc-premium-line) !important;
+  box-shadow: none !important;
+}
+
+.nfc-description-item {
+  border-right: 1px solid var(--nfc-premium-line);
+  border-bottom: 1px solid var(--nfc-premium-line);
+  background: transparent;
+}
+
+.nfc-description-item:nth-child(3n) {
+  border-right: 0;
+}
+
+.nfc-description-item:nth-last-child(-n + 3) {
+  border-bottom: 0;
+}
+
+.nfc-description-item dt {
+  letter-spacing: 0.025em;
+}
+
+.nfc-description-item dd {
+  line-height: 1.5;
+}
+
+.nfc-description-item dd.nfc-description-emphasis {
+  letter-spacing: -0.018em;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Native row actions                                                         */
+/* -------------------------------------------------------------------------- */
+
+
+/* -------------------------------------------------------------------------- */
+/* Status, path and metadata                                                  */
+/* -------------------------------------------------------------------------- */
+
+.nfc-status-badge {
+  gap: 5px;
+  min-height: 22px;
+  padding: 1px 7px;
+  font-size: 9.5px;
+  font-weight: 640;
+}
+
+.nfc-status-dot {
+  box-shadow: none;
+}
+
+.nfc-status-live .nfc-status-dot {
+  position: relative;
+}
+
+.nfc-status-live .nfc-status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.28;
+  animation: nfc-detail-live-pulse 1.8s ease-out infinite;
+}
+
+@keyframes nfc-detail-live-pulse {
+  0% { transform: scale(0.7); opacity: 0.34; }
+  75%, 100% { transform: scale(1.45); opacity: 0; }
+}
+
+.nfc-kind-badge,
+.nfc-operation-badge {
+  min-height: 21px;
+  padding: 1px 6px;
+  border: 0 !important;
+  background: var(--nfc-detail-soft-fill);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.nfc-code-path {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.nfc-target-path,
+.nfc-plan-item-path-row,
+.nfc-path-match-member {
+  gap: 8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Native loading and pagination                                              */
+/* -------------------------------------------------------------------------- */
+
+
+.nfc-mobile-pagination {
+  border-top: 1px solid var(--nfc-premium-line);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Page-specific finishing                                                    */
+/* -------------------------------------------------------------------------- */
+
+.nfc-dashboard-page .nfc-metric-card {
+  min-height: 108px;
+}
+
+.nfc-dashboard-page .nfc-metric-icon {
+  color: color-mix(in srgb, var(--nfc-premium-subtle) 84%, transparent);
+  font-size: 14px;
+}
+
+.nfc-dashboard-page .nfc-metric-value {
+  margin-top: 13px;
+}
+
+.nfc-dashboard-page .nfc-dashboard-main-column > .nfc-data-panel {
+  border-radius: 12px !important;
+}
+
+.nfc-plan-detail-page .nfc-plan-header-meta,
+.nfc-scan-detail-page .nfc-plan-header-meta,
+.nfc-workflow-builder-page .nfc-plan-header-meta {
+  align-items: center;
+  gap: 6px;
+}
+
+.nfc-plan-detail-page .nfc-lifecycle-step-copy strong {
+  color: var(--nfc-premium-text);
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+.nfc-plan-detail-page .nfc-lifecycle-step-copy span {
+  color: var(--nfc-premium-subtle);
+  font-size: 9.5px;
+}
+
+.nfc-workflow-builder-page .nfc-workflow-step-heading {
+  gap: 10px;
+}
+
+.nfc-workflow-builder-page .nfc-step-index {
+  width: 24px;
+  color: var(--nfc-premium-subtle);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header {
+  align-items: flex-end;
+}
+
+.nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel .nfc-data-panel-title {
+  font-size: 14px;
+}
+
+.nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel .nfc-data-panel-description {
+  max-width: 58ch;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Responsive                                                                 */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+
+
+  .nfc-header-workspace {
+    min-width: 120px;
+    max-width: 170px;
+  }
+}
+
+@media (max-width: 767px) {
+  .nfc-header-status {
+    padding: 2px;
+  }
+
+
+  .nfc-page-actions {
+    justify-content: flex-start;
+  }
+
+
+  .nfc-description-item {
+    border-right: 1px solid var(--nfc-premium-line);
+  }
+
+  .nfc-description-item:nth-child(3n) {
+    border-right: 1px solid var(--nfc-premium-line);
+  }
+
+  .nfc-description-item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .nfc-description-item:nth-last-child(-n + 3) {
+    border-bottom: 1px solid var(--nfc-premium-line);
+  }
+
+  .nfc-description-item:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+
+}
+
+@media (max-width: 420px) {
+
+
+  .nfc-description-item,
+  .nfc-description-item:nth-child(2n),
+  .nfc-description-item:nth-child(3n) {
+    min-height: 64px;
+    border-right: 0;
+    border-bottom: 1px solid var(--nfc-premium-line);
+  }
+
+  .nfc-description-item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--nfc-premium-line);
+  }
+
+  .nfc-description-item:last-child {
+    border-bottom: 0;
+  }
+
+  .nfc-header-status {
+    max-width: calc(100vw - 136px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfc-status-live .nfc-status-dot::after {
+    animation: none;
+  }
+.nfc-row-actions {
+    transition: none;
+  }
+}

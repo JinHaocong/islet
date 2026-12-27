@@ -1,0 +1,30 @@
+diff --git a/chrome/browser/ui/BUILD.gn b/chrome/browser/ui/BUILD.gn
+index 8efc130eb69255aa36fa0ba4aa317ab60b539d81..daa7b1e2b5c1e387e9f92220620c8e2a1c73a110 100644
+--- a/chrome/browser/ui/BUILD.gn
++++ b/chrome/browser/ui/BUILD.gn
+@@ -240,6 +240,8 @@ if (!is_android) {
+     deps = [
+       "//chrome/app:generated_resources",
+       "//chrome/browser/favicon",
++      "//chrome/browser/islet:pages",
++      "//chrome/browser/islet:ui",
+       "//chrome/browser/profiles:profile",
+       "//chrome/browser/resource_coordinator:mojo_bindings",
+       "//chrome/browser/search",
+@@ -323,6 +325,8 @@ if (!is_android) {
+       "//chrome/browser/history_clusters",
+       "//chrome/browser/indigo",
+       "//chrome/browser/indigo/resources:indigo_strings",
++      "//chrome/browser/islet",
++      "//chrome/browser/islet:ui",
+       "//chrome/browser/media/router:media_router_feature",
+       "//chrome/browser/multistep_filter/ui",
+       "//chrome/browser/prefs",
+@@ -1707,6 +1711,7 @@ if (!is_android) {
+       "//chrome/browser/bookmarks",
+       "//chrome/browser/extensions",
+       "//chrome/browser/file_system_access",
++      "//chrome/browser/islet:ui",
+       "//chrome/browser/policy",
+       "//chrome/browser/profiles:profile",
+       "//chrome/browser/signin",

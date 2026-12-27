@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>浏览器信息</title>
+<link rel="stylesheet" href="/islet.css">
+<style>body { margin: 0; -webkit-font-smoothing: antialiased; }</style>
+<article class="islet-site">
+  <small>示例网站</small>
+  <h1>这个网站能看到什么</h1>
+  <p>用来核对设置是否生效。改完时区或语言，刷新这个网页就会更新。</p>
+  <dl>
+    <div><dt>当地时间</dt><dd id="time"></dd></div>
+    <div><dt>时区</dt><dd id="zone"></dd></div>
+    <div><dt>语言</dt><dd id="language"></dd></div>
+    <div><dt>出口 IP</dt><dd>203.0.113.24（模拟，代理软件的出口）</dd></div>
+    <div><dt>本机局域网 IP</dt><dd id="local"></dd></div>
+    <div><dt>定位</dt><dd id="location"></dd></div>
+    <div><dt>显卡</dt><dd id="gpu"></dd></div>
+    <div><dt>处理器核数、屏幕、字体</dt><dd id="device"></dd></div>
+  </dl>
+  <p class="islet-site-foot" id="foot"></p>
+</article>
+<script type="module">
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  const language = navigator.language, zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  set('time', new Intl.DateTimeFormat(language, { dateStyle: 'full', timeStyle: 'short' }).format(new Date()));
+  set('zone', zone);
+  set('language', `${language}，${new Intl.DisplayNames('zh-CN', { type: 'language' }).of(language)}`);
+  const city = { 'America/Los_Angeles': '洛杉矶', 'Asia/Tokyo': '东京' }[zone] ?? zone;
+  set('foot', `Islet 用${city}时区，Mac 仍是原来的时区。`);
+
+  const gl = document.createElement('canvas').getContext('webgl2');
+  const debug = gl?.getExtension('WEBGL_debug_renderer_info');
+  const model = debug && gl.getParameter(debug.UNMASKED_RENDERER_WEBGL);
+  set('gpu', !model ? '读不到' : model.includes('Apple GPU') ? '只有通用名称' : '显示具体型号');
+  const canvas = document.createElement('canvas').getContext('2d');
+  const width = font => { canvas.font = `16px ${font}`; return canvas.measureText('iiiiWW').width; };
+  const visible = navigator.hardwareConcurrency > 0 && screen.width > 0 && screen.height > 0 && width('monospace') !== width('serif');
+  set('device', visible ? '能看到，与普通浏览器一样' : '部分信息不可见');
+  const permission = await navigator.permissions.query({ name: 'geolocation' });
+  set('location', { denied: '已拒绝', granted: '已允许', prompt: '需询问' }[permission.state]);
+
+  // 只检查这次 WebRTC 主机候选里有无明文地址，不使用外部 ICE 服务，不记录地址。
+  const peer = new RTCPeerConnection({ iceServers: [] });
+  let exposed = false;
+  try {
+    peer.createDataChannel('test');
+    const complete = new Promise(done => {
+      peer.onicecandidate = ({ candidate }) => {
+        if (!candidate) return done(true);
+        if (candidate.type === 'host' && /:|^\d+\.\d+\.\d+\.\d+$/.test(candidate.address)) exposed = true;
+      };
+    });
+    await peer.setLocalDescription(await peer.createOffer());
+    const finished = await Promise.race([complete, new Promise(done => setTimeout(done, 2500, false))]);
+    set('local', exposed ? '能读到' : finished ? '读不到' : '未完成检查');
+  } finally { peer.close(); }
+</script>
+</html>

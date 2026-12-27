@@ -1,0 +1,57 @@
+/* xterm 的链接与光标层自带 z-index，不能让透明画布拦截工具栏弹层的点击。 */
+.islet-chat-layout .islet-terminal { isolation: isolate; }
+/* 提醒菜单以终端工具栏为锚点，不占用或重排终端行列。 */
+.islet-chat-layout .nfc-file-workspace-toolbar { position: relative; overflow: visible; z-index: 1; }
+.islet-chat-layout .nfc-file-workspace-toolbar h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.islet-chat-layout .islet-bell[aria-expanded=true] { background: #ffffff18; color: #f4b18d; }
+.islet-reminders {
+  position: absolute;
+  top: 48px;
+  right: 44px;
+  width: min(326px, calc(100% - 52px));
+  max-height: calc(100dvh - 70px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid #52524c;
+  border-radius: 15px;
+  background: #292927;
+  box-shadow: 0 18px 44px #0006, 0 3px 12px #0003, inset 0 1px #ffffff08;
+  color: #f6f5ee;
+  transform-origin: calc(100% - 21px) 0;
+}
+.islet-reminders header { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 10px 0 18px; }
+.islet-reminders header strong { font-size: 14px; font-weight: 580; }
+.islet-reminders [role=radiogroup] { padding: 0 8px; }
+.islet-reminders [role=radio] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: start;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 11px;
+  gap: 12px;
+  white-space: normal;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 530;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.islet-reminders [role=radio] + button { margin-top: 3px; }
+.islet-reminders [role=radio] > svg { color: #bcbab4; }
+.islet-reminders [role=radio] > svg:last-child { margin-left: auto; }
+.islet-reminders [aria-checked=false] > svg:last-child { visibility: hidden; }
+.islet-reminders [role=radio]:hover { background: #ffffff0b; }
+.islet-reminders [aria-checked=true] { background: #49372e; color: #ffcfb5; }
+.islet-reminders [aria-checked=true]:hover { background: #534035; }
+.islet-reminders [aria-checked=true] > svg { color: #ffb18c; visibility: visible; }
+.islet-reminders small { display: block; font-size: 11.8px; font-weight: 400; color: #b9b8b2; margin-top: 3px; }
+.islet-reminders [aria-checked=true] small { color: #e3c5b5; }
+.islet-reminders p { display: flex; align-items: center; gap: 8px; margin: 0; padding: 13px 18px 15px; font-size: 12px; color: #bab9b2; }
+@media (prefers-reduced-motion: no-preference) {
+  .islet-reminders { animation: islet-bell-in .16s ease-out; }
+  @keyframes islet-bell-in { from { opacity: 0; transform: translateY(-3px) scale(.975); } }
+}

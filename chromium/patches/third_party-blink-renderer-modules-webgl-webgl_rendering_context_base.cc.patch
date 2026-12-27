@@ -1,0 +1,37 @@
+diff --git a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+index afc98792b62968f98c3a5eb5349fae4672f46c44..560364222d5e2005adc1d94a88c5abc2e784b51b 100644
+--- a/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
++++ b/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc
+@@ -89,6 +89,7 @@
+ #include "third_party/blink/renderer/core/html/media/html_video_element.h"
+ #include "third_party/blink/renderer/core/imagebitmap/image_bitmap.h"
+ #include "third_party/blink/renderer/core/inspector/console_message.h"
++#include "third_party/blink/renderer/core/islet/islet_identity.h"
+ #include "third_party/blink/renderer/core/layout/layout_box.h"
+ #include "third_party/blink/renderer/core/offscreencanvas/offscreen_canvas.h"
+ #include "third_party/blink/renderer/core/paint/cull_rect_updater.h"
+@@ -775,7 +776,10 @@ static String ExtractWebGLContextCreationError(
+       "DEVICE", info.device_id ? Format("0x{:04x}", info.device_id) : "0xffff",
+       builder);
+   FormatWebGLStatusString("GL_VENDOR", info.vendor_info, builder);
+-  FormatWebGLStatusString("GL_RENDERER", info.renderer_info, builder);
++  FormatWebGLStatusString("GL_RENDERER",
++                          IsletHidesGpu() ? IsletGenericGpu(info.renderer_info)
++                                          : String(info.renderer_info),
++                          builder);
+   FormatWebGLStatusString("GL_VERSION", info.driver_version, builder);
+   FormatWebGLStatusString("Sandboxed", info.sandboxed ? "yes" : "no", builder);
+   FormatWebGLStatusString("Optimus", info.optimus ? "yes" : "no", builder);
+@@ -4355,8 +4359,10 @@ ScriptValue WebGLRenderingContextBase::getParameter(ScriptState* script_state,
+       return ScriptValue::CreateNull(script_state->GetIsolate());
+     case WebGLDebugRendererInfo::kUnmaskedRendererWebgl:
+       if (ExtensionEnabled(kWebGLDebugRendererInfoName)) {
+-        return WebGLAny(script_state,
+-                        String(ContextGL()->GetString(GL_RENDERER)));
++        const String renderer(ContextGL()->GetString(GL_RENDERER));
++        return WebGLAny(script_state, IsletHidesGpu()
++                                          ? IsletGenericGpu(renderer)
++                                          : renderer);
+       }
+       SynthesizeGLError(
+           GL_INVALID_ENUM, "getParameter",

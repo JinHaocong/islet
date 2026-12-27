@@ -1,0 +1,34 @@
+diff --git a/chrome/browser/ui/views/extensions/extensions_toolbar_desktop.cc b/chrome/browser/ui/views/extensions/extensions_toolbar_desktop.cc
+index 462ab5bd506ae64f580f56ead2cf4230f8ae5933..35443294a3631e98e0b3bdd9c80fadc9b90e7897 100644
+--- a/chrome/browser/ui/views/extensions/extensions_toolbar_desktop.cc
++++ b/chrome/browser/ui/views/extensions/extensions_toolbar_desktop.cc
+@@ -18,6 +18,7 @@
+ #include "base/task/sequenced_task_runner.h"
+ #include "base/time/time.h"
+ #include "build/build_config.h"
++#include "chrome/browser/islet/state.h"
+ #include "chrome/app/vector_icons/vector_icons.h"
+ #include "chrome/browser/browser_process.h"
+ #include "chrome/browser/extensions/extension_tab_util.h"
+@@ -726,7 +727,8 @@ views::LabelButton* ExtensionsToolbarDesktop::GetOverflowReferenceView() const {
+ }
+ 
+ gfx::Size ExtensionsToolbarDesktop::GetToolbarActionSize() {
+-  constexpr gfx::Size kDefaultSize(28, 28);
++  // 窗口还没建好时用这个，要与 Islet 的工具栏按钮一样大，否则按钮会偏上。
++  constexpr gfx::Size kDefaultSize(31, 31);
+   BrowserView* const browser_view =
+       BrowserView::GetBrowserViewForBrowser(browser_);
+   return browser_view
+@@ -1176,9 +1178,8 @@ void ExtensionsToolbarDesktop::UpdateContainerVisibility() {
+ }
+ 
+ bool ExtensionsToolbarDesktop::ShouldContainerBeVisible() const {
+-  // The container (and extensions-menu button) should not be visible if we have
+-  // no extensions.
+-  if (!toolbar_view_model_->HasAnyExtensions()) {
++  // Islet 的扩展按钮一直显示，只有首次设置时隐藏。
++  if (!islet::State::Get().config().setup_done) {
+     return false;
+   }
+ 

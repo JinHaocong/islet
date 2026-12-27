@@ -1,0 +1,95 @@
+/* V8 的共用色板。设置、对话框和浮层也通过已有的组件变量取色。 */
+:root {
+  color-scheme: light;
+  --islet-paper: #f8f7f3;
+  --islet-ink: #1b1b1a;
+  --islet-bar: #fdfcf9;
+  --islet-strip: #ebeae6;
+  --islet-soft: #f0efeb;
+  --islet-grey: #66655f;
+  --islet-dim: #74726d;
+  --islet-rule: #dbdad4;
+  --islet-light: #e6e5df;
+  --islet-border: #c7c6bf;
+  --islet-surface: #fffefa;
+  --islet-selected: #eae9e3;
+  --islet-accent: #be4c18;
+  --islet-success: #31765a;
+  --islet-grid: rgb(41 40 34 / .056);
+  --islet-shadow: 0 4px 10px #31291308, 0 12px 28px #31291307;
+  --islet-ui: -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif;
+  --islet-mono: 'SF Mono', Menlo, monospace;
+  --islet-script: 'SignPainter-HouseScriptSemibold', SignPainter, 'Brush Script MT', cursive;
+  --islet-chrome-height: 90px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --islet-paper: #141413;
+  --islet-ink: #f7f5ee;
+  --islet-bar: #191918;
+  --islet-strip: #0e0e0e;
+  --islet-soft: #272725;
+  --islet-grey: #b3b2ab;
+  --islet-dim: #9b9a94;
+  --islet-rule: #3a3936;
+  --islet-light: #30302e;
+  --islet-border: #494842;
+  --islet-surface: #21211f;
+  --islet-selected: #31312f;
+  --islet-accent: #ff8955;
+  --islet-success: #7bb499;
+  --islet-grid: rgb(240 237 225 / .052);
+  --islet-shadow: 0 12px 30px #0002;
+}
+:root, :root[data-theme] {
+  --studio-ground: var(--islet-paper);
+  --studio-paper: var(--islet-surface);
+  --studio-soft: var(--islet-soft);
+  --studio-line: var(--islet-rule);
+  --studio-ink: var(--islet-ink);
+  --studio-muted: var(--islet-grey);
+  --studio-font: var(--islet-ui);
+  --studio-success-ink: var(--islet-success);
+  --nfc-tint: var(--islet-ink);
+  --nfc-tint-fill: var(--islet-ink);
+  --nfc-tint-hover: color-mix(in srgb, var(--islet-ink) 87%, var(--islet-paper));
+  --nfc-tint-on-fill: var(--islet-paper);
+  --nfc-tint-soft: var(--islet-selected);
+  --nfc-tint-line: var(--islet-border);
+  --nfc-canvas: var(--islet-paper);
+  --nfc-surface-1: var(--islet-surface);
+  --nfc-surface-2: var(--islet-soft);
+  --nfc-surface-raised: var(--islet-bar);
+  --nfc-text: var(--islet-ink);
+  --nfc-text-muted: var(--islet-grey);
+  --nfc-text-subtle: var(--islet-dim);
+  --nfc-hairline: var(--islet-rule);
+  --nfc-hairline-strong: var(--islet-border);
+  --nfc-material-solid: var(--islet-bar);
+  --nfc-material-bg: var(--islet-bar);
+  --nfc-material-line: var(--islet-rule);
+  --nfc-panel-radius: 16px;
+}
+.islet-wordmark {
+  display: inline-block;
+  font: 400 1em/1 var(--islet-script);
+  letter-spacing: -.014em;
+  -webkit-text-stroke: .008em;
+  transform-origin: 0 58%;
+  transform: scaleX(1.2) rotate(-2deg);
+  user-select: none;
+}
+.islet-island {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: contrast(.92) brightness(1.043);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+[data-theme='dark'] .islet-island {
+  filter: invert(100%) hue-rotate(180deg) brightness(.95);
+  mix-blend-mode: screen;
+}

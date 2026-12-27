@@ -1,0 +1,77 @@
+diff --git a/chrome/browser/ui/toolbar/chrome_location_bar_model_delegate.cc b/chrome/browser/ui/toolbar/chrome_location_bar_model_delegate.cc
+index 321aabc9b2bfdcba9410f0297084d55efa1f9f75..f3bb73b424f046534d362f902990ad70643735ab 100644
+--- a/chrome/browser/ui/toolbar/chrome_location_bar_model_delegate.cc
++++ b/chrome/browser/ui/toolbar/chrome_location_bar_model_delegate.cc
+@@ -11,6 +11,7 @@
+ #include "chrome/browser/autocomplete/chrome_autocomplete_scheme_classifier.h"
+ #include "chrome/browser/contextual_tasks/contextual_tasks_ui_interface.h"
+ #include "chrome/browser/contextual_tasks/contextual_tasks_utils.h"
++#include "chrome/browser/islet/address.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/search/search.h"
+ #include "chrome/browser/search_engines/template_url_service_factory.h"
+@@ -44,6 +45,7 @@
+ #include "chrome/browser/extensions/extension_ui_util.h"
+ #include "components/omnibox/browser/vector_icons.h"  // nogncheck
+ #include "components/vector_icons/vector_icons.h"     // nogncheck
++#include "ui/gfx/vector_icon_types.h"
+ #endif
+ 
+ #if BUILDFLAG(ENABLE_OFFLINE_PAGES)
+@@ -64,6 +66,9 @@ std::u16string
+ ChromeLocationBarModelDelegate::FormattedStringWithEquivalentMeaning(
+     const GURL& url,
+     const std::u16string& formatted_url) const {
++  if (islet::IsPage(url)) {
++    return islet::DisplayAddress(url);
++  }
+   return AutocompleteInput::FormattedStringWithEquivalentMeaning(
+       url, formatted_url, ChromeAutocompleteSchemeClassifier(GetProfile()),
+       nullptr);
+@@ -126,6 +131,9 @@ bool ChromeLocationBarModelDelegate::ShouldDisplayURL() const {
+   };
+ 
+   GURL url = entry->GetURL();
++  if (islet::PageKind(url) == islet::kNewTab) {
++    return false;
++  }
+   if (is_ntp(entry->GetVirtualURL()) || is_ntp(url)) {
+     return false;
+   }
+@@ -192,6 +200,29 @@ const gfx::VectorIcon* ChromeLocationBarModelDelegate::GetVectorIconOverride()
+     return &vector_icons::kGoogleColorIcon;
+   }
+ 
++  if (islet::PageKind(url) == islet::kNewTab) {
++    return &vector_icons::kSearchChromeRefreshOldIcon;
++  }
++  if (islet::IsPage(url)) {
++    // 小岛只标注 Islet 的内部页面。普通网页保留浏览器的安全状态图标。
++    static constexpr gfx::PathElement kIsland[] = {
++        gfx::CANVAS_DIMENSIONS, 42,
++        gfx::MOVE_TO, 6, 23,
++        gfx::ARC_TO, 15, 15, 0, 0, 1, 36, 23,
++        gfx::CUBIC_TO, 26, 26, 18, 19, 6, 23, gfx::CLOSE,
++        gfx::MOVE_TO, 0.5f, 26,
++        gfx::CUBIC_TO, 11.5f, 21.9f, 20.5f, 24.3f, 25.5f, 25.2f,
++        gfx::CUBIC_TO, 32.3f, 26.3f, 36.5f, 25.7f, 41.3f, 24.5f,
++        gfx::CUBIC_TO, 37.1f, 29.5f, 30, 30, 22, 28.2f,
++        gfx::CUBIC_TO, 16, 26.6f, 10.5f, 26.8f, 4.5f, 28.4f, gfx::CLOSE,
++        gfx::MOVE_TO, 7, 31,
++        gfx::CUBIC_TO, 16, 27.8f, 26, 32.7f, 35, 30.3f,
++        gfx::CUBIC_TO, 29, 36.8f, 18.5f, 30.7f, 11, 33, gfx::CLOSE};
++    static constexpr gfx::VectorIconRep kReps[] = {{kIsland}};
++    static constexpr gfx::VectorIcon kIcon{kReps, 1, "kIsletIslandIcon"};
++    return &kIcon;
++  }
++
+   if (url.SchemeIs(content::kChromeUIScheme)) {
+     return &(features::IsRoundedIconsEnabled()
+                  ? omnibox::kChromeProductIcon
+@@ -311,5 +342,5 @@ TemplateURLService* ChromeLocationBarModelDelegate::GetTemplateURLService() {
+ // static
+ void ChromeLocationBarModelDelegate::RegisterProfilePrefs(
+     user_prefs::PrefRegistrySyncable* registry) {
+-  registry->RegisterBooleanPref(omnibox::kPreventUrlElisionsInOmnibox, false);
++  registry->RegisterBooleanPref(omnibox::kPreventUrlElisionsInOmnibox, true);
+ }

@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/cocoa/BUILD.gn b/chrome/browser/ui/cocoa/BUILD.gn
+index 67df703c0202239ab9e459600f05f60d70de7562..be94f4c3e1be556ea458b0393497639d5e3d65ea 100644
+--- a/chrome/browser/ui/cocoa/BUILD.gn
++++ b/chrome/browser/ui/cocoa/BUILD.gn
+@@ -127,6 +127,7 @@ source_set("cocoa") {
+     "//chrome/browser:command_updater_impl",
+     "//chrome/browser:global_keyboard_shortcuts_mac",
+     "//chrome/browser:primitives",
++    "//chrome/browser/islet",
+     "//chrome/browser/apps/platform_apps",
+     "//chrome/browser/bookmarks",
+     "//chrome/browser/devtools",

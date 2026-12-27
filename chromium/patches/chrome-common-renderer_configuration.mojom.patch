@@ -1,0 +1,14 @@
+diff --git a/chrome/common/renderer_configuration.mojom b/chrome/common/renderer_configuration.mojom
+index b5631d2a8d915c9209ee9499cedad28b0b43e79a..41a636dc02562020fa54dfa91c66b4c5c13e6275 100644
+--- a/chrome/common/renderer_configuration.mojom
++++ b/chrome/common/renderer_configuration.mojom
+@@ -111,6 +111,9 @@ interface RendererConfiguration {
+   // Update renderer configuration with settings that can change.
+   SetConfiguration(DynamicParams params);
+ 
++  // Islet 的自定义时区、语言和显卡，设置改变时发送。
++  SetIsletIdentity(string timezone, string language, bool hide_gpu);
++
+   // Update the renderer configuration with settings that won't
+   // change after being set.
+   SetConfigurationOnProcessLockUpdate(StaticParams params);

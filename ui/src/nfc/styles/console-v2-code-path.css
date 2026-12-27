@@ -1,0 +1,128 @@
+/* Console v2 shared copyable CodePath. Local to display-only paths; no filesystem operation. */
+.nfc-v2-code-path {
+  --nfc-path-paper: var(--nfc-surface-2);
+  --nfc-path-border: var(--nfc-hairline);
+  --nfc-path-text: var(--nfc-text);
+  --nfc-path-muted: var(--nfc-text-muted);
+  --nfc-path-accent: var(--nfc-tint);
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 100%;
+  min-width: 0;
+  gap: 4px;
+  vertical-align: middle;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--nfc-path-text) !important;
+}
+.nfc-v2-code-path > .nfc-path-reading-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.nfc-v2-code-path .nfc-v2-code-path-value {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: inherit;
+  background: var(--nfc-path-paper);
+  border: 1px solid var(--nfc-path-border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  user-select: text;
+  cursor: text;
+}
+.nfc-v2-code-path.nfc-code-path-muted { color: var(--nfc-path-muted) !important; }
+.nfc-v2-code-path.is-expanded { width: 100%; }
+.nfc-v2-code-path.is-expanded .nfc-v2-code-path-value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  overflow: visible;
+}
+.nfc-path-disclosure {
+  flex: none;
+  min-height: 30px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--nfc-path-accent);
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.nfc-v2-code-path .nfc-v2-code-path-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--nfc-path-border);
+  border-radius: 7px;
+  background: var(--nfc-path-paper);
+  color: var(--nfc-path-text);
+  cursor: pointer;
+  padding: 0;
+}
+.nfc-v2-code-path .nfc-v2-code-path-copy:hover { border-color: var(--nfc-path-accent); color: var(--nfc-path-accent); }
+.nfc-v2-code-path .nfc-v2-code-path-copy[data-copied] {
+  width: auto;
+  padding-inline: 5px;
+  gap: 3px;
+  color: var(--nfc-path-accent);
+  background: var(--nfc-tint-soft);
+  border-color: var(--nfc-tint-line);
+}
+.nfc-v2-code-path .nfc-path-disclosure:focus-visible,
+.nfc-v2-code-path .nfc-v2-code-path-copy:focus-visible {
+  outline: 2px solid var(--nfc-path-accent); outline-offset: 2px;
+}
+.nfc-v2-code-path .nfc-v2-code-path-feedback {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+.nfc-v2-code-path .nfc-v2-code-path-feedback[data-error] {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--nfc-path-muted);
+}
+@media (max-width: 767px) {
+  .nfc-v2-code-path .nfc-v2-code-path-copy { min-width: 44px; min-height: 44px; }
+  .nfc-v2-code-path .nfc-path-disclosure { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nfc-v2-code-path * { animation-duration: 0.01ms; transition-duration: 0.01ms; }
+}
+
+.nfc-path-prefix-disclosure {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--studio-line);
+  border-radius: 7px;
+  background: var(--studio-ground);
+  color: var(--studio-muted);
+  font-size: 11px;
+}
+.nfc-path-prefix-disclosure > svg { flex: none; color: var(--nfc-tint); }
+.nfc-path-prefix-disclosure > .nfc-v2-code-path { flex: 1 1 130px; }
+.nfc-path-prefix-disclosure > .nfc-console-button { margin-inline-start: auto; }
+.nfc-path-table-prefix:has(.nfc-path-prefix-disclosure) { padding: 10px 12px; }

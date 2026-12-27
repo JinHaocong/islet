@@ -1,0 +1,158 @@
+import("//mojo/public/tools/bindings/mojom.gni")
+
+# 不依赖浏览器其他部分，网络、网页进程和界面都可以使用。
+source_set("islet") {
+  sources = [
+    "backend.cc",
+    "backend.h",
+    "connection.cc",
+    "connection.h",
+    "proxy_config_service.cc",
+    "proxy_config_service.h",
+    "state.cc",
+    "state.h",
+    "text.cc",
+    "text.h",
+  ]
+  deps = [
+    "//base",
+    "//net",
+    "//third_party/icu",
+  ]
+}
+
+source_set("pages") {
+  sources = [
+    "address.cc",
+    "address.h",
+  ]
+  public_deps = [ "//url" ]
+  deps = [
+    ":islet",
+    "//base",
+  ]
+}
+
+# 标签栏、工具栏和地址栏的颜色。
+source_set("colors") {
+  sources = [
+    "ui/colors.cc",
+    "ui/colors.h",
+  ]
+  public_deps = [
+    "//skia",
+    "//ui/color",
+  ]
+  deps = [
+    "//chrome/browser/ui/color:color_headers",
+    "//ui/color:mixers",
+  ]
+}
+
+source_set("fonts") {
+  sources = [
+    "ui/fonts.h",
+    "ui/fonts.mm",
+  ]
+  public_deps = [ "//ui/gfx" ]
+  deps = [ "//base" ]
+  frameworks = [
+    "CoreFoundation.framework",
+    "CoreText.framework",
+  ]
+}
+
+mojom("mojo_bindings") {
+  sources = [ "page.mojom" ]
+  webui_module_path = "/"
+}
+
+# 页面、标签页和启动流程，要用到浏览器的其他部分。
+source_set("ui") {
+  sources = [
+    "ui/islet_ui.cc",
+    "ui/islet_ui.h",
+    "ui/main_parts.cc",
+    "ui/main_parts.h",
+    "ui/offline.cc",
+    "ui/offline.h",
+    "ui/page_handler.cc",
+    "ui/page_handler.h",
+    "ui/reminders.cc",
+    "ui/reminders.h",
+    "ui/tabs.cc",
+    "ui/tabs.h",
+  ]
+  public_deps = [
+    ":islet",
+    ":mojo_bindings",
+    ":pages",
+    "//content/public/browser",
+    "//ui/webui",
+  ]
+  deps = [
+    "//base",
+    "//chrome/browser:browser_process",
+    "//chrome/browser/notifications",
+    "//chrome/browser/profiles",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/themes",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/navigator",
+    "//chrome/browser/ui/select_file_policy",
+    "//chrome/browser/ui/tabs:tab_strip",
+    "//chrome/common",
+    "//components/language/core/browser",
+    "//components/os_crypt/common:switches",
+    "//components/prefs",
+    "//components/security_interstitials/content:security_interstitial_page",
+    "//components/security_interstitials/core",
+    "//components/signin/public/base",
+    "//components/sync/base",
+    "//components/vector_icons",
+    "//third_party/blink/public/common",
+    "//ui/base",
+    "//ui/message_center",
+    "//ui/shell_dialogs",
+  ]
+}
+
+# 工具栏上的按钮、弹出面板和退出询问。
+source_set("views") {
+  sources = [
+    "ui/views/environment_button.cc",
+    "ui/views/environment_button.h",
+    "ui/views/notice.cc",
+    "ui/views/notice.h",
+    "ui/views/panels.cc",
+    "ui/views/panels.h",
+    "ui/views/quit.cc",
+    "ui/views/quit.h",
+    "ui/views/setup_mode.cc",
+    "ui/views/setup_mode.h",
+  ]
+  public_deps = [
+    ":ui",
+    "//content/public/browser",
+    "//ui/views",
+    "//ui/views/controls/webview",
+  ]
+  deps = [
+    ":fonts",
+    "//chrome/app:command_ids",
+    "//chrome/browser/lifetime",
+    "//chrome/browser/profiles",
+    "//chrome/browser/profiles:profile",
+    "//chrome/browser/ui/browser_window",
+    "//chrome/browser/ui/extensions",
+    "//chrome/browser/ui/toolbar",
+    "//chrome/browser/ui/views/frame:app_menu_button",
+    "//chrome/browser/ui/views/frame:toolbar_button_provider",
+    "//chrome/browser/ui/views/location_bar",
+    "//components/tabs:public",
+    "//components/vector_icons",
+    "//components/zoom",
+    "//ui/base/mojom:ui_base_types",
+    "//ui/color:mixers",
+  ]
+}

@@ -1,0 +1,22 @@
+diff --git a/chrome/browser/ui/chrome_pages.cc b/chrome/browser/ui/chrome_pages.cc
+index ce0f03d8c6a17f5deff92cddf07d20784a37f9fd..06481d1923d8f67ac9ad77ec7f2e13560c0442e8 100644
+--- a/chrome/browser/ui/chrome_pages.cc
++++ b/chrome/browser/ui/chrome_pages.cc
+@@ -27,6 +27,7 @@
+ #include "chrome/browser/extensions/extension_util.h"
+ #include "chrome/browser/file_system_access/file_system_access_features.h"
+ #include "chrome/browser/policy/profile_policy_connector.h"
++#include "chrome/browser/islet/ui/tabs.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/signin/account_consistency_mode_manager.h"
+ #include "chrome/browser/ui/browser_element_identifiers.h"
+@@ -462,7 +463,8 @@ bool IsTrustedPopupWindowWithScheme(const BrowserWindowInterface* browser,
+ }
+ 
+ void ShowSettings(BrowserWindowInterface* browser) {
+-  ShowSettingsSubPage(browser, std::string());
++  // 菜单、⌘, 等入口都打开 Islet 的设置。密码、网站权限等分区仍用原来的页面。
++  islet::ShowPage(*browser, "settings/network");
+ }
+ 
+ void ShowSettingsSubPage(BrowserWindowInterface* browser,

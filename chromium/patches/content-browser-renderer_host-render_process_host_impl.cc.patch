@@ -1,0 +1,20 @@
+diff --git a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc
+index a9e732228000e5e08649263f1c4474506bce7aa7..1c2d895e8806490313007202d6c3691d840f7bd5 100644
+--- a/content/browser/renderer_host/render_process_host_impl.cc
++++ b/content/browser/renderer_host/render_process_host_impl.cc
+@@ -3876,9 +3876,12 @@ void RenderProcessHostImpl::AppendRendererCommandLine(
+   PropagateBrowserCommandLineToRenderer(browser_command_line, command_line);
+ 
+   // Pass on the browser locale.
+-  const base::i18n::LanguageTag locale =
+-      GetContentClient()->browser()->GetApplicationLocale();
+-  command_line->AppendSwitchASCII(switches::kLang, locale.tag_string());
++  // Islet 已经写入设置里的语言时，不再用界面语言盖掉它。
++  if (!command_line->HasSwitch(switches::kLang)) {
++    const base::i18n::LanguageTag locale =
++        GetContentClient()->browser()->GetApplicationLocale();
++    command_line->AppendSwitchASCII(switches::kLang, locale.tag_string());
++  }
+ 
+   // A non-empty RendererCmdPrefix implies that Zygote is disabled.
+   if (!base::CommandLine::ForCurrentProcess()

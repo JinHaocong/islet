@@ -1,0 +1,423 @@
+/* Settings page composition
+ *
+ * This is the page-level authority for Settings. Historical v05x files keep
+ * shared workspace primitives, while Settings-specific layout and responsive
+ * behavior live here so the page does not depend on versioned override layers.
+ */
+
+.nfc-app-main .nfc-system-controls-page {
+  min-width: 0;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  align-items: start;
+  gap: 22px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header {
+  min-height: 68px;
+  padding: 15px 18px 14px;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-data-panel-heading {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-data-panel-action {
+  min-width: 0;
+  max-width: min(100%, 720px);
+  flex: 0 1 auto;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-action-bar {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-body {
+  padding: 16px 18px 0;
+}
+
+/* Runtime facts ----------------------------------------------------------- */
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-runtime .nfc-responsive-descriptions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-runtime .nfc-description-item {
+  min-height: 86px;
+  padding: 13px 14px;
+  border: 1px solid var(--nfc-w2-hairline);
+  border-radius: var(--nfc-w2-radius-sm);
+  background: var(--nfc-w2-surface-soft);
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-runtime .nfc-description-item dt {
+  margin-bottom: 7px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-path-list {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+/* Shared inner section language ------------------------------------------ */
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-stack {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+  padding: 16px 18px 18px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--nfc-w2-hairline);
+  border-radius: var(--nfc-w2-radius-md);
+  background: var(--nfc-w2-surface-soft);
+  box-shadow: none;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel + .nfc-settings-subpanel {
+  margin-top: 0;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-header,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-header {
+  min-height: 58px;
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--nfc-w2-hairline);
+  background: color-mix(in srgb, var(--nfc-w2-surface-strong) 72%, transparent);
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-header > div,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-header > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-header strong,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-header strong {
+  color: var(--nfc-w2-text);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-header span,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-header span {
+  color: var(--nfc-w2-text-subtle);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel > .nfc-action-bar {
+  min-width: 0;
+  padding: 13px 14px 10px;
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-inline-control {
+  min-width: min(100%, 260px);
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto minmax(140px, 220px);
+  align-items: center;
+  gap: 9px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-inline-control > span,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-control > span {
+  color: var(--nfc-w2-text-muted);
+  font-size: 11px;
+  font-weight: 620;
+  line-height: 1.45;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-help {
+  margin: 0;
+  padding: 0 14px 13px;
+  color: var(--nfc-w2-text-subtle);
+  font-size: 11px;
+  line-height: 1.58;
+}
+
+/* Lifecycle --------------------------------------------------------------- */
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-lifecycle > .nfc-data-panel-body > .nfc-settings-stack {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-policy-card {
+  height: 100%;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-policy-card > .nfc-action-bar {
+  align-content: flex-start;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger {
+  grid-column: 1 / -1;
+  border-color: color-mix(in srgb, var(--nfc-w2-danger) 24%, var(--nfc-w2-hairline));
+  background: color-mix(in srgb, var(--nfc-w2-danger) 3%, var(--nfc-w2-surface-soft));
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger .nfc-settings-subpanel-header {
+  background: color-mix(in srgb, var(--nfc-w2-danger) 6%, var(--nfc-w2-surface-strong));
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header {
+  min-height: 0;
+  padding: 14px 16px;
+  align-items: center;
+  gap: 18px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header > .nfc-settings-retention-copy {
+  min-width: 0;
+  flex: 1 1 360px;
+  display: grid;
+  gap: 3px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header > .nfc-settings-retention-actions {
+  min-width: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-retention-actions > span {
+  color: inherit;
+  font-size: inherit;
+  line-height: normal;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger .nfc-responsive-descriptions,
+.nfc-app-main .nfc-system-controls-page .nfc-settings-status-card .nfc-responsive-descriptions {
+  padding: 12px 14px 14px;
+  gap: 8px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger .nfc-description-item {
+  min-height: 70px;
+}
+
+/* Resource controls ------------------------------------------------------- */
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-resource > .nfc-data-panel-body > .nfc-settings-stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-resource-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--nfc-w2-hairline);
+  border-radius: var(--nfc-w2-radius-md);
+  background: var(--nfc-w2-surface-soft);
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-control {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-card {
+  margin: 0;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-window-card > .nfc-settings-control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 14px;
+}
+
+/* Sessions ---------------------------------------------------------------- */
+
+.nfc-app-main .nfc-system-controls-page .nfc-settings-panel-sessions .nfc-data-panel-body {
+  width: 100%;
+  min-width: 0;
+}
+
+.nfc-app-main .nfc-system-controls-page .nfc-session-user-agent,
+.nfc-app-main .nfc-system-controls-page .nfc-session-device {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1199px) {
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid {
+    gap: 18px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-data-panel-action,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-action-bar {
+    width: 100%;
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-panel-runtime .nfc-responsive-descriptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-panel-lifecycle > .nfc-data-panel-body > .nfc-settings-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-policy-card,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header > .nfc-settings-retention-actions {
+    width: 100%;
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid {
+    gap: 14px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header {
+    min-height: 0;
+    padding: 13px 14px 12px;
+    gap: 10px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-panel-body {
+    padding: 12px 12px 0;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-stack {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-panel-runtime .nfc-responsive-descriptions {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-resource-controls,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-window-card > .nfc-settings-control-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-header,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-window-header {
+    min-height: 54px;
+    padding: 11px 12px;
+    align-items: flex-start;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-window-header {
+    align-items: center;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel > .nfc-action-bar {
+    padding: 11px 12px 9px;
+    align-items: stretch;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-inline-control {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-help {
+    padding: 0 12px 11px;
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel-danger .nfc-responsive-descriptions,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-status-card .nfc-responsive-descriptions {
+    padding: 10px 12px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-retention-header > .nfc-settings-retention-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-retention-actions > span {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-grid > .nfc-data-panel > .nfc-data-panel-header .nfc-action-bar,
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel > .nfc-action-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nfc-app-main .nfc-system-controls-page .nfc-settings-subpanel > .nfc-action-bar > span {
+    width: 100%;
+  }
+}

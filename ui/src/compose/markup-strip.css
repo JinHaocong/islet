@@ -1,0 +1,11 @@
+.islet-files li[data-marked] { border-color: color-mix(in srgb, var(--islet-accent) 48%, var(--islet-rule)); }
+.islet-files li[data-marked] small { color: var(--islet-accent); }
+.islet-receipt.islet-copy-notice > svg { color: var(--islet-success); }
+.islet-copy-notice > span { min-width: 0; }
+.islet-copy-notice strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.islet-copy-notice .islet-revert-image { background: var(--islet-soft); color: var(--islet-ink); }
+.islet-copy-notice .islet-revert-image:enabled:hover { background: var(--islet-selected); }
+@media (max-width: 540px) {
+  .islet-receipt.islet-copy-notice > span { min-width: 0; }
+  .islet-copy-notice .islet-revert-image { padding-inline: 9px; }
+}

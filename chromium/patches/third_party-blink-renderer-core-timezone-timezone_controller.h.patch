@@ -1,0 +1,14 @@
+diff --git a/third_party/blink/renderer/core/timezone/timezone_controller.h b/third_party/blink/renderer/core/timezone/timezone_controller.h
+index 3a64ead085154017d92988bea891fc22f5ed781e..6aef89002ce2d70b94e82fa57ca4e596befdc586 100644
+--- a/third_party/blink/renderer/core/timezone/timezone_controller.h
++++ b/third_party/blink/renderer/core/timezone/timezone_controller.h
+@@ -78,6 +78,9 @@ class CORE_EXPORT TimeZoneController final
+ 
+   static void ChangeTimeZoneForTesting(const String&);
+ 
++  // Islet 的自定义时区。
++  static void SetIsletTimeZone(const String& timezone_id);
++
+  private:
+   TimeZoneController();
+   static TimeZoneController& instance();

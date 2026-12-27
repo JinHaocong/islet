@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h
+index 44675cb606e952b504be284352c843cb0fbec62d..a961a81334c540bb9a6354c32e122f5bee252ab0 100644
+--- a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h
++++ b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.h
+@@ -17,6 +17,7 @@ class View;
+ }  // namespace views
+ 
+ inline constexpr float kToolbarInkDropVisibleOpacity = 0.06f;
++inline constexpr int kToolbarInkDropCornerRadius = 8;
+ 
+ // Creates insets for a host view so that when insetting from the host view
+ // the resulting mask or inkdrop has the desired inkdrop size.

@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/browser_command_controller.cc b/chrome/browser/ui/browser_command_controller.cc
+index 9c46985bfe3665eca7790d4a3113e947ddeb2e66..c276d85329dedc63c8ad41f5dc8d269df7e90522 100644
+--- a/chrome/browser/ui/browser_command_controller.cc
++++ b/chrome/browser/ui/browser_command_controller.cc
+@@ -1840,6 +1840,7 @@ void BrowserCommandController::InitCommandState() {
+   // Window management commands
+   command_updater_->UpdateCommandEnabled(IDC_CLOSE_WINDOW, true);
+   command_updater_->UpdateCommandEnabled(IDC_NEW_TAB, true);
++  command_updater_->UpdateCommandEnabled(IDC_ISLET_NEW_CLAUDE, true);
+   command_updater_->UpdateCommandEnabled(IDC_CLOSE_TAB, true);
+   command_updater_->UpdateCommandEnabled(
+       IDC_DUPLICATE_TAB,

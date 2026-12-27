@@ -1,0 +1,244 @@
+.nfc-workflows-page .nfc-data-panel-dense,
+.nfc-workflow-builder-page .nfc-complex-form-panel {
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+.nfc-workflow-builder-page {
+  gap: 18px;
+}
+
+.nfc-workflow-builder-page .nfc-complex-form-panel {
+  overflow: hidden;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft)) !important;
+  border-radius: var(--nfc-v49-radius-lg, var(--nfc-radius-workspace)) !important;
+  background: var(--nfc-v49-surface, var(--nfc-surface-1)) !important;
+  box-shadow: var(--nfc-v49-shadow-soft, none) !important;
+}
+
+.nfc-workflow-step-card {
+  overflow: hidden;
+  border: 0 !important;
+  border-top: 1px solid var(--nfc-v49-line, var(--nfc-border-soft)) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition:
+    background var(--nfc-motion-fast, 160ms) ease,
+    box-shadow var(--nfc-motion-fast, 160ms) ease;
+}
+
+.nfc-workflow-step-card:first-child {
+  border-top: 0 !important;
+}
+
+.nfc-workflow-step-card.is-expanded {
+  background: color-mix(in srgb, var(--nfc-accent) 2.6%, transparent) !important;
+  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--nfc-accent) 62%, transparent) !important;
+}
+
+.nfc-workflow-step-heading {
+  min-height: 56px;
+  padding: 10px 14px;
+  border-bottom-color: var(--nfc-v49-line, var(--nfc-border-soft));
+}
+
+.nfc-step-index {
+  color: var(--nfc-v49-subtle, var(--nfc-text-subtle));
+  font-variant-numeric: tabular-nums;
+}
+
+.nfc-workflow-step-editor {
+  padding: 16px 14px 18px;
+  border-top: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  background: color-mix(in srgb, var(--nfc-v49-surface-soft, var(--nfc-surface-2)) 60%, transparent);
+}
+
+.nfc-workflow-mode-grid {
+  gap: 8px;
+}
+
+.nfc-workflow-mode-option {
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+.nfc-dedupe-identity-panel,
+.nfc-dedupe-scorer-editor,
+.nfc-dedupe-summary-panel,
+.nfc-dedupe-explain-drawer {
+  --nfc-dedupe-surface: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+.nfc-dedupe-surface-card,
+.nfc-dedupe-config-card,
+.nfc-dedupe-summary-metric,
+.nfc-dedupe-root-release-panel {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft)) !important;
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control)) !important;
+  background: var(--nfc-dedupe-surface) !important;
+  box-shadow: none !important;
+}
+
+.nfc-dedupe-rule-row,
+.nfc-dedupe-sibling-card,
+.nfc-completed-scan-summary {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+.nfc-step-empty {
+  padding: 22px 14px;
+  border: 1px dashed var(--nfc-v49-line-strong, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: transparent;
+}
+
+.nfc-step-add-surface {
+  margin-top: 0;
+  padding: 12px 14px 14px;
+  border: 0;
+  border-top: 1px dashed var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: 0;
+  background: transparent;
+}
+
+.nfc-workflow-step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nfc-workflow-full-control {
+  width: 100%;
+}
+
+.nfc-workflow-field-spaced {
+  margin-top: 6px;
+}
+
+.nfc-completed-scan-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nfc-completed-scan-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nfc-completed-scan-select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.nfc-completed-scan-manual {
+  flex: 0 0 auto;
+}
+
+.nfc-completed-scan-summary {
+  padding: 9px 10px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+.nfc-completed-scan-id {
+  color: var(--nfc-accent);
+  font-family: var(--nfc-font-mono, ui-monospace, monospace);
+  font-weight: 650;
+}
+
+.nfc-filter-group-card,
+.nfc-filter-not-card {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--nfc-accent-soft) 18%, transparent), transparent 40%),
+    var(--nfc-v49-surface, var(--nfc-surface-1)) !important;
+}
+
+.nfc-filter-group-heading {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nfc-filter-group-help {
+  margin-left: auto;
+  font-size: 10px;
+}
+
+.nfc-filter-nested {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 1px solid color-mix(in srgb, var(--nfc-accent) 24%, var(--nfc-v49-line, var(--nfc-border-soft)));
+}
+
+.nfc-filter-value-control,
+.nfc-filter-value-wide {
+  min-width: 0;
+}
+
+.nfc-filter-case-label {
+  color: var(--nfc-v49-subtle, var(--nfc-text-subtle));
+  font-size: 10px;
+}
+
+.nfc-filter-type-select {
+  width: 120px;
+}
+
+.nfc-filter-field-select {
+  width: 160px;
+}
+
+.nfc-filter-operator-select {
+  width: 150px;
+}
+
+@media (max-width: 900px) {
+
+  .nfc-filter-value-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .nfc-workflow-step-heading,
+  .nfc-workflow-step-editor {
+    padding-inline: 10px;
+  }
+
+  .nfc-step-actions {
+    max-width: 42vw;
+    overflow-x: auto;
+  }
+
+  .nfc-completed-scan-picker-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nfc-completed-scan-manual,
+  .nfc-completed-scan-id-input {
+    width: 100%;
+  }
+
+  .nfc-filter-value-wide {
+    grid-column: auto;
+  }
+
+  .nfc-filter-nested {
+    padding-left: 8px;
+  }
+
+  .nfc-filter-builder .nfc-filter-type-select,
+  .nfc-filter-builder .nfc-filter-field-select,
+  .nfc-filter-builder .nfc-filter-operator-select,
+  .nfc-filter-builder .nfc-filter-value-control {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}

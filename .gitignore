@@ -1,0 +1,22 @@
+node_modules/
+target/
+dist/
+out/
+*.log
+.DS_Store
+
+# 本地运行资料、签名和安装产物
+.env
+.env.*
+!.env.example
+.islet/
+.claude/
+*.p12
+*.keychain-db
+*.dmg
+*.app/
+
+# 保留 V7 的确认稿、可交互 PRD、验收数据和许可。旧原型的开发目录仅供本地复拍。
+/design/v7/draft/*
+!/design/v7/draft/prd-scenes.mjs
+!/design/v7/draft/licenses/

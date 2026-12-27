@@ -1,0 +1,15 @@
+diff --git a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/core/BUILD.gn
+index 2f9de8554717f49636b388e59ca21d44b9ac010f..3c12bfb5878adfc9d8f987c15513357dcdaad579 100644
+--- a/third_party/blink/renderer/core/BUILD.gn
++++ b/third_party/blink/renderer/core/BUILD.gn
+@@ -352,6 +352,10 @@ component("core") {
+   sources += rebase_path(blink_core_sources_style, "", "style")
+   sources += rebase_path(blink_core_sources_svg, "", "svg")
+   sources += rebase_path(blink_core_sources_timezone, "", "timezone")
++  sources += [
++    "islet/islet_identity.cc",
++    "islet/islet_identity.h",
++  ]
+   sources += rebase_path(blink_core_sources_timing, "", "timing")
+   sources += rebase_path(blink_core_sources_trustedtypes, "", "trustedtypes")
+   sources += rebase_path(blink_core_sources_typed_arrays, "", "typed_arrays")

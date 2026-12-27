@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
+index 147d152e516a6d6e68681bc468d4a1d0452d74d7..453df25c20bec6e7376f3928363c715584ab46b9 100644
+--- a/chrome/browser/BUILD.gn
++++ b/chrome/browser/BUILD.gn
+@@ -1187,6 +1187,8 @@ source_set("core") {
+     "//chrome/browser/profiles:misc",
+     "//chrome/browser/profiles:profile_io_data",
+     "//chrome/browser/profiles:profiles_extra_parts",
++    "//chrome/browser/islet:ui",
++    "//chrome/common/islet",
+     "//chrome/browser/profiles:renderer_updater",
+     "//chrome/browser/pwc",
+     "//chrome/browser/reader_mode",
+@@ -1823,6 +1825,7 @@ source_set("core") {
+       ":global_keyboard_shortcuts_mac",
+       ":shutdown_watchdog_mac",
+       "//chrome/app_shim",
++      "//chrome/browser/islet:views",
+       "//chrome/browser/apps/app_shim",
+       "//chrome/browser/enterprise/connectors/device_trust/key_management/core/mac",
+       "//chrome/browser/mac",

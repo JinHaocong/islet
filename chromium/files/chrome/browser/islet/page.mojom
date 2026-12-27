@@ -1,0 +1,83 @@
+// 只给 `chrome://islet`（地址栏显示为 `islet://`）的页面使用。
+
+module islet.mojom;
+
+// 到后台服务的一条字节通道。任意一端断开就算关闭。
+interface Pipe {
+  // 当前分片全部写入本机套接字后再发送下一片。
+  Send(array<uint8> bytes) => (bool accepted);
+};
+
+interface PipeClient {
+  OnOpen();
+  // 页面处理完才答复，没有答复的太多时先停止读取。
+  OnData(array<uint8> bytes) => ();
+};
+
+// 从工具栏弹出的内容，都由 `chrome://islet/panel` 显示。
+enum Panel {
+  kEnvironment,
+  kMenu,
+  kQuit,
+};
+
+enum Reminder {
+  kAction,
+  kAll,
+  kMute,
+};
+
+enum Command {
+  kNewTab,
+  kNewClaude,
+  kHistory,
+  kDownloads,
+  kBookmarks,
+  kExtensions,
+  // 先询问再退出。
+  kAskToQuit,
+  // 直接退出，会话由页面先处理好。
+  kQuit,
+};
+
+interface PageHandler {
+  OpenPipe(pending_receiver<Pipe> pipe, pending_remote<PipeClient> client);
+
+  // 系统的选择文件夹窗口，取消时为空。
+  PickFolder() => (string? folder);
+
+  // 打开 `claude/…`、`settings/…` 之类的页面。已经在别的标签页打开时切换过去，
+  // 否则在 `new_tab` 为真时打开新标签页。都没有时返回假，由页面自己换过去。
+  ShowPage(string page, bool new_tab) => (bool shown);
+
+  // 提醒由整个应用管理。标签页关闭后，选择仍然有效。
+  GetReminder(string chat) => (Reminder mode);
+  SetReminder(string chat, Reminder mode) => (bool saved);
+  // 仅在隔离测试模式下代收及点按通知。
+  TestReminder(bool click) => (uint32 count, string title, string body);
+
+  // 关闭标签页时是否先问页面。
+  SetAsksBeforeClosing(bool asks);
+
+  // 页面问完以后关闭自己的标签页。`kept` 表示会话留在后台。
+  CloseTab(bool kept);
+
+  // 以下只给弹出的内容使用，其他页面调用时没有作用。
+  // 内容已经画好，尺寸变化时再调用一次。
+  SetPanelSize(uint32 width, uint32 height);
+  ClosePanel();
+  RunCommand(Command command);
+};
+
+interface Page {
+  // 用户要关闭标签页，页面自己显示询问。
+  AskBeforeClosing();
+
+  // 换成这个内容。画好以后调用 `SetPanelSize`。
+  ShowPanel(Panel panel);
+};
+
+interface PageHandlerFactory {
+  CreatePageHandler(pending_remote<Page> page,
+                    pending_receiver<PageHandler> handler);
+};

@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/views/tabs/BUILD.gn b/chrome/browser/ui/views/tabs/BUILD.gn
+index 2e6c554a4f3a47d386906e3416f0599f74a4335c..9af4c9a1700a5e73dd47cbe98b1e86bc423c28c7 100644
+--- a/chrome/browser/ui/views/tabs/BUILD.gn
++++ b/chrome/browser/ui/views/tabs/BUILD.gn
+@@ -268,6 +268,7 @@ source_set("tab_impl") {
+     "//chrome/browser/dictation",
+     "//chrome/browser/glic",
+     "//chrome/browser/glic/browser_ui:glow",
++    "//chrome/browser/islet:fonts",
+     "//chrome/browser/themes",
+     "//chrome/browser/ui:browser_element_identifiers",
+     "//chrome/browser/ui:layout_constants",

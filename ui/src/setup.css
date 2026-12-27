@@ -1,0 +1,37 @@
+/* 引导保留四步顺序和操作，标题区与设置页共用插画。 */
+.islet-setup .islet-setup-heading {
+  position: relative;
+  min-height: 94px;
+  justify-content: space-between;
+  isolation: isolate;
+  background: var(--islet-paper);
+}
+.islet-setup-heading::before {
+  content: '';
+  position: absolute;
+  inset: -24px 0 -14px 40%;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--islet-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--islet-grid) 1px, transparent 1px);
+  background-size: 8px 8px;
+  mask-image: radial-gradient(ellipse at 68% 60%, #000, transparent 72%);
+}
+.islet-setup-heading .islet-island { flex: none; width: min(32%, 210px); }
+.islet-setup-heading h1 { font-weight: 630; }
+.islet-setup-heading p { margin-top: 7px; font-size: 14px; }
+.islet-setup .islet-steps li[aria-current] { border-color: var(--islet-accent); }
+.islet-setup .islet-steps li[data-done] > span { background: var(--islet-selected); color: var(--islet-ink); }
+.islet-setup .nfc-settings-grid .nfc-settings-groups { padding: 0; gap: 0; }
+.islet-setup .nfc-settings-grid .nfc-data-panel-body .nfc-settings-group { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.islet-setup .nfc-settings-group-heading { color: var(--islet-grey); padding-inline: 20px; }
+.islet-setup .nfc-settings-panel-footer { background: var(--islet-bar); }
+.islet-setup .nfc-settings-grid .nfc-data-panel-header { background: var(--islet-bar) !important; }
+.islet-setup .nfc-settings-grid .nfc-settings-row { min-height: 62px; padding-inline: 20px; }
+.islet-setup .nfc-settings-grid .islet-checks { border-radius: 0; border: 0; }
+@media (max-height: 655px) {
+  .islet-setup .islet-setup-heading { min-height: 56px; }
+  .islet-setup-heading .islet-island { width: 128px; }
+}
+@media (max-width: 540px) {
+  .islet-setup .islet-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .islet-setup-heading .islet-island { display: none; }
+}

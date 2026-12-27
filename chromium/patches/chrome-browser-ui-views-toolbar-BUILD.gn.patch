@@ -1,0 +1,14 @@
+diff --git a/chrome/browser/ui/views/toolbar/BUILD.gn b/chrome/browser/ui/views/toolbar/BUILD.gn
+index 211453abc0698ca68de9105b653eb773de6955f2..1610549129e5d2469a770bb63b09edfde2828611 100644
+--- a/chrome/browser/ui/views/toolbar/BUILD.gn
++++ b/chrome/browser/ui/views/toolbar/BUILD.gn
+@@ -70,6 +70,9 @@ source_set("toolbar") {
+     "//chrome/browser/bookmarks",
+     "//chrome/browser/glic",
+     "//chrome/browser/glic/browser_ui",
++    "//chrome/browser/islet",
++    "//chrome/browser/islet:ui",
++    "//chrome/browser/islet:views",
+     "//chrome/browser/lifetime",
+     "//chrome/browser/ui:browser_command_controller",
+     "//chrome/browser/ui:browser_element_identifiers",

@@ -1,0 +1,76 @@
+.nfc-login-shell {
+  padding: 28px;
+  background: var(--nfc-canvas);
+}
+
+.nfc-login-panel {
+  position: relative;
+  overflow: hidden;
+  width: min(432px, 100%);
+  padding: 30px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: 12px;
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+  box-shadow: 0 8px 28px rgba(20, 20, 18, 0.045);
+}
+
+[data-theme='dark'] .nfc-login-panel {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.nfc-login-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.nfc-login-brand {
+  gap: 12px;
+}
+
+.nfc-login-brand-mark {
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+  box-shadow: none;
+}
+
+.nfc-login-brand h1 {
+  font-size: 21px;
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.014em;
+}
+
+.nfc-login-brand p {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.52;
+}
+
+.nfc-login-divider {
+  margin-block: 20px;
+  background: var(--nfc-v49-line, var(--nfc-border-soft));
+}
+
+.nfc-login-submit {
+  min-height: 44px;
+  border-radius: var(--nfc-radius-control);
+}
+
+.nfc-login-security-note {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: 9px;
+  background: var(--nfc-v49-surface-soft, var(--nfc-surface-2));
+}
+
+@media (max-width: 767px) {
+  .nfc-login-shell {
+    padding: 16px;
+  }
+
+  .nfc-login-panel {
+    padding: 24px 20px;
+    border-radius: 14px;
+  }
+}

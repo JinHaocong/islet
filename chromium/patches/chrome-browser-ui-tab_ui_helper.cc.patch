@@ -1,0 +1,33 @@
+diff --git a/chrome/browser/ui/tab_ui_helper.cc b/chrome/browser/ui/tab_ui_helper.cc
+index 4e41901444c8788726ec49dad8a90c0f0e62e463..3f538c3bc8739eabc3c9f5cc649d0be81ebcbd1f 100644
+--- a/chrome/browser/ui/tab_ui_helper.cc
++++ b/chrome/browser/ui/tab_ui_helper.cc
+@@ -19,6 +19,8 @@
+ #include "build/build_config.h"
+ #include "chrome/browser/favicon/favicon_service_factory.h"
+ #include "chrome/browser/favicon/favicon_utils.h"
++#include "chrome/browser/islet/address.h"
++#include "chrome/browser/islet/ui/offline.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/resource_coordinator/lifecycle_unit_state.mojom.h"
+ #include "chrome/browser/search/search.h"
+@@ -196,7 +198,8 @@ bool TabUIHelper::ShouldDisplayFavicon() {
+       security_interstitial_tab_helper = security_interstitials::
+           SecurityInterstitialTabHelper::FromWebContents(tab().GetContents());
+   if (security_interstitial_tab_helper &&
+-      security_interstitial_tab_helper->IsDisplayingInterstitial()) {
++      security_interstitial_tab_helper->IsDisplayingInterstitial() &&
++      !islet::IsShowingOfflinePage(*tab().GetContents())) {
+     return false;
+   }
+ 
+@@ -205,6 +208,9 @@ bool TabUIHelper::ShouldDisplayFavicon() {
+ }
+ 
+ bool TabUIHelper::IsMonochromeFavicon() {
++  if (islet::IsPage(tab().GetContents()->GetLastCommittedURL())) {
++    return true;
++  }
+   web_app::WebAppBrowserController* const web_app_browser_controller =
+       GetWebAppBrowserController(&tab());
+   return ShouldShowAppIcon(web_app_browser_controller, &tab()) &&

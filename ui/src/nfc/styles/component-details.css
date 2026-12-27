@@ -1,0 +1,308 @@
+/* Shared control and overlay interiors. Keep business actions in their owning component. */
+.nfc-console-button {
+  position: relative;
+  min-inline-size: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.nfc-console-button:focus-visible {
+  outline: 2px solid var(--nfc-tint);
+  outline-offset: 3px;
+}
+.nfc-console-button-secondary:not(:disabled):hover {
+  border-color: var(--nfc-tint-line);
+}
+.nfc-console-button-ghost:not(:disabled):hover {
+  background: var(--nfc-tint-soft);
+}
+.nfc-console-button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 26%, transparent);
+}
+.nfc-console-button.nfc-console-button-icon-only {
+  min-inline-size: 34px;
+  justify-content: center;
+  padding-inline: 7px;
+}
+
+.nfc-console-button-icon {
+  display: inline-grid;
+  flex: 0 0 1rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  place-items: center;
+}
+.nfc-console-button-icon > svg { max-inline-size: 100%; max-block-size: 100%; }
+.nfc-console-button-icon > .nfc-console-spinner { flex: none; }
+.nfc-console-button-label { min-inline-size: 0; overflow-wrap: anywhere; }
+.nfc-console-button-busy-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.nfc-console-button:has(> .nfc-console-button-busy-overlay) > .nfc-console-button-label { opacity: 0; }
+.nfc-console-button[aria-busy="true"] { cursor: progress; }
+.nfc-console-button :is(.nfc-console-button-icon, .nfc-console-button-busy-overlay) { color: inherit; }
+
+.nfc-console-checkbox-input:focus-visible {
+  outline: 2px solid var(--nfc-tint);
+  outline-offset: 2px;
+}
+
+.nfc-progress-motion {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: var(--nfc-meter-height, 8px);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--nfc-meter-track, var(--nfc-hairline));
+}
+.nfc-progress-motion > .nfc-v2-native-progress {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+}
+.nfc-progress-motion-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--nfc-meter-fill, var(--nfc-tint));
+  transform-origin: left center;
+  transform: scaleX(var(--nfc-progress-fraction));
+  pointer-events: none;
+}
+.nfc-progress-motion:dir(rtl) .nfc-progress-motion-fill { transform-origin: right center; }
+.nfc-v2-progress-success .nfc-progress-motion { --nfc-meter-fill: var(--studio-success-ink); }
+.nfc-v2-progress-danger .nfc-progress-motion { --nfc-meter-fill: var(--studio-danger-ink); }
+@media (forced-colors: active) {
+  .nfc-progress-motion > .nfc-v2-native-progress { opacity: 1; appearance: auto; }
+  .nfc-progress-motion-fill { display: none; }
+}
+
+.nfc-console-select-shell { min-inline-size: 0; }
+.nfc-console-select-shell:focus-within > .nfc-console-select-chevron { color: var(--nfc-tint); }
+.nfc-console-select:focus-visible {
+  outline: 2px solid var(--nfc-tint);
+  outline-offset: 2px;
+}
+.nfc-console-select:disabled + .nfc-console-select-chevron { opacity: .55; }
+.nfc-console-filter-label { overflow-wrap: anywhere; }
+.nfc-console-pagination { column-gap: 12px; row-gap: 8px; }
+.nfc-console-page-buttons { min-inline-size: 0; }
+.nfc-console-pagination :is(.nfc-console-page-buttons button, select) { min-block-size: 34px; }
+.nfc-console-pagination .nfc-console-page-buttons button[aria-current='page'] {
+  box-shadow: inset 0 0 0 1px var(--nfc-tint-line);
+}
+
+.nfc-studio .nfc-page-content .nfc-page-description { text-wrap: pretty; }
+.nfc-studio .nfc-page-actions { row-gap: 6px; }
+.nfc-studio .nfc-data-panel-description { text-wrap: pretty; }
+.nfc-studio .nfc-data-panel-header > * { min-inline-size: 0; }
+.nfc-studio .nfc-data-panel-header .nfc-data-panel-action { flex-shrink: 0; }
+.nfc-studio .nfc-console-empty {
+  gap: 8px;
+  padding-block: clamp(18px, 3vw, 32px);
+}
+.nfc-studio .nfc-console-empty-icon {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 11px;
+}
+.nfc-studio .nfc-console-empty-icon svg { inline-size: 20px; block-size: 20px; }
+
+.nfc-code-path .nfc-v2-code-path-copy {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 34px;
+  padding-inline: 0;
+  justify-content: center;
+}
+.nfc-code-path .nfc-v2-code-path-copy[data-copied="true"] {
+  color: var(--nfc-tint);
+  border-color: var(--nfc-tint-line);
+  background: var(--nfc-tint-soft);
+}
+/* Keep the acknowledgement visible without pushing a path or sibling controls sideways. */
+.nfc-v2-code-path-copy > small {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 5px);
+  padding: 2px 6px;
+  border: 1px solid var(--nfc-hairline);
+  border-radius: 5px;
+  color: var(--nfc-text);
+  background: var(--nfc-surface-1);
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.nfc-v2-confirm-dialog.nfc-overlay-modal[data-state] {
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100dvh - max(32px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 24px));
+  min-block-size: 0;
+  overflow: hidden;
+}
+.nfc-v2-confirm-dialog > :is(.nfc-v2-dialog-heading, .nfc-v2-confirm-actions) { flex: 0 0 auto; }
+.nfc-v2-confirm-description {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.nfc-v2-confirm-actions { flex-wrap: wrap; gap: 8px; background-color: var(--studio-paper); }
+.nfc-v2-dialog-heading :is(h2, h3), .nfc-v2-sheet-title-row :is(h2, h3) { overflow-wrap: anywhere; }
+.nfc-v2-dialog-heading > :not(.nfc-v2-dialog-close), .nfc-v2-sheet-heading { min-inline-size: 0; }
+.nfc-v2-sheet-body { scrollbar-gutter: stable; }
+.nfc-v2-sheet-body .nfc-data-panel { min-inline-size: 0; }
+.nfc-v2-sheet-body .nfc-data-panel-heading { min-inline-size: 0; overflow-wrap: anywhere; }
+.nfc-data-panel-action, .nfc-responsive-descriptions :is(.nfc-description-item, dd) { min-inline-size: 0; }
+.nfc-responsive-descriptions dd { overflow-wrap: anywhere; }
+.nfc-console-empty :is(strong, p) { max-inline-size: min(100%, 42ch); overflow-wrap: anywhere; }
+.nfc-console-empty p { line-height: 1.6; }
+.nfc-v2-sheet-body .nfc-console-empty { border-radius: 9px; }
+
+.nfc-studio-tool-search { position: relative; }
+.nfc-studio-tool-search input { min-inline-size: 0; }
+.nfc-studio-tool-search input::-webkit-search-cancel-button { appearance: none; }
+.nfc-tool-search-clear {
+  display: grid;
+  flex: 0 0 32px;
+  place-items: center;
+  min-block-size: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--studio-muted);
+  cursor: pointer;
+}
+.nfc-tool-search-clear:hover { background: var(--nfc-tint-soft); color: var(--nfc-tint); }
+
+.nfc-v2-index-create-dialog.nfc-overlay-modal {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.nfc-v2-index-create-dialog > .nfc-v2-dialog-heading { flex: 0 0 auto; }
+.nfc-v2-index-create-dialog .nfc-v2-index-form {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  gap: 0;
+  padding: 0;
+}
+.nfc-index-create-fields {
+  display: grid;
+  gap: 11px;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px 16px;
+}
+.nfc-v2-index-create-dialog .nfc-v2-index-form > .nfc-v2-confirm-actions { flex: 0 0 auto; margin: 0; }
+.nfc-v2-organizer-import-dialog .nfc-v2-organizer-import-body { overscroll-behavior: contain; }
+.nfc-v2-organizer-import-dialog textarea { line-height: 1.6; }
+.nfc-v2-organizer-import-dialog textarea:focus-visible { outline: 2px solid var(--nfc-tint); outline-offset: 2px; }
+
+@media (pointer: coarse) {
+  .nfc-console-button.nfc-console-button-icon-only { min-inline-size: 44px; }
+  :is(.nfc-v2-dialog, .nfc-v2-sheet, .nfc-v2-mobile-nav-dialog) .nfc-v2-dialog-close { min-inline-size: 44px; min-block-size: 44px; }
+  .nfc-code-path .nfc-v2-code-path-copy { inline-size: 44px; }
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .nfc-console-pagination :is(.nfc-console-page-buttons button, select) { min-block-size: 44px; }
+}
+
+@media (max-width: 479px) {
+  .nfc-v2-confirm-dialog .nfc-v2-confirm-actions > .nfc-console-button { flex: 1 1 auto; }
+  .nfc-v2-sheet-body { scrollbar-gutter: auto; }
+}
+
+@media (max-width: 767px) {
+  .nfc-index-create-fields { padding: 18px 18px 14px; }
+  .nfc-tool-search-clear { flex-basis: 44px; min-block-size: 44px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nfc-console-button {
+    transition: background-color 150ms var(--nfc-motion-ease), border-color 150ms var(--nfc-motion-ease),
+      color 150ms var(--nfc-motion-ease), box-shadow 120ms var(--nfc-motion-ease), scale 165ms var(--nfc-motion-ease);
+  }
+  .nfc-console-button:active:not(:disabled) {
+    scale: .975;
+    transition-duration: 120ms, 120ms, 120ms, 85ms, 85ms;
+  }
+  .nfc-console-button :is(.nfc-console-button-busy-overlay, .nfc-console-button-icon:has(> .nfc-console-spinner)) {
+    animation: nfc-action-busy-arrive 150ms var(--nfc-motion-ease) both;
+  }
+  .nfc-console-button-label { transition: opacity 110ms ease; }
+  .nfc-console-checkbox-input { transition: scale 155ms var(--nfc-motion-ease); }
+  .nfc-console-checkbox-input:active:not(:disabled) { scale: .88; transition-duration: 75ms; }
+  .nfc-progress-motion-fill { transition: transform 300ms var(--nfc-motion-ease); }
+  .nfc-studio :is(.nfc-tool-segment, .nfc-settings-section-nav, .nfc-v2-mobile-theme-options) > button {
+    transition: background-color 155ms var(--nfc-motion-ease), border-color 155ms var(--nfc-motion-ease),
+      color 155ms var(--nfc-motion-ease), scale 120ms var(--nfc-motion-ease);
+  }
+  .nfc-studio :is(.nfc-tool-segment, .nfc-settings-section-nav, .nfc-v2-mobile-theme-options) > button:active:not(:disabled) {
+    scale: .975;
+  }
+  .nfc-console-select-chevron { transition: color 150ms var(--nfc-motion-ease); }
+  .nfc-studio .nfc-console-pagination button:not(:disabled) {
+    transition: background-color 150ms var(--nfc-motion-ease), border-color 150ms var(--nfc-motion-ease);
+  }
+  .nfc-v2-code-path-copy > small { animation: nfc-copy-feedback 130ms var(--nfc-motion-ease) both; }
+  .nfc-v2-toast { animation: nfc-component-toast-appear 160ms var(--nfc-motion-ease) both; }
+  .nfc-v2-toast[data-closing='true'] {
+    pointer-events: none;
+    animation: nfc-component-toast-leave 125ms ease-in both;
+  }
+}
+
+@keyframes nfc-action-busy-arrive { from { opacity: .25; scale: .9; } to { opacity: 1; scale: 1; } }
+@keyframes nfc-copy-feedback { from { opacity: 0; translate: 0 3px; } }
+@keyframes nfc-component-toast-appear { from { opacity: 0; translate: 0 5px; } }
+@keyframes nfc-component-toast-leave { to { opacity: 0; translate: 0 5px; } }
+.nfc-overflow-actions { position: relative; flex: none; }
+.nfc-overflow-actions .nfc-overflow-trigger { min-width: 36px; padding-inline: 6px; }
+.nfc-overflow-panel {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + 6px);
+  display: grid;
+  gap: 2px;
+  min-width: min(170px, calc(100vw - 40px));
+  max-width: min(240px, calc(100vw - 40px));
+  padding: 4px;
+  border: 1px solid var(--studio-line);
+  border-radius: var(--nfc-radius-control);
+  background: var(--studio-paper);
+  box-shadow: var(--nfc-shadow-overlay);
+}
+.nfc-overflow-actions[data-placement='bottom'] .nfc-overflow-panel {
+  inset-block: calc(100% + 6px) auto;
+}
+.nfc-overflow-actions .nfc-overflow-panel > :is(button, a) {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+@media (max-width: 767px) {
+  .nfc-overflow-actions .nfc-overflow-trigger, .nfc-overflow-panel > :is(button, a) { min-height: var(--nfc-control-height-touch); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nfc-overflow-panel { animation: nfc-action-overflow-in 145ms var(--nfc-motion-ease) both; }
+}
+@keyframes nfc-action-overflow-in { from { opacity: 0; translate: 0 4px; } }

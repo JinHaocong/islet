@@ -1,0 +1,40 @@
+diff --git a/chrome/browser/profiles/renderer_updater.h b/chrome/browser/profiles/renderer_updater.h
+index 3f48f57c45ca671a3ed69550d0ebcbea46a2d7ca..3242569dde6b71558f6c395e0d88f98d9125860f 100644
+--- a/chrome/browser/profiles/renderer_updater.h
++++ b/chrome/browser/profiles/renderer_updater.h
+@@ -11,6 +11,7 @@
+ #include "base/memory/raw_ptr.h"
+ #include "base/scoped_observation.h"
+ #include "build/chromeos_buildflags.h"
++#include "chrome/browser/islet/state.h"
+ #include "chrome/common/renderer_configuration.mojom-forward.h"
+ #include "chrome/common/request_header_integrity/buildflags.h"
+ #include "components/content_settings/core/browser/host_content_settings_map.h"
+@@ -42,7 +43,8 @@ class RenderProcessHost;
+ }
+ 
+ // The RendererUpdater is responsible for updating renderers about state change.
+-class RendererUpdater : public KeyedService
++class RendererUpdater : public KeyedService,
++                        public islet::State::Observer
+ #if BUILDFLAG(IS_CHROMEOS)
+     ,
+                         public ash::OAuth2LoginManager::Observer
+@@ -57,6 +59,9 @@ class RendererUpdater : public KeyedService
+   // KeyedService:
+   void Shutdown() override;
+ 
++  // islet::State::Observer:
++  void OnIsletChanged(const islet::Snapshot& before) override;
++
+   // Initialize a newly-started renderer process.
+   void InitializeRenderer(content::RenderProcessHost* render_process_host);
+ 
+@@ -113,6 +118,7 @@ class RendererUpdater : public KeyedService
+ #endif
+ 
+   PrefChangeRegistrar pref_change_registrar_;
++  base::ScopedObservation<islet::State, islet::State::Observer> islet_{this};
+ 
+   // Prefs that we sync to the renderers.
+   BooleanPrefMember force_google_safesearch_;

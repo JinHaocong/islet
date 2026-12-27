@@ -1,0 +1,11 @@
+source_set("islet") {
+  sources = [
+    "identity.cc",
+    "identity.h",
+  ]
+  deps = [
+    "//base",
+    "//third_party/icu",
+    "//ui/base",
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>终端设置页：两个新画面与原稿对照</title>
+<style>
+body{margin:0;font:14px/1.6 var(--font-sans,-apple-system,"PingFang SC",sans-serif);color:var(--foreground,#171717);background:var(--background,#fff)}
+section{margin:0 0 28px}
+h2{font-size:15px;margin:0 0 2px;font-weight:600}
+p{margin:0 0 10px;color:var(--muted-foreground,#666)}
+ul{margin:10px 0 0;padding-left:1.2em}li{margin:2px 0}
+code{font-family:var(--font-mono,ui-monospace,monospace);font-size:.92em}
+.tag{font-size:12px;font-weight:500;margin-left:8px;padding:1px 8px;border-radius:99px;border:1px solid var(--border,#ddd);color:var(--muted-foreground,#666)}
+.crop{overflow:hidden;border-radius:var(--radius,10px);border:1px solid var(--border,#ddd)}
+/* 截图 1280 宽，只显示右侧设置面板：从 x=276 起取 952 宽，从 y=168 起。 */
+.crop img{display:block;width:134.454%;max-width:none;margin:-17.647% 0 0 -28.992%}
+.h1{aspect-ratio:952/632}.h2{aspect-ratio:952/390}.h3{aspect-ratio:952/500}
+summary{cursor:pointer;margin-top:10px;color:var(--muted-foreground,#666)}details .crop{margin-top:8px}
+</style></head><body>
+<section><h2>原稿：命令正常可用<span class="tag">V6，已确认</span></h2><p>没有改动，用来对照。</p>
+<div class="crop h1"><img src="frames/set-terminal-on.png" alt="原稿的终端设置页，命令已添加，下面是常用写法和正在使用的会话"></div></section>
+
+<section><h2>新画面一：已有同名文件<span class="tag">V7，已确认</span></h2><p><code>~/.local/bin/islet-claude</code> 已经存在，而且不是 Islet 建的。</p>
+<div class="crop h2"><img src="frames/set-terminal-taken.png" alt="顶部提示已有同名文件，提供在访达中显示和重新检查"></div>
+<ul><li>顶部多一条提示，写明是哪个文件，不改动它。</li><li>开关保持打开，下面的说明改成“处理好同名文件后才能用”。</li><li>收起“测试启动”和“常用写法”，这时运行的不是 Islet。</li></ul>
+<details><summary>深色</summary><div class="crop h2"><img src="frames/dark/set-terminal-taken.png" alt="同一画面的深色样式"></div></details></section>
+
+<section><h2>新画面二：终端找不到命令<span class="tag">V7，已确认</span></h2><p>命令已添加，但终端不会去 <code>~/.local/bin</code> 里找。</p>
+<div class="crop h3"><img src="frames/set-terminal-missing.png" alt="顶部提示终端还找不到命令，命令区多出要添加的一行和复制按钮"></div>
+<ul><li>顶部多一条提示，处理后点“重新检查”。</li><li>多一行“要添加的一行”，可以复制。文件和写法按你的终端给出。</li><li>保留“测试启动”，收起“常用写法”，等能用了再显示。</li></ul>
+<details><summary>深色</summary><div class="crop h3"><img src="frames/dark/set-terminal-missing.png" alt="同一画面的深色样式"></div></details></section>
+</body></html>

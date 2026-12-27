@@ -1,0 +1,62 @@
+.nfc-path-match-page .nfc-tool-workbench,
+.nfc-rename-page .nfc-tool-workbench,
+.nfc-batch-page .nfc-tool-workbench {
+  padding: 0;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.nfc-path-match-page .nfc-tool-workbench > .nfc-data-panel-header,
+.nfc-rename-page .nfc-tool-workbench > .nfc-data-panel-header,
+.nfc-batch-page .nfc-tool-workbench > .nfc-data-panel-header {
+  margin: 0;
+  padding: 0 4px 14px;
+}
+
+.nfc-file-tool-form {
+  max-width: 1100px;
+}
+
+.nfc-file-tool-form .nfc-form-grid {
+  gap: 14px 18px;
+}
+
+.nfc-file-tool-primary-actions {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--nfc-v49-line, var(--nfc-border-soft));
+}
+
+.nfc-file-tool-result-panel.nfc-data-panel-dense {
+  margin-top: 18px;
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+.nfc-batch-page .nfc-batch-operation-grid {
+  gap: 10px;
+}
+
+.nfc-organizer-page .nfc-organizer-profile-mobile-card,
+.nfc-organizer-preview-page .nfc-organizer-proposal-mobile-card {
+  border-color: var(--nfc-v49-line, var(--nfc-border-soft));
+  border-radius: var(--nfc-v49-radius-md, var(--nfc-radius-control));
+  background: var(--nfc-v49-surface, var(--nfc-surface-1));
+}
+
+@media (max-width: 767px) {
+  .nfc-path-match-page .nfc-tool-workbench,
+  .nfc-rename-page .nfc-tool-workbench,
+  .nfc-batch-page .nfc-tool-workbench {
+    padding: 0;
+  }
+
+  .nfc-path-match-page .nfc-tool-workbench > .nfc-data-panel-header,
+  .nfc-rename-page .nfc-tool-workbench > .nfc-data-panel-header,
+  .nfc-batch-page .nfc-tool-workbench > .nfc-data-panel-header {
+    margin: 0;
+    padding: 0 2px 12px;
+  }
+}

@@ -1,0 +1,75 @@
+/* 保留默认输入框的上下边距。展开时原位置不塌陷，下方会话不会跳动。 */
+.islet-editor-home { display: flow-root; }
+.islet-start .islet-expanded-editor:not([open]), .islet-expanded-editor:not([open]) .islet-editor-body { display: contents; }
+.islet-start .islet-expand, .islet-expanded-editor .islet-editor-done {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  border: 0; padding: 7px 10px; background: var(--islet-soft); color: var(--islet-ink);
+  font: 500 13px/1.4 var(--islet-ui); border-radius: 8px; white-space: nowrap; flex: none;
+}
+.islet-start .islet-expand:enabled:hover { background: var(--islet-selected); }
+.islet-start .islet-expanded-editor {
+  --gutter: clamp(18px, 2.4vw, 32px);
+  position: fixed; inset: 0; margin: auto; padding: 0;
+  width: min(900px, 92vw); height: min(730px, calc(100dvh - 62px));
+  max-width: none; max-height: none; overflow: hidden; color: var(--islet-ink);
+  border: 1px solid var(--islet-border); border-radius: 18px; background: var(--islet-surface);
+  box-shadow: 0 25px 75px #17161528, 0 3px 12px #1716150f;
+}
+.islet-expanded-editor[open] { display: flex; flex-direction: column; }
+.islet-expanded-editor::backdrop { background: #16171844; backdrop-filter: blur(6px); }
+.islet-expanded-editor[open] :is(header, footer), .islet-expanded-editor[open] :is(header,footer) span {
+  display: flex; flex: none; align-items: center; gap: 7px; color: var(--islet-grey); white-space: nowrap;
+}
+.islet-expanded-editor[open] :is(header, footer) { margin: 0; padding: 14px var(--gutter); font: 13px/1.45 var(--islet-ui); gap: 11px; }
+.islet-expanded-editor header { border-bottom: 1px solid var(--islet-rule); }
+.islet-expanded-editor header > svg { color: var(--islet-accent); }
+.islet-expanded-editor header h2 { margin: 0 auto 0 0; font: 600 15px/1.5 var(--islet-ui); color: var(--islet-ink); }
+.islet-expanded-editor[open] header span:first-of-type { min-width: 0; flex: 0 1 auto; }
+.islet-expanded-editor header span + span { padding-left: 12px; border-left: 1px solid var(--islet-rule); }
+.islet-expanded-editor bdi { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.islet-editor-body { flex: 1; min-height: 0; margin: 22px var(--gutter) 16px; }
+
+.islet-expanded-editor[open] .islet-editor-body textarea {
+  width: 100%; field-sizing: fixed; max-height: none; height: 100%; min-height: 0; margin: 0;
+  font: 16.5px/1.78 var(--islet-ui); caret-color: var(--islet-accent); overscroll-behavior: contain;
+}
+.islet-editor-files { display: flex; align-items: center; gap: 7px; margin: 0 var(--gutter) 15px; padding-bottom: 3px; overflow-x: auto; flex: none; scrollbar-width: thin; }
+.islet-editor-files span {
+  height: 31px; display: flex; flex: none; align-items: center; max-width: min(260px, 82%);
+  background: var(--islet-paper); color: var(--islet-grey); font: 12px/1.35 var(--islet-ui);
+  border-radius: 8px; border: 1px solid var(--islet-rule); gap: 6px; padding: 4px 8px;
+}
+.islet-editor-files svg { color: var(--islet-accent); }
+.islet-editor-files span[data-kind=image] { padding-left: 4px; color: var(--islet-ink); background: var(--islet-surface); }
+.islet-editor-files img { width: 35px; height: 22px; flex: none; object-fit: cover; border-radius: 4px; border: 1px solid var(--islet-rule); }
+.islet-expanded-editor footer { border-top: 1px solid var(--islet-rule); background: var(--islet-paper); }
+.islet-expanded-editor[open] footer span { font-size: 12px; }
+.islet-editor-count { margin-right: auto; font-variant-numeric: tabular-nums; }
+.islet-expanded-editor footer kbd { border-radius: 5px; border: 1px solid var(--islet-rule); background: var(--islet-surface); padding: 2px 5px; font: 11px/1.3 var(--islet-ui); box-shadow: 0 1px var(--islet-rule); }
+.islet-expanded-editor .islet-editor-done { border-radius: 9px; padding: 9px 16px; background: var(--islet-ink); color: var(--islet-paper); }
+.islet-editor-done:hover { opacity: .88; }
+@media (prefers-reduced-motion: no-preference) {
+  .islet-expanded-editor[open]::backdrop { animation: islet-editor-shade .23s ease-out; }
+  @keyframes islet-editor-shade { from { opacity: 0; } }
+  .islet-start :is(.islet-expand, .islet-editor-done) { transition: background-color .18s, opacity .15s, transform .16s; }
+  .islet-start :is(.islet-expand, .islet-editor-done):active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .islet-expanded-editor[open], .islet-expanded-editor[open] * { animation: none !important; transition: none !important; }
+}
+@media (max-width: 820px) {
+  .islet-compose footer:has(.islet-expand) .islet-keyhint { display: none; }
+}
+@media (max-height: 600px), (max-width: 620px) {
+  .islet-start .islet-expanded-editor { height: calc(100dvh - 30px); --gutter: 16px; }
+  .islet-expanded-editor[open] :is(header,footer) { padding-block: 10px; }
+  .islet-editor-body { margin-block: 13px 10px; }
+  .islet-editor-files { margin-bottom: 9px; }
+}
+@media (max-width: 620px) {
+  .islet-start .islet-expand { width: 30px; padding-inline: 0; }
+  .islet-expand span, .islet-expanded-editor[open] header span + span, .islet-expanded-editor[open] footer span + span { display: none; }
+  .islet-expanded-editor[open] .islet-editor-body textarea { font: 15px/1.68 var(--islet-ui); }
+}
+/* 切换尺寸时即时排版，防止基础样式对字号插值，导致光标落在上一帧的行尾。 */
+.islet-start .islet-editor-body textarea { transition: none !important; }

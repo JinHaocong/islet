@@ -1,0 +1,24 @@
+diff --git a/third_party/blink/renderer/core/inspector/locale_controller.cc b/third_party/blink/renderer/core/inspector/locale_controller.cc
+index 5aab8bc930d8265f59ffbd94fd70e581c3b45e25..a165f956fed1f09772ecd4fe09a56b93bddb75c1 100644
+--- a/third_party/blink/renderer/core/inspector/locale_controller.cc
++++ b/third_party/blink/renderer/core/inspector/locale_controller.cc
+@@ -66,6 +66,19 @@ String LocaleController::SetLocaleOverride(const String& locale,
+   return String();
+ }
+ 
++void LocaleController::SetEmbedderLocale(const String& locale) {
++  base::AutoLock locker(lock_);
++  std::optional<base::i18n::LanguageTag> language_tag =
++      base::i18n::GetLanguageTagFromString(locale.Ascii());
++  if (!language_tag || *language_tag == embedder_locale_) {
++    return;
++  }
++  embedder_locale_ = *language_tag;
++  if (locale_override_.empty()) {
++    UpdateLocale(embedder_locale_);
++  }
++}
++
+ void LocaleController::UpdateLocale(const base::i18n::LanguageTag& locale) {
+   base::i18n::SetDefaultIcuLocale(base::i18n::DefaultIcuLocaleSetterKey(),
+                                   locale);

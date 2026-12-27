@@ -1,0 +1,15 @@
+diff --git a/chrome/browser/ui/views/toolbar/reload_button.cc b/chrome/browser/ui/views/toolbar/reload_button.cc
+index c7476a8018584177864765ae1bd329d0541cc5ef..9f9a6c15aed648d814add125338d5f78cd3ae6d8 100644
+--- a/chrome/browser/ui/views/toolbar/reload_button.cc
++++ b/chrome/browser/ui/views/toolbar/reload_button.cc
+@@ -111,7 +111,9 @@ void ReloadButton::ChangeMode(Mode mode, bool force) {
+     double_click_timer_.Stop();
+     mode_switch_timer_.Stop();
+     SetVisibleMode(mode);
+-    SetEnabled(true);
++    // Islet 自己的页面不能重新加载。
++    SetEnabled(mode == Mode::kStop || !command_updater_ ||
++               command_updater_->IsCommandEnabled(IDC_RELOAD));
+ 
+     // We want to disable the button if we're preventing a change from stop to
+     // reload due to hovering, but not if we're preventing a change from

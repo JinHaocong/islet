@@ -1,0 +1,33 @@
+diff --git a/chrome/browser/ui/browser_actions.cc b/chrome/browser/ui/browser_actions.cc
+index 66af63af2653863a989b72062e4689033bf5deeb..215f9e4b4009bd83618880f28974dbc3cc98b99b 100644
+--- a/chrome/browser/ui/browser_actions.cc
++++ b/chrome/browser/ui/browser_actions.cc
+@@ -42,6 +42,8 @@
+ #include "chrome/browser/history_clusters/history_clusters_side_panel_utils.h"
+ #include "chrome/browser/indigo/indigo_page_action_controller.h"
+ #include "chrome/browser/lifetime/application_lifetime.h"
++#include "chrome/browser/islet/text.h"
++#include "chrome/browser/islet/ui/tabs.h"
+ #include "chrome/browser/media/router/media_router_feature.h"
+ #include "chrome/browser/prefs/incognito_mode_prefs.h"
+ #include "chrome/browser/profiles/profile.h"
+@@ -1445,6 +1447,19 @@ void BrowserActions::InitializeChromeMenuActions() {
+               ui::kColorIcon))
+           .Build());
+ 
++  // Islet 的 ⇧⌘C 和菜单里的“新建 Claude 会话”。
++  root_action_item_->AddChild(
++      actions::ActionItem::Builder(
++          base::BindRepeating(
++              [](BrowserWindowInterface* bwi, actions::ActionItem* item,
++                 actions::ActionInvocationContext context) {
++                islet::ShowPage(*bwi, "newtab/claude");
++              },
++              bwi))
++          .SetActionId(kActionIsletNewClaude)
++          .SetText(islet::Text(u"新建 Claude 会话", u"New Claude Session"))
++          .Build());
++
+   root_action_item_->AddChild(
+       actions::ActionItem::Builder(
+           base::BindRepeating(

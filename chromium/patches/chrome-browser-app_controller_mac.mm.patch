@@ -1,0 +1,52 @@
+diff --git a/chrome/browser/app_controller_mac.mm b/chrome/browser/app_controller_mac.mm
+index 0513dec6f9cec26eb64358ba0f32b561d70aa39c..db76e24e6718ea00da213fc5a44a02e17528f60f 100644
+--- a/chrome/browser/app_controller_mac.mm
++++ b/chrome/browser/app_controller_mac.mm
+@@ -39,6 +39,8 @@
+ #include "base/threading/thread_restrictions.h"
+ #include "base/time/time.h"
+ #include "build/branding_buildflags.h"
++#include "chrome/browser/islet/ui/tabs.h"
++#include "chrome/browser/islet/ui/views/quit.h"
+ #include "chrome/app/chrome_command_ids.h"
+ #include "chrome/browser/apps/app_shim/app_shim_termination_manager.h"
+ #include "chrome/browser/apps/platform_apps/app_window_registry_util.h"
+@@ -936,6 +938,11 @@ class AppControllerProfileObserver : public ProfileAttributesStorage::Observer,
+ }
+ 
+ - (void)tryToTerminateApplication {
++  // 关机和注销时不拦，会话留在后台。
++  if (!_isPoweringOff && islet::AskBeforeQuitting()) {
++    return;
++  }
++
+   if ([self confirmQuitIfNeeded] == ConfirmQuitResultAborted) {
+     return;
+   }
+@@ -1618,6 +1625,7 @@ class AppControllerProfileObserver : public ProfileAttributesStorage::Observer,
+         // current tab should not open if there's a window- or app-modal dialog.
+         case IDC_OPEN_FILE:
+         case IDC_NEW_TAB:
++        case IDC_ISLET_NEW_CLAUDE:
+         case IDC_FOCUS_LOCATION:
+         case IDC_FOCUS_SEARCH:
+         case IDC_SHOW_HISTORY:
+@@ -1756,6 +1764,10 @@ class AppControllerProfileObserver : public ProfileAttributesStorage::Observer,
+     case IDC_NEW_WINDOW:
+       CreateBrowser(profile->GetOriginalProfile());
+       break;
++    case IDC_ISLET_NEW_CLAUDE:
++      chrome::ExecuteCommand(ActivateOrCreateBrowser(profile),
++                             IDC_ISLET_NEW_CLAUDE);
++      break;
+     case IDC_FOCUS_LOCATION:
+       chrome::ExecuteCommand(ActivateOrCreateBrowser(profile),
+                              IDC_FOCUS_LOCATION);
+@@ -1936,6 +1948,7 @@ class AppControllerProfileObserver : public ProfileAttributesStorage::Observer,
+ - (void)initMenuState {
+   _menuState = std::make_unique<CommandUpdaterImpl>(nullptr);
+   _menuState->UpdateCommandEnabled(IDC_NEW_TAB, true);
++  _menuState->UpdateCommandEnabled(IDC_ISLET_NEW_CLAUDE, true);
+   _menuState->UpdateCommandEnabled(IDC_NEW_WINDOW, true);
+   _menuState->UpdateCommandEnabled(IDC_NEW_INCOGNITO_WINDOW, true);
+   _menuState->UpdateCommandEnabled(IDC_NEW_ISOLATED_WINDOW, true);

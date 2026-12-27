@@ -1,0 +1,21 @@
+diff --git a/components/url_formatter/url_fixer.cc b/components/url_formatter/url_fixer.cc
+index f70743151995466fcbc69328f83c51d05dd1584c..c94149afa53fb77a9f8c1c4245ab022fe9b3dad7 100644
+--- a/components/url_formatter/url_fixer.cc
++++ b/components/url_formatter/url_fixer.cc
+@@ -573,6 +573,16 @@ GURL FixupURLInternal(const std::string& text,
+     return GURL();  // Nothing here.
+   }
+ 
++  // `islet://settings` 是 `chrome://islet/settings` 的写法。
++  if (base::StartsWith(trimmed, "islet:",
++                       base::CompareCase::INSENSITIVE_ASCII)) {
++    const size_t page = trimmed.find_first_not_of('/', 6);
++    return FixupURLInternal(
++        "chrome://islet/" +
++            (page == std::string::npos ? "newtab" : trimmed.substr(page)),
++        desired_tld, depth + 1);
++  }
++
+   // Segment the URL.
+   url::Parsed parts;
+   std::string scheme(SegmentURLInternal(&trimmed, &parts));

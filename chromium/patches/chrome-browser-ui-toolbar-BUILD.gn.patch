@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/toolbar/BUILD.gn b/chrome/browser/ui/toolbar/BUILD.gn
+index 99435e49b81b4303fd703712758a9db132788d70..110e2a2f0d96376dfaae2d870e4f65b8d3e0f3cb 100644
+--- a/chrome/browser/ui/toolbar/BUILD.gn
++++ b/chrome/browser/ui/toolbar/BUILD.gn
+@@ -17,6 +17,7 @@ source_set("toolbar") {
+     "//base",
+     "//chrome/browser/autocomplete",
+     "//chrome/browser/contextual_tasks",
++    "//chrome/browser/islet:pages",
+     "//chrome/browser/profiles:profile",
+     "//chrome/browser/search",
+     "//chrome/browser/search_engines",

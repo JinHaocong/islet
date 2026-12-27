@@ -1,0 +1,872 @@
+/*
+ * NAS File Center — Console v2 / phase 1
+ * Native application shell, navigation, Dashboard and shared overlays.
+ * All runtime views are native; historical AntD CSS remains in separate legacy layers.
+ */
+.nfc-v2-shell {
+  /* Legacy --v2-indigo names remain as compatibility aliases; no blue brand palette. */
+  --v2-canvas: #ffffff;
+  --v2-paper: #ffffff;
+  --v2-text: #20201f;
+  --v2-muted: #696965;
+  --v2-subtle: #6b6b66;
+  --v2-line: #eaeae7;
+  --v2-indigo: #252525;
+  --v2-indigo-soft: #f1f1ef;
+  --v2-sidebar: #fbfbfa;
+  --v2-sidebar-surface: #f5f5f3;
+  --v2-sidebar-muted: #6b6b66;
+  --v2-sidebar-line: #eaeae7;
+  --v2-shadow: 0 1px 2px rgba(24, 24, 20, .018);
+  --nfc-w2-radius-sm: var(--nfc-radius-control);
+  --nfc-w2-radius-md: var(--nfc-panel-radius);
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--v2-canvas);
+  color: var(--v2-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+[data-theme='dark'] .nfc-v2-shell {
+  --v2-canvas: #171716;
+  --v2-paper: #242422;
+  --v2-text: #f5f5f2;
+  --v2-muted: #b6b6b0;
+  --v2-subtle: #9d9d97;
+  --v2-line: #383834;
+  --v2-indigo: #e9e9e6;
+  --v2-indigo-soft: #323230;
+  --v2-sidebar: #1e1e1c;
+  --v2-sidebar-surface: #2b2b28;
+  --v2-sidebar-muted: #b1b1aa;
+  --v2-sidebar-line: #383834;
+  --v2-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+
+.nfc-v2-shell button {
+  font-family: inherit;
+}
+
+.nfc-v2-shell button:focus-visible,
+.nfc-v2-shell summary:focus-visible {
+  outline: 2px solid var(--nfc-tint);
+  outline-offset: 2px;
+}
+
+.nfc-v2-nav {
+  padding: 5px 10px 14px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--v2-line) transparent;
+}
+
+.nfc-v2-nav-group + .nfc-v2-nav-group { margin-top: 12px; }
+.nfc-v2-nav-group-title {
+  margin: 0;
+  padding: 7px 12px 8px;
+  color: var(--v2-subtle);
+  font-size: 10px;
+  font-weight: 680;
+  letter-spacing: .085em;
+}
+
+.nfc-v2-nav-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--nfc-radius-control);
+  margin: 2px 0;
+  padding: 0 12px;
+  align-items: center;
+  gap: 11px;
+  background: transparent;
+  color: var(--v2-muted);
+  font-size: 13px;
+  font-weight: 540;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--nfc-motion-fast) var(--nfc-motion-ease),
+    color var(--nfc-motion-fast) var(--nfc-motion-ease), transform var(--nfc-motion-fast) var(--nfc-motion-ease);
+}
+.nfc-v2-nav-item svg { flex: 0 0 auto; color: var(--v2-muted); }
+.nfc-v2-nav-item span { flex: 1; }
+.nfc-v2-nav-item:hover { background: var(--nfc-tint-soft); color: var(--v2-text); }
+.nfc-v2-nav-item:hover svg { color: var(--v2-text); }
+.nfc-v2-nav-item:active { transform: scale(.975); }
+.nfc-v2-nav-item.is-active {
+  background: var(--nfc-tint-soft);
+  color: var(--nfc-tint);
+  border-color: var(--nfc-tint-line);
+  box-shadow: inset 0 1px var(--nfc-material-highlight);
+  font-weight: 660;
+}
+.nfc-v2-nav-item.is-active svg { color: var(--nfc-tint); }
+.nfc-v2-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--nfc-tint);
+  transform: translateY(-50%);
+}
+.nfc-v2-sidebar-footer {
+  margin: 0 14px;
+  padding: 11px 3px;
+  border-top: 1px solid var(--nfc-material-line);
+}
+.nfc-v2-sidebar-footer small { color: var(--v2-subtle); font-size: 11px; font-variant-numeric: tabular-nums; }
+.nfc-v2-shell .nfc-v2-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--v2-canvas);
+}
+.nfc-v2-main::before { display: none !important; }
+
+.nfc-v2-shell .nfc-v2-header.nfc-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  min-height: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  margin: 0 !important;
+  padding: 0 clamp(18px, 2.4vw, 42px) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0 !important;
+  border-bottom: 1px solid var(--v2-line) !important;
+  border-radius: 0 !important;
+  background: var(--nfc-material-bg) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: var(--nfc-material-filter);
+  backdrop-filter: var(--nfc-material-filter);
+}
+
+.nfc-v2-header-left, .nfc-header-command-cluster { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.nfc-v2-icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nfc-radius-pill);
+  background: var(--v2-paper);
+  color: var(--v2-muted);
+  cursor: pointer;
+  transition: background var(--nfc-motion-fast) var(--nfc-motion-ease),
+    transform var(--nfc-motion-fast) var(--nfc-motion-ease);
+}
+.nfc-v2-icon-button:hover { border-color: var(--nfc-tint-line); background: var(--nfc-tint-soft); color: var(--nfc-tint); }
+.nfc-v2-icon-button:active { transform: scale(.94); }
+.nfc-v2-breadcrumb { display: flex; align-items: center; gap: 10px; color: var(--v2-subtle); font-size: 12px; }
+.nfc-v2-breadcrumb strong { color: var(--v2-text); font-weight: 650; }
+.nfc-v2-header .nfc-header-status { display: flex; align-items: center; gap: 7px; }
+.nfc-v2-header .nfc-header-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 29px;
+  padding: 3px 10px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--nfc-radius-pill);
+  background: var(--v2-canvas);
+  color: var(--v2-muted);
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.nfc-v2-header .nfc-header-status-badge.is-safe { background: #e9f8f1; color: #12664e; border-color: #d7f1e4; }
+.nfc-v2-header .nfc-header-status-badge.is-warning { background: #fff4e3; color: #875516; border-color: #ffe5be; }
+.nfc-v2-header .nfc-header-status-badge.is-danger { background: #fff0f1; color: #bd304b; border-color: #ffdce1; }
+.nfc-v2-header .nfc-header-status-badge.is-processing { background: var(--v2-indigo-soft); color: var(--v2-text); border-color: var(--v2-line); }
+.nfc-v2-header .nfc-header-status-badge.is-idle { background: var(--v2-canvas); color: var(--v2-muted); border-color: var(--v2-line); }
+.nfc-v2-header .nfc-header-status-badge.is-loading { background: var(--v2-canvas); color: var(--v2-subtle); border-color: var(--v2-line); }
+[data-theme='dark'] .nfc-v2-header .nfc-header-status-badge.is-safe { background: #153c30; color: #86e5bd; border-color: #205842; }
+[data-theme='dark'] .nfc-v2-header .nfc-header-status-badge.is-warning { background: #40311e; color: #f3cd82; border-color: #634a2d; }
+[data-theme='dark'] .nfc-v2-header .nfc-header-status-badge.is-danger { background: #452530; color: #ffadb9; border-color: #673843; }
+[data-theme='dark'] .nfc-v2-header .nfc-header-status-badge.is-processing { background: var(--v2-indigo-soft); color: var(--v2-text); border-color: var(--v2-line); }
+
+.nfc-v2-header .nfc-header-status-badge.is-safe { color: #12664e !important; background: #e9f8f1 !important; border-color: #d7f1e4 !important; }
+.nfc-v2-header .nfc-header-status-badge.is-danger { color: #bd304b !important; background: #fff0f1 !important; border-color: #ffdce1 !important; }
+[data-theme='dark'] .nfc-v2-header .nfc-header-status-badge.is-safe { background: #153c30 !important; color: #86e5bd !important; border-color: #205842 !important; }
+
+.nfc-v2-dropdown { position: relative; }
+.nfc-v2-dropdown > summary { list-style: none; }
+.nfc-v2-dropdown > summary::-webkit-details-marker { display: none; }
+.nfc-v2-user-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  border-radius: var(--nfc-radius-pill);
+  padding: 0 4px;
+  cursor: pointer;
+  color: var(--v2-text);
+  font-size: 12px;
+}
+.nfc-v2-user-button:hover { background: var(--nfc-tint-soft); }
+.nfc-v2-user-button strong { font-size: 12px; font-weight: 650; }
+.nfc-v2-avatar {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nfc-tint-soft);
+  color: var(--nfc-tint);
+  border: 1px solid var(--nfc-tint-line);
+}
+.nfc-v2-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 206px;
+  padding: 6px;
+  border: 1px solid var(--nfc-material-line);
+  border-radius: var(--nfc-panel-radius);
+  background: var(--nfc-material-bg);
+  color: var(--v2-text);
+  box-shadow: var(--nfc-material-shadow);
+  -webkit-backdrop-filter: var(--nfc-material-filter);
+  backdrop-filter: var(--nfc-material-filter);
+  z-index: 100;
+}
+.nfc-v2-dropdown[open] .nfc-v2-menu {
+  transform-origin: top right;
+  animation: nfc-v2-menu-in var(--nfc-motion-fast) var(--nfc-motion-ease) backwards;
+}
+.nfc-v2-menu button {
+  width: 100%;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: var(--nfc-radius-control);
+  color: var(--v2-text);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+.nfc-v2-menu button:hover { background: var(--nfc-tint-soft); }
+.nfc-v2-menu button[aria-pressed='true'] { color: var(--nfc-tint); }
+.nfc-v2-selected-check { margin-left: auto; }
+.nfc-v2-menu .nfc-v2-menu-danger { color: #bd3750; }
+.nfc-v2-menu-identity { display: flex; flex-direction: column; gap: 4px; padding: 10px 11px 12px; border-bottom: 1px solid var(--v2-line); margin-bottom: 4px; }
+.nfc-v2-menu-identity strong { font-size: 12px; }
+.nfc-v2-menu-identity span { color: var(--v2-muted); font-size: 11px; }
+
+.nfc-v2-shell .nfc-v2-page-content.nfc-page-content {
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  padding: clamp(24px, 2.4vw, 38px) clamp(18px, 2.6vw, 42px) 68px !important;
+  background: var(--v2-canvas);
+}
+.nfc-v2-page-content > * { margin-inline: auto; }
+.nfc-v2-page-content .nfc-page-title { font-weight: 720; letter-spacing: -.04em; }
+.nfc-v2-page-content > :first-child {
+  animation: nfc-v2-fade-in var(--nfc-motion-fast) var(--nfc-motion-ease) backwards;
+}
+
+/* New dashboard and shared composition */
+.nfc-v2-shell .nfc-v2-dashboard {
+  width: min(100%, 1560px) !important;
+  max-width: 1560px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.nfc-v2-dashboard-hero {
+  min-width: 0;
+  background: var(--studio-ground);
+}
+.nfc-v2-hero-copy { width: 100%; }
+.nfc-v2-shell .nfc-v2-dashboard-hero .nfc-page-header {
+  display: flex !important;
+  align-items: flex-end !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 14px;
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nfc-v2-shell .nfc-v2-dashboard-hero .nfc-page-header-copy { flex: 0 1 auto; max-width: 100%; }
+.nfc-v2-dashboard-hero .nfc-page-header::after { display: none !important; }
+.nfc-v2-dashboard-hero .nfc-page-actions { align-self: end !important; gap: 8px; padding: 0 !important; }
+
+.nfc-v2-shell .nfc-v2-secondary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 37px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--nfc-radius-control);
+  background: var(--v2-paper);
+  color: var(--v2-text);
+  cursor: pointer;
+  font-weight: 630;
+  font-size: 12px;
+}
+.nfc-v2-secondary-button:hover:not(:disabled) { border-color: var(--nfc-tint-line); background: var(--nfc-tint-soft); }
+.nfc-v2-secondary-button:disabled { opacity: .55; cursor: not-allowed; }
+
+.nfc-v2-dashboard .nfc-metric-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; margin: 0; border: 0 !important; background: transparent !important; overflow: visible; }
+.nfc-v2-dashboard .nfc-metric-card {
+  position: relative;
+  min-height: 139px !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: var(--nfc-panel-radius) !important;
+  background: var(--v2-paper) !important;
+  box-shadow: var(--v2-shadow) !important;
+  padding: 21px 20px !important;
+  transform: none !important;
+}
+.nfc-v2-dashboard .nfc-metric-card:hover { border-color: var(--v2-subtle) !important; box-shadow: var(--v2-shadow) !important; }
+.nfc-v2-dashboard .nfc-metric-label { color: var(--v2-muted) !important; font-size: 12px !important; font-weight: 580 !important; line-height: 1.45; }
+.nfc-v2-dashboard .nfc-metric-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--nfc-tint-line);
+  border-radius: var(--nfc-radius-control);
+  background: var(--nfc-tint-soft);
+  color: var(--nfc-tint) !important;
+}
+.nfc-v2-dashboard .nfc-metric-value { margin-top: 12px; color: var(--v2-text) !important; font-weight: 730 !important; font-size: clamp(23px, 1.9vw, 31px) !important; letter-spacing: -.048em; font-variant-numeric: tabular-nums; }
+.nfc-v2-dashboard .nfc-metric-meta { margin-top: 8px; min-height: 0; color: var(--v2-subtle) !important; font-size: 11px !important; line-height: 1.55; overflow-wrap: anywhere; }
+
+.nfc-v2-dashboard-content { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(286px, .8fr); gap: 18px; align-items: start; min-width: 0; }
+.nfc-v2-dashboard .nfc-dashboard-main-column, .nfc-v2-dashboard .nfc-dashboard-rail { display: grid; gap: 18px; min-width: 0; position: static !important; }
+.nfc-v2-dashboard .nfc-dashboard-rail { padding: 0; grid-template-columns: minmax(0, 1fr); }
+.nfc-v2-dashboard .nfc-data-panel,
+.nfc-v2-dashboard .nfc-dashboard-rail > .nfc-data-panel {
+  overflow: hidden;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--v2-paper) !important;
+  border: 1px solid var(--v2-line) !important;
+  border-radius: var(--nfc-panel-radius) !important;
+  box-shadow: var(--v2-shadow) !important;
+}
+.nfc-v2-dashboard .nfc-data-panel .nfc-data-panel-header {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  padding: 15px 20px 14px !important;
+  border: 0;
+  border-bottom: 1px solid var(--v2-line) !important;
+  background: transparent !important;
+}
+.nfc-v2-dashboard .nfc-data-panel-title { color: var(--v2-text) !important; font-size: 15px !important; font-weight: 720 !important; }
+.nfc-v2-dashboard .nfc-data-panel-description { color: var(--v2-subtle) !important; font-size: 11px !important; margin-top: 4px; }
+.nfc-v2-dashboard .nfc-data-panel-body {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--v2-paper) !important;
+}
+.nfc-v2-text-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--v2-indigo);
+  font-size: 11.5px;
+  font-weight: 660;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nfc-v2-text-link:hover { color: var(--v2-text); text-decoration: underline; text-underline-offset: 3px; }
+.nfc-v2-list-state { color: var(--v2-muted); padding: 34px 18px; text-align: center; font-size: 12px; }
+.nfc-v2-error-note { background: #fff0f2; border: 1px solid #f9cfd5; color: #b32a47; border-radius: 9px; padding: 12px 15px; font-size: 12px; }
+
+.nfc-v2-table-scroll { width: 100%; overflow-x: auto; }
+/* Issue #274: 768px recent-scans PNG showed one-glyph-wide filenames.
+ * Keep the six columns in a locally scrollable table; do not affect
+ * other Dashboard tables or the document's horizontal dimensions. */
+/* Issue #274 follow-up: the element matched :focus-visible during real Tab
+ * navigation, but Chromium computed outline-width=0 in multiple theme cases.
+ * Give this keyboard-scrolling region an explicit, immediate focus indicator
+ * above historical transition/reset layers, without changing other controls. */
+.nfc-v2-shell .nfc-v2-recent-scans-scroll:focus-visible {
+  outline: 2px solid var(--v2-indigo) !important;
+  outline-offset: -2px;
+  transition: none !important;
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .nfc-v2-dashboard .nfc-v2-recent-scans-table {
+    min-width: 860px;
+  }
+}
+.nfc-v2-data-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+.nfc-v2-data-table thead { background: color-mix(in srgb, var(--v2-canvas) 80%, var(--v2-paper)); }
+.nfc-v2-data-table th { padding: 12px 17px; text-align: left; color: var(--v2-muted); font-size: 11px; font-weight: 650; white-space: nowrap; border-bottom: 1px solid var(--v2-line); }
+.nfc-v2-data-table td { padding: 13px 17px; color: var(--v2-text); border-top: 1px solid var(--v2-line); vertical-align: middle; }
+.nfc-v2-data-table tbody tr:hover, .nfc-v2-data-table tbody tr:focus-within { background: var(--v2-indigo-soft); }
+.nfc-v2-row-link { display: inline-flex; max-width: 330px; min-width: 0; align-items: center; gap: 9px; border: 0; padding: 0; background: transparent; color: var(--v2-text); font-size: 12px; font-weight: 625; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.nfc-v2-row-link svg { color: var(--v2-indigo); flex: 0 0 auto; }
+.nfc-v2-row-link:hover { color: var(--v2-indigo); }
+.nfc-v2-numeric { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 590; }
+.nfc-v2-date { white-space: nowrap; color: var(--v2-subtle) !important; font-size: 11px; }
+.nfc-v2-row-action { display: grid; place-items: center; width: 28px; height: 28px; margin: -5px; border: 0; background: transparent; color: var(--v2-subtle); border-radius: 8px; cursor: pointer; }
+.nfc-v2-row-action:hover { color: var(--v2-indigo); background: var(--v2-indigo-soft); }
+.nfc-v2-task-icon { display: inline-flex; margin-right: 8px; color: var(--v2-indigo); vertical-align: middle; }
+.nfc-v2-task-kind { display: inline-block; margin-left: 9px; color: var(--v2-muted); font-size: 11px; }
+
+.nfc-v2-quick-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 9px; }
+.nfc-v2-dashboard .nfc-quick-action {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  min-height: 58px;
+  gap: 12px;
+  position: relative;
+  margin: 0;
+  padding: 10px 12px !important;
+  text-align: left;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  box-shadow: none;
+  cursor: pointer;
+}
+.nfc-v2-dashboard .nfc-quick-action:hover, .nfc-v2-dashboard .nfc-quick-action:focus-visible { background: var(--v2-indigo-soft) !important; border-color: var(--v2-line) !important; transform: none; }
+.nfc-v2-dashboard .nfc-quick-action-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; }
+.nfc-v2-tone-blue { color: var(--v2-muted); background: var(--v2-indigo-soft) !important; }
+.nfc-v2-tone-violet { color: var(--v2-muted); background: var(--v2-indigo-soft) !important; }
+.nfc-v2-tone-mint { color: var(--v2-muted); background: var(--v2-indigo-soft) !important; }
+.nfc-v2-tone-amber { color: var(--v2-muted); background: var(--v2-indigo-soft) !important; }
+.nfc-v2-dashboard .nfc-quick-action-copy { flex: 1; min-width: 0; gap: 3px; display: flex; flex-direction: column; }
+.nfc-v2-dashboard .nfc-quick-action-copy strong { color: var(--v2-text); font-size: 12px !important; font-weight: 680; }
+.nfc-v2-dashboard .nfc-quick-action-copy span { color: var(--v2-subtle); font-size: 10px !important; line-height: 1.4; }
+.nfc-v2-dashboard .nfc-quick-action-arrow { flex: 0 0 auto; color: var(--v2-subtle); margin-left: auto; }
+
+.nfc-v2-runtime-summary { padding: 20px; }
+.nfc-v2-runtime-header { display: flex; align-items: center; gap: 10px; color: var(--v2-muted); font-size: 12px; }
+.nfc-v2-runtime-header > strong { margin-left: auto; font-size: 29px; color: var(--v2-text); font-variant-numeric: tabular-nums; }
+.nfc-v2-runtime-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--v2-indigo-soft); color: var(--v2-muted); }
+.nfc-v2-runtime-meters { display: grid; gap: 9px; margin-top: 19px; }
+.nfc-v2-runtime-meters > div:not(.nfc-v2-meter) { display: flex; justify-content: space-between; align-items: center; color: var(--v2-muted); font-size: 11px; }
+.nfc-v2-runtime-meters strong { color: var(--v2-text); font-size: 12px; }
+.nfc-v2-meter { height: 6px; background: var(--v2-line); border-radius: 6px; overflow: hidden; margin-bottom: 7px; }
+.nfc-v2-meter > span { display: block; height: 100%; max-width: 100%; background: #33b88f; border-radius: inherit; }
+.nfc-v2-meter.is-blue > span { background: var(--v2-text); }
+.nfc-v2-meter.is-red > span { background: #ed7180; }
+.nfc-v2-runtime-note { display: flex; gap: 10px; align-items: flex-start; margin-top: 15px; padding: 14px; border-radius: 9px; background: var(--v2-indigo-soft); color: var(--v2-muted); font-size: 11px; line-height: 1.65; }
+.nfc-v2-runtime-note svg { flex: 0 0 auto; color: var(--v2-muted); margin-top: 2px; }
+.nfc-v2-dashboard .nfc-v2-snapshot-note { margin: 0; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border: 1px solid var(--v2-line); border-radius: 10px; background: var(--v2-paper); color: var(--v2-muted); font-size: 11.5px; }
+.nfc-v2-snapshot-note svg { color: var(--v2-muted); flex: 0 0 auto; }
+.nfc-v2-snapshot-note strong { color: var(--v2-text); padding-right: 9px; }
+
+.nfc-v2-mobile-nav-layer { position: fixed; inset: 0; z-index: 150; }
+.nfc-v2-mobile-nav-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: rgb(14 23 39 / .47);
+  cursor: pointer;
+  animation: nfc-v2-fade-in var(--nfc-motion-normal) var(--nfc-motion-ease) backwards;
+}
+.nfc-v2-mobile-nav-dialog {
+  position: absolute;
+  inset: auto 10px max(10px, env(safe-area-inset-bottom));
+  width: min(480px, calc(100vw - 20px));
+  height: min(80dvh, 640px);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--nfc-material-line);
+  border-radius: var(--nfc-overlay-radius);
+  background: var(--v2-paper);
+  box-shadow: var(--nfc-shadow-overlay);
+  animation: nfc-v2-mobile-panel-in var(--nfc-motion-normal) var(--nfc-motion-ease) backwards;
+}
+.nfc-v2-mobile-nav-close {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--nfc-radius-pill);
+  color: var(--nfc-tint);
+  background: var(--nfc-tint-soft);
+  cursor: pointer;
+}
+.nfc-v2-shell .nfc-v2-sidebar.nfc-v2-sidebar-mobile {
+  position: static;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--v2-paper);
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nfc-v2-sidebar-mobile .nfc-v2-nav-item { min-height: 44px; }
+
+@keyframes nfc-v2-fade-in { from { opacity: 0; } }
+@keyframes nfc-v2-mobile-panel-in { from { opacity: .4; transform: translateY(24px); } }
+@keyframes nfc-v2-menu-in { from { opacity: 0; transform: translateY(-5px) scale(.985); } }
+
+@media (max-width: 1199px) {
+  .nfc-v2-dashboard-content { grid-template-columns: minmax(0, 1fr); }
+  .nfc-v2-dashboard .nfc-dashboard-rail { grid-template-columns: 1fr 1fr; }
+  .nfc-v2-dashboard .nfc-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 767px) {
+  .nfc-v2-shell .nfc-v2-header.nfc-header { min-height: 54px; height: 54px; flex-basis: 54px; padding-inline: 13px !important; }
+  .nfc-v2-header .nfc-header-nav-toggle { width: 44px; height: 44px; }
+  .nfc-v2-breadcrumb { gap: 5px; font-size: 11px; }
+  .nfc-v2-header .nfc-header-status { max-width: calc(100vw - 185px); overflow-x: auto; scrollbar-width: none; }
+  .nfc-v2-header .nfc-header-status::-webkit-scrollbar { display: none; }
+  .nfc-v2-header .nfc-v2-dropdown:not(.nfc-v2-user-dropdown) { display: none; }
+  .nfc-v2-header-left, .nfc-header-command-cluster { gap: 5px; }
+  .nfc-v2-header .nfc-v2-user-button { gap: 0; min-height: 44px; min-width: 44px; justify-content: center; }
+  .nfc-v2-header .nfc-v2-user-button > svg { display: none; }
+  .nfc-v2-shell .nfc-v2-page-content.nfc-page-content { padding: 16px 13px calc(95px + env(safe-area-inset-bottom)) !important; }
+  .nfc-v2-shell .nfc-v2-dashboard-hero .nfc-page-header { align-items: flex-start !important; flex-direction: column; }
+  .nfc-v2-dashboard-hero .nfc-page-actions { align-self: flex-start !important; }
+  .nfc-v2-dashboard-hero .nfc-page-title { font-size: clamp(28px, 7.6vw, 34px) !important; }
+  .nfc-v2-dashboard .nfc-metric-grid { gap: 10px !important; }
+  .nfc-v2-dashboard .nfc-metric-card { min-height: 131px !important; padding: 15px 12px !important; }
+  .nfc-v2-dashboard .nfc-metric-value { font-size: 22px !important; }
+  .nfc-v2-dashboard .nfc-metric-icon { width: 32px; height: 32px; }
+  .nfc-v2-dashboard .nfc-dashboard-rail { grid-template-columns: 1fr; }
+  .nfc-v2-dashboard .nfc-data-panel .nfc-data-panel-header { min-height: 74px; padding: 14px 15px !important; }
+  .nfc-v2-shell .nfc-v2-dashboard { gap: 16px; }
+  .nfc-v2-dashboard-content { gap: 14px; }
+  .nfc-v2-shell .nfc-v2-mobile-dock { position: fixed; inset: auto 10px max(9px, env(safe-area-inset-bottom)); z-index: 35; }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-surface {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: min(100%, 476px);
+    margin-inline: auto;
+    padding: 5px;
+    background: var(--nfc-material-bg) !important;
+    border: 1px solid var(--nfc-material-line) !important;
+    border-radius: var(--nfc-radius-pill);
+    box-shadow: var(--nfc-material-shadow);
+    -webkit-backdrop-filter: var(--nfc-material-filter);
+    backdrop-filter: var(--nfc-material-filter);
+  }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-track {
+    position: absolute;
+    inset: 5px;
+    pointer-events: none;
+  }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-marker {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 20%;
+    transform: translateX(calc(var(--nfc-dock-index, 0) * 100%));
+    transition: transform var(--nfc-motion-normal) var(--nfc-motion-ease);
+  }
+  .nfc-mobile-dock-marker::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--nfc-tint-line);
+    border-radius: var(--nfc-radius-pill);
+    background: var(--nfc-tint-soft);
+  }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+    min-height: 50px;
+    color: var(--v2-muted);
+    border: 0;
+    border-radius: var(--nfc-radius-pill);
+    background: transparent;
+    font-size: 11px;
+    line-height: 14px;
+    transition: color var(--nfc-motion-fast) var(--nfc-motion-ease),
+      transform var(--nfc-motion-fast) var(--nfc-motion-ease);
+  }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-item.is-active { color: var(--nfc-tint); font-weight: 680; background: transparent; }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-item:active { transform: scale(.94); }
+  .nfc-v2-mobile-dock .nfc-mobile-dock-item svg { color: inherit; }
+}
+
+@media (max-width: 380px) {
+  .nfc-v2-dashboard .nfc-metric-value { font-size: 20px !important; }
+  .nfc-v2-dashboard .nfc-quick-action { min-height: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nfc-v2-shell *, .nfc-v2-shell *::before, .nfc-v2-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .nfc-v2-nav-item:active,
+  .nfc-v2-icon-button:active,
+  .nfc-v2-mobile-dock .nfc-mobile-dock-item:active { transform: none; }
+}
+
+
+/* Radix Portal is rendered at the document root; use fallback tokens as needed. */
+/* Radix overlays dim only the page behind the portal; never blur modal content.
+   Keep per-dialog overlay/content z-index pairs in their feature-owned CSS. */
+.nfc-v2-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(32, 32, 31, .46);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme='dark'] .nfc-v2-dialog-overlay {
+  background: rgba(0, 0, 0, .64);
+}
+/* Retain the open geometry until Radix finishes the closing animation. */
+.nfc-v2-dialog[data-state='closed'],
+.nfc-v2-dialog[data-state='open'] {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  z-index: 1101;
+}
+:is(.nfc-v2-dialog, .nfc-overlay-modal, .nfc-overlay-drawer, .nfc-v2-dialog-overlay)[data-state='closed'] {
+  pointer-events: none !important;
+  interactivity: inert;
+}
+@supports not (interactivity: inert) {
+  /* Legacy browsers must not leave a closing confirm button in the tab order. */
+  :is(.nfc-v2-dialog, .nfc-overlay-modal, .nfc-overlay-drawer)[data-state='closed'] > * {
+    visibility: hidden;
+  }
+}
+.nfc-v2-dialog:focus-visible { outline: 3px solid var(--nfc-tint); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.nfc-v2-dialog, .nfc-overlay-modal)[data-state='open'] {
+    animation: nfc-modal-arrive 182ms var(--nfc-motion-ease) both;
+  }
+  :is(.nfc-v2-dialog, .nfc-overlay-modal)[data-state='closed'] {
+    animation: nfc-modal-dismiss 128ms ease-in both;
+  }
+  .nfc-v2-dialog-overlay[data-state='open'] {
+    animation: nfc-modal-scrim-arrive 155ms ease-out both;
+  }
+  .nfc-v2-dialog-overlay[data-state='closed'] {
+    animation: nfc-modal-scrim-dismiss 128ms ease-in both;
+  }
+}
+
+@keyframes nfc-modal-arrive { from { opacity: 0; translate: 0 7px; scale: .99; } }
+@keyframes nfc-modal-dismiss { to { opacity: 0; translate: 0 5px; scale: .995; } }
+@keyframes nfc-modal-scrim-arrive { from { opacity: 0; } }
+@keyframes nfc-modal-scrim-dismiss { to { opacity: 0; } }
+
+/* Phase 2B — accessible native administrator dialog & feedback. */
+.nfc-v2-dialog {
+  width: min(440px, calc(100vw - 28px));
+  max-height: min(90dvh, 720px);
+  overflow-y: auto;
+  padding: 0;
+  border: 1px solid var(--v2-line, #dfe5f1);
+  border-radius: var(--nfc-overlay-radius);
+  background: var(--v2-paper, #fff);
+  color: var(--v2-text, #172338);
+  box-shadow: 0 25px 84px rgba(5, 20, 41, .3);
+  position: fixed;
+}
+/* Keep native-dialog fallback dim-only as well (Radix dialogs use Overlay). */
+.nfc-v2-dialog::backdrop {
+  background: rgba(32, 32, 31, .46);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme='dark'] .nfc-v2-dialog::backdrop { background: rgba(0, 0, 0, .64); }
+.nfc-v2-dialog-heading {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--v2-line, #dfe5f1);
+}
+.nfc-v2-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border-radius: 12px;
+  background: var(--v2-indigo-soft, #edf4ff);
+  color: var(--v2-indigo, #286ff1);
+}
+.nfc-v2-dialog-heading > div { flex: 1; min-width: 0; }
+.nfc-v2-dialog-heading h2 { margin: 1px 0 5px; font-size: 16px; font-weight: 740; letter-spacing: -.02em; }
+.nfc-v2-dialog-heading p { margin: 0; color: var(--v2-muted, #65738a); font-size: 12px; line-height: 1.6; }
+.nfc-v2-dialog-close {
+  border: 0;
+  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid; place-items: center;
+  background: transparent; color: var(--v2-subtle, #8995a7);
+  cursor: pointer;
+}
+.nfc-v2-dialog-close:hover:not(:disabled) { background: var(--v2-indigo-soft, #edf4ff); color: var(--v2-text, #172338); }
+.nfc-v2-dialog-form { display: grid; padding: 22px 24px 24px; gap: 9px; }
+.nfc-v2-dialog-form label { display: block; font-size: 12px; font-weight: 620; color: var(--v2-text, #172338); }
+.nfc-v2-dialog-form input {
+  min-width: 0;
+  width: 100%;
+  height: 41px;
+  margin-bottom: 9px;
+  border: 1px solid var(--v2-line, #dfe5f1);
+  border-radius: 9px;
+  padding: 0 13px;
+  font: inherit;
+  font-size: 13px;
+  background: var(--v2-paper, #fff);
+  color: var(--v2-text, #172338);
+}
+.nfc-v2-dialog-form input::placeholder { color: var(--v2-subtle, #8995a7); }
+/* Focus indicators must paint immediately when navigating between fields.
+ * The root Portal is outside the shell's reduced-motion selector. */
+.nfc-change-password-modal.nfc-v2-dialog .nfc-v2-dialog-form input {
+  transition: none !important;
+}
+/* Password form is in a root-level Radix Portal, outside the shell tokens.
+ * Use opaque neutral focus colors so the full ring meets 3:1 in both themes. */
+.nfc-change-password-modal.nfc-v2-dialog .nfc-v2-dialog-form input:focus-visible {
+  outline: 3px solid #252525;
+  outline-offset: 2px;
+  border-color: #252525;
+}
+[data-theme='dark'] .nfc-change-password-modal.nfc-v2-dialog .nfc-v2-dialog-form input:focus-visible {
+  outline-color: #e9e9e6;
+  border-color: #e9e9e6;
+}
+.nfc-v2-dialog-form input:disabled { opacity: .65; cursor: not-allowed; }
+.nfc-v2-dialog-error {
+  padding: 10px 12px;
+  margin-top: 3px;
+  border-radius: 9px;
+  background: #fff0f2;
+  border: 1px solid #f7c9d1;
+  color: #ae2646;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+[data-theme='dark'] .nfc-v2-dialog-error { color: #ffc2ce; background: #482231; border-color: #77394b; }
+.nfc-v2-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  border-top: 1px solid var(--v2-line, #dfe5f1);
+  padding-top: 20px;
+}
+.nfc-v2-dialog .nfc-console-button {
+  border: 1px solid var(--v2-line, #dfe5f1);
+  border-radius: 9px;
+  background: var(--v2-paper, #fff);
+  color: var(--v2-text, #172338);
+  padding: 0 15px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.nfc-v2-dialog .nfc-console-button-primary {
+  background: var(--nfc-tint-fill);
+  border-color: var(--nfc-tint-fill);
+  color: var(--nfc-tint-on-fill);
+}
+.nfc-v2-dialog .nfc-console-button:disabled { cursor: not-allowed; opacity: .5; }
+.nfc-v2-dialog .nfc-console-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: nfc-v2-password-spin .7s linear infinite; }
+@keyframes nfc-v2-password-spin { to { transform: rotate(360deg); } }
+
+.nfc-v2-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 2000;
+  display: flex; align-items: flex-start; gap: 10px;
+  width: min(400px, calc(100vw - 24px));
+  border: 1px solid #d8ede4;
+  border-radius: var(--nfc-panel-radius);
+  padding: 13px 14px;
+  box-shadow: 0 14px 40px rgba(6, 35, 63, .16);
+  background: #f0fff7;
+  color: #176444;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  animation: nfc-v2-mobile-panel-in var(--nfc-motion-normal) var(--nfc-motion-ease) backwards;
+}
+.nfc-v2-toast > span { min-width: 0; flex: 1; }
+.nfc-v2-toast > svg { flex: 0 0 auto; margin-top: 1px; }
+.nfc-v2-toast button { display: grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: inherit; cursor: pointer; }
+.nfc-v2-toast button:hover { background: rgba(0, 0, 0, .06); }
+.nfc-v2-toast-error { background: #fff1f3; border-color: #f5c9d1; color: #a92241; }
+.nfc-v2-toast-info { background: #f5f5f3; border-color: #eaeae7; color: #494945; }
+[data-theme='dark'] .nfc-v2-toast-success { background: #153b2c; border-color: #2c6e4f; color: #a9f2ce; }
+[data-theme='dark'] .nfc-v2-toast-error { background: #432330; border-color: #814052; color: #ffb3c2; }
+[data-theme='dark'] .nfc-v2-toast-info { background: #323230; border-color: #55554f; color: #f0f0eb; }
+@media (max-width: 767px) {
+  .nfc-v2-dialog-heading { padding: 20px 18px 16px; }
+  .nfc-v2-dialog-form { padding: 18px; }
+  .nfc-v2-toast { right: 12px; bottom: calc(82px + env(safe-area-inset-bottom)); }
+  .nfc-v2-toast button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nfc-v2-dialog .nfc-console-spinner { animation: none; border-right-color: currentColor; }
+  .nfc-v2-dialog[data-state='open'], .nfc-v2-toast { animation: none; }
+}

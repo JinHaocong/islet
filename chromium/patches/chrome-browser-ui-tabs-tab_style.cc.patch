@@ -1,0 +1,49 @@
+diff --git a/chrome/browser/ui/tabs/tab_style.cc b/chrome/browser/ui/tabs/tab_style.cc
+index 52d26ae7db69e4ea111e91cda165f1d8449c4129..80113833131ce86b8304fecae637319c93e4c678 100644
+--- a/chrome/browser/ui/tabs/tab_style.cc
++++ b/chrome/browser/ui/tabs/tab_style.cc
+@@ -19,13 +19,13 @@ namespace {
+ 
+ // Thickness in DIPs of the separator painted on the left and right edges of
+ // the tab.
+-constexpr int kSeparatorThickness = 2;
+-constexpr int kSeparatorHorizontalMargin = 2;
++constexpr int kSeparatorThickness = 1;
++constexpr int kSeparatorHorizontalMargin = 1;
+ constexpr int kSeparatorHeight = 16;
+ 
+ 
+-// The standard tab width is 232 DIP, excluding separators and overlap.
+-constexpr int kTabWidth = 232;
++// The standard tab width is 225 DIP, excluding separators and overlap.
++constexpr int kTabWidth = 225;
+ 
+ }  // namespace
+ 
+@@ -99,7 +99,7 @@ int TabStyle::GetTopCornerRadius() const {
+ }
+ 
+ int TabStyle::GetBottomCornerRadius() const {
+-  return 12;
++  return 9;
+ }
+ 
+ int TabStyle::GetBottomExtensionWidth() const {
+@@ -330,12 +330,14 @@ SkColor TabStyle::GetCurrentTabBackgroundColor(
+ 
+ gfx::Insets TabStyle::GetContentsInsets() const {
+   return gfx::Insets::TLBR(
++      // 标签一直到工具栏，图标和标题在标签里上下居中，所以上边比下边多。
+       GetLayoutConstant(LayoutConstant::kTabVerticalPadding) +
+-          GetLayoutConstant(LayoutConstant::kTabStripPadding),
++          GetLayoutConstant(LayoutConstant::kTabStripPadding) + 3,
++      // 图标画布 16，图案 14，左边少留 1，看上去正好是 12。
+       GetBottomExtensionWidth() +
+-          GetLayoutConstant(LayoutConstant::kTabHorizontalPadding),
++          GetLayoutConstant(LayoutConstant::kTabHorizontalPadding) - 1,
+       GetLayoutConstant(LayoutConstant::kTabVerticalPadding) +
+-          GetLayoutConstant(LayoutConstant::kTabStripPadding),
++          GetLayoutConstant(LayoutConstant::kTabStripPadding) - 3,
+       GetBottomExtensionWidth() +
+           GetLayoutConstant(LayoutConstant::kTabHorizontalPadding));
+ }

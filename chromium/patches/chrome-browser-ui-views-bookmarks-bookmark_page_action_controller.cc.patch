@@ -1,0 +1,21 @@
+diff --git a/chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.cc b/chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.cc
+index 565c1eaec2070ba0f9fa51c12be9211fe017199a..349e10a638b0fc935e80154581d415273c96668c 100644
+--- a/chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.cc
++++ b/chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.cc
+@@ -5,6 +5,7 @@
+ #include "chrome/browser/ui/views/bookmarks/bookmark_page_action_controller.h"
+ 
+ #include "base/functional/bind.h"
++#include "chrome/browser/islet/address.h"
+ #include "chrome/browser/defaults.h"
+ #include "chrome/browser/ui/actions/chrome_action_id.h"
+ #include "chrome/browser/ui/bookmarks/bookmark_tab_helper.h"
+@@ -109,7 +110,7 @@ void BookmarkPageActionController::UpdatePageActionVisibility() {
+ 
+ bool BookmarkPageActionController::ShouldShowPageAction() const {
+   const auto& url = tab().GetContents()->GetLastCommittedURL();
+-  return browser_defaults::bookmarks_enabled &&
++  return browser_defaults::bookmarks_enabled && !islet::IsPage(url) &&
+          edit_bookmarks_enabled_.GetValue() && url.is_valid() && !IsNTPUrl(url);
+ }
+ 

@@ -1,0 +1,55 @@
+.islet-active { margin: 0 0 20px; user-select: none; }
+.islet-active-head, .islet-active-pages, .islet-active-pages > div, .islet-active-count, .islet-active-slide > span, .islet-active-deck { display:flex; align-items:center; }
+.islet-active-head { gap:12px; min-height:26px; padding-inline:2px; color:var(--islet-grey); font-size:12px; }
+.islet-history .islet-active-fold { gap:6px; font-size:15px; font-weight:600; color:var(--islet-ink); }
+.islet-active-fold svg { color:var(--islet-grey); }
+.islet-active-fold[aria-expanded=false] svg { transform:rotate(-90deg); }
+.islet-active-count { gap:6px; white-space:nowrap; }
+.islet-active-count::before, .islet-active-slide b::before { content:''; flex:none; width:6px; height:6px; border-radius:50%; background:var(--islet-accent); }
+.islet-active-count.running::before { background:var(--islet-success); }
+.islet-active-pages { margin-left:auto; gap:4px; }
+.islet-active-pages > div { margin-right:7px; }
+.islet-active .islet-active-pages > div button { padding:0 3px; height:24px; border-radius:6px; }
+.islet-active-pages i { width:6px; height:5px; border-radius:6px; background:var(--islet-border); }
+.islet-active-pages [aria-pressed=true] i { width:21px; background:var(--islet-ink); }
+.islet-active-pages small { font-variant-numeric:tabular-nums; margin-inline-end:6px; font-size:12px; }
+.islet-active .islet-active-pages > button { width:26px; height:26px; border:1px solid var(--islet-rule); border-radius:8px; color:var(--islet-ink); background:var(--islet-surface); }
+.islet-active .islet-active-pages > button:hover,.islet-active .islet-active-peek:hover { background:var(--islet-selected); }
+.islet-active-deck { --tone:var(--islet-accent); margin-top:10px; gap:7px; padding-inline-end:18px; border:1px solid var(--islet-rule); border-radius:15px; background:var(--islet-surface); box-shadow:0 1px 3px #29201107,0 6px 19px #29201106; }
+.islet-active-deck[hidden] { display:none; }
+.islet-active-deck[data-state=running] { --tone:var(--islet-success); }
+.islet-active-deck .islet-active-card { flex:1; min-width:0; text-align:left; justify-content:flex-start; gap:14px; padding:14px 4px 14px 18px; touch-action:pan-y; cursor:grab; border-radius:14px; overflow:hidden; isolation:isolate; }
+.islet-active-card:active { cursor:grabbing; }
+.islet-active-deck .islet-active-card:focus-visible { outline-offset:-4px; }
+.islet-active-icon { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:12px; color:var(--tone); background:color-mix(in srgb,var(--tone) 9%,var(--islet-surface)); border:1px solid color-mix(in srgb,var(--tone) 20%,var(--islet-surface)); z-index:1; }
+.islet-active-slide { min-width:0; transform-origin:left center; }
+.islet-active-slide > span { gap:10px; color:var(--islet-grey); font-size:12px; }
+.islet-active-slide b { display:flex; align-items:center; gap:6px; color:var(--tone); font-weight:550; }
+.islet-active-slide b::before { background:currentColor; }
+.islet-active-slide bdi { border-left:1px solid var(--islet-rule); padding-left:10px; }
+.islet-active-slide time { font-size:11.5px; color:var(--islet-dim); }
+.islet-active-slide strong,.islet-active-slide bdi { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.islet-active-slide strong { font-size:16px; margin-top:5px; font-weight:600; }
+.islet-active-deck :is(.islet-active-open,.islet-active-peek) { border-radius:9px; padding:0 12px; height:34px; gap:6px; font-size:13px; }
+.islet-active-deck .islet-active-peek { color:var(--islet-grey); }
+.islet-active-deck .islet-active-open { background:var(--islet-ink); color:var(--islet-paper); }
+.islet-active-open:hover { opacity:.85; }
+@media (prefers-reduced-motion:no-preference) {
+  .islet-active-pages i { transition:width .28s cubic-bezier(.2,.79,.2,1),background-color .2s; }
+  .islet-active-fold svg { transition:transform .2s; }
+  .islet-active-deck:not([hidden]) { animation:islet-arrive .2s ease-out; }
+}
+@media (max-width:760px) {
+  .islet-active-head { gap:8px; }
+  .islet-active-deck .islet-active-card { padding:11px 3px 11px 11px; gap:9px; }
+  .islet-active-icon { width:35px; height:35px; border-radius:9px; }
+  .islet-active-deck { padding-inline-end:10px; }
+  .islet-active-slide time,.islet-active-deck .islet-active-peek span { display:none; }
+  .islet-active-deck .islet-active-peek { padding-inline:7px; }
+  .islet-active-slide strong { font-size:15px; }
+}
+@media (max-width:620px) {
+  .islet-active-icon,.islet-active-pages > div,.islet-active-count + .islet-active-count { display:none; }
+  .islet-active-deck .islet-active-open { font-size:12px; padding-inline:8px; }
+  .islet-active-head { gap:6px; font-size:11.5px; }
+}

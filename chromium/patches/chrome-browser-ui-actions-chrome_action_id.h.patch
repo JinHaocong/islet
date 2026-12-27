@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/actions/chrome_action_id.h b/chrome/browser/ui/actions/chrome_action_id.h
+index 04e31117fcf973ac2507a6c18823f376b8ef0154..0be45058dbbac87d1899f21e3937298593db82ee 100644
+--- a/chrome/browser/ui/actions/chrome_action_id.h
++++ b/chrome/browser/ui/actions/chrome_action_id.h
+@@ -32,6 +32,7 @@
+   E(kActionNewWindow, IDC_NEW_WINDOW) \
+   E(kActionCloseWindow, IDC_CLOSE_WINDOW) \
+   E(kActionNewTab, IDC_NEW_TAB) \
++  E(kActionIsletNewClaude, IDC_ISLET_NEW_CLAUDE) \
+   E(kActionCloseTab, IDC_CLOSE_TAB) \
+   E(kActionSelectNextTab, IDC_SELECT_NEXT_TAB) \
+   E(kActionSelectPreviousTab, IDC_SELECT_PREVIOUS_TAB) \

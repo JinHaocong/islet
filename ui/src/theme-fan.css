@@ -1,0 +1,93 @@
+/* 扇形菜单以原有月亮按钮为中心。空白处即使有柔焦层也能点到原页面。 */
+.islet-theme-fan { position: fixed; right: 26px; bottom: 24px; width: 38px; height: 38px; z-index: 4; }
+.islet-theme-fan .islet-appearance { inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; }
+@property --islet-hold-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+/* 等到按下 120 毫秒才开始画，短按直接切色。无动态模式下仅显示静态边线。 */
+.islet-appearance[data-holding]::before, .islet-appearance[aria-expanded=true]::after {
+  position: absolute;
+  content: '';
+  inset: -6px;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.islet-appearance[data-holding]::before {
+  background: conic-gradient(var(--islet-accent) var(--islet-hold-angle), transparent var(--islet-hold-angle));
+  mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), black calc(100% - 3px), black calc(100% - 1px), transparent);
+}
+.islet-theme-fan[data-open=true] .islet-appearance { color: var(--islet-paper); background: var(--islet-ink); }
+.islet-theme-fan[data-open=true] .islet-appearance svg:is(:first-child, :last-child) { display: none; }
+.islet-theme-choices {
+  --radius: min(148px, 39vw, 47vh);
+  position: absolute;
+  inset: 50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+.islet-theme-choices::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1.75 * var(--radius)) calc(-.78 * var(--radius)) calc(-.78 * var(--radius)) calc(-1.75 * var(--radius));
+  mask-image: radial-gradient(circle, black 32%, transparent 70%);
+  background: color-mix(in srgb, var(--islet-paper) 77%, transparent);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+}
+.islet-theme-choices button {
+  --i: 0;
+  --x: calc(-1 * var(--radius));
+  --y: -6px;
+  position: absolute;
+  top: -32px;
+  left: -42px;
+  width: 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 12px/1.35 var(--islet-ui);
+  white-space: nowrap;
+  color: var(--islet-grey);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: scale(.25);
+}
+.islet-theme-choices button:nth-child(2) { --i: 1; --x: calc(-.72 * var(--radius)); --y: var(--x); }
+.islet-theme-choices button:last-child { --i: 2; --x: -4px; --y: calc(-1 * var(--radius)); }
+.islet-theme-choices span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--islet-surface); color: var(--islet-ink); box-shadow: inset 0 0 0 1px var(--islet-rule), 0 4px 12px #17161a0e; }
+.islet-theme-choices button[aria-checked=true] { color: var(--islet-ink); font-weight: 600; }
+.islet-theme-choices button[aria-checked=true] span { background: var(--islet-ink); color: var(--islet-paper); }
+.islet-theme-choices button:is(:focus-visible,:hover) span { outline: 2px solid var(--islet-accent); outline-offset: 2px; }
+.islet-start .islet-theme-choices button:focus-visible { outline: none; }
+.islet-theme-choices[aria-hidden=false] { visibility: visible; }
+.islet-theme-choices[aria-hidden=false]::before { opacity: 1; }
+.islet-theme-choices[aria-hidden=false] button { pointer-events: auto; opacity: 1; transform: translate(var(--x), var(--y)); }
+@media (prefers-reduced-motion: no-preference) {
+  .islet-appearance[data-holding]::before { animation: islet-hold .21s linear .12s forwards; }
+  .islet-appearance[aria-expanded=true]::after { border: 2px solid var(--islet-accent); animation: islet-ripple .39s ease-out both; }
+  @keyframes islet-hold { to { --islet-hold-angle: 360deg; } }
+  @keyframes islet-ripple { from { opacity: .7; transform: scale(.96); } to { opacity: 0; transform: scale(1.4); } }
+  .islet-start .islet-theme-fan .islet-appearance { transition: background-color .2s, transform .22s cubic-bezier(.2,.76,.26,1.27); }
+  .islet-theme-fan .islet-appearance:active { transform: scale(.92); }
+  .islet-theme-fan .islet-appearance[aria-expanded=true] { transform: scale(1.05); }
+  .islet-theme-choices[aria-hidden=true] { transition: visibility 0s linear .36s; }
+  .islet-theme-choices::before { transition: opacity .26s; }
+  .islet-theme-choices button { transition: opacity .17s, transform .31s cubic-bezier(.19,.9,.26,1.17); transition-delay: calc((2 - var(--i)) * 24ms); }
+  .islet-theme-choices[aria-hidden=false] button { transition-delay: calc(var(--i) * 24ms); }
+  .islet-theme-choices span { transition: transform .2s; }
+  .islet-theme-choices button:hover span { transform: scale(1.09); }
+  .islet-theme-choices button:active span { transform: scale(.95); }
+}
+@media (max-width: 930px) {
+  .islet-theme-fan { bottom: 13px; right: 15px; }
+  .islet-theme-choices button:last-child { --x: -13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .islet-appearance[data-holding]::before { --islet-hold-angle: 360deg; }
+  .islet-theme-fan *, .islet-theme-choices::before { transition: none !important; }
+}

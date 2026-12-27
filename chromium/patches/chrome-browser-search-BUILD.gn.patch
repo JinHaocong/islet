@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/search/BUILD.gn b/chrome/browser/search/BUILD.gn
+index efb634ca85863687d0a7a18f79cd9e7d2ae43b1a..2cb452391ce4c430d24a9d5149430e1b76d92a57 100644
+--- a/chrome/browser/search/BUILD.gn
++++ b/chrome/browser/search/BUILD.gn
+@@ -19,6 +19,7 @@ source_set("search") {
+     "//base",
+     "//build:android_buildflags",
+     "//chrome/browser/ntp_tiles",
++    "//chrome/browser/islet:pages",
+     "//chrome/browser/profiles:profile",
+     "//chrome/browser/search_engines",
+     "//chrome/browser/supervised_user",

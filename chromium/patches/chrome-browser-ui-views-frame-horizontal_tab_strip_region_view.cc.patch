@@ -1,0 +1,282 @@
+diff --git a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc b/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
+index 0605ec4e47cadd7d742adeee3eecb0dafa55f197..89c0c78f9170acfe1ce47ecaffd361e7fdbfa419 100644
+--- a/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
++++ b/chrome/browser/ui/views/frame/horizontal_tab_strip_region_view.cc
+@@ -70,12 +70,15 @@
+ #include "ui/views/view_class_properties.h"
+ #include "ui/views/view_utils.h"
+ 
+-#if BUILDFLAG(IS_MAC)
+-inline constexpr int kTabStripRegionInternalPaddingMac = 12;
+-#endif
+-
+ namespace {
+ 
++// 横排标签的搜索按钮放在拖拽空白区右侧。用户取消固定后收回占位。
++int SearchButtonWidth(TabStripComboButton* button) {
++  return button && button->end_button() && button->end_button()->GetVisible()
++             ? button->GetPreferredSize().width() + 10
++             : 0;
++}
++
+ class FrameGrabHandle : public views::View {
+   METADATA_HEADER(FrameGrabHandle, views::View)
+ 
+@@ -370,7 +373,12 @@ void HorizontalTabStripRegionViewOld::Layout(PassKey) {
+             GetLayoutConstant(LayoutConstant::kTabStripPadding) +
+             GetLayoutConstant(LayoutConstant::kNewTabButtonLeadingMargin);
+ 
+-    gfx::Point button_new_position = gfx::Point(x, GetInsets().top());
++    // Islet 的按钮靠下，离工具栏 2。
++    const int y = GetInsets().top() +
++                  GetLayoutConstant(LayoutConstant::kTabStripHeight) -
++                  GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap) -
++                  button_size.height() - 2;
++    gfx::Point button_new_position = gfx::Point(x, y);
+     gfx::Rect button_new_bounds = gfx::Rect(button_new_position, button_size);
+ 
+     // If the tabsearch button is before the tabstrip container, then manually
+@@ -572,13 +580,7 @@ HorizontalTabStripRegionViewOld::GetExpandOnHoverLock(
+ }
+ 
+ bool HorizontalTabStripRegionViewOld::HasLeadingButtons() const {
+-  if (combo_button_ && combo_button_->GetVisible() &&
+-      ((combo_button_->start_button() &&
+-        combo_button_->start_button()->GetVisible()) ||
+-       (combo_button_->end_button() &&
+-        combo_button_->end_button()->GetVisible()))) {
+-    return true;
+-  }
++  // 搜索按钮在右侧，窗口控制按钮与首个标签之间无需额外留白。
+   return false;
+ }
+ 
+@@ -612,22 +614,12 @@ void HorizontalTabStripRegionViewOld::UpdateButtonBorders() {
+     UpdateBorderInsetsIfNeeded(combo_button_, border_insets);
+   }
+   if (new_tab_button_) {
+-    UpdateBorderInsetsIfNeeded(new_tab_button_, border_insets);
++    // 位置由 `Layout` 决定，按钮自己不留边。
++    UpdateBorderInsetsIfNeeded(new_tab_button_, gfx::Insets());
+   }
+ }
+ 
+ void HorizontalTabStripRegionViewOld::UpdateTabStripMargin() {
+-#if BUILDFLAG(IS_MAC)
+-  if (HasLeadingButtons()) {
+-    // When leading buttons are present, maintain a consistent 12px gap from
+-    // the caption buttons on Mac.
+-    SetProperty(views::kInternalPaddingKey,
+-                gfx::Insets::TLBR(0, kTabStripRegionInternalPaddingMac, 0, 0));
+-  } else {
+-    ClearProperty(views::kInternalPaddingKey);
+-  }
+-#endif
+-
+   // The new tab button overlaps the tabstrip. Render it to a layer and adjust
+   // the tabstrip right margin to reserve space for it.
+   std::optional<int> tab_strip_right_margin;
+@@ -645,60 +637,19 @@ void HorizontalTabStripRegionViewOld::UpdateTabStripMargin() {
+         GetLayoutConstant(LayoutConstant::kTabStripPadding);
+   }
+ 
+-  // If the tab search button is before the tab strip, it also overlaps the
+-  // tabstrip, so give it the same treatment.
+-  std::optional<int> tab_strip_left_margin;
+-  int current_leading_width = 0;
+-
+-  if (combo_button_ && ((combo_button_->start_button() &&
+-                         combo_button_->start_button()->GetVisible()) ||
+-                        (combo_button_->end_button() &&
+-                         combo_button_->end_button()->GetVisible()))) {
+-    combo_button_->SetPaintToLayer();
+-    combo_button_->layer()->SetFillsBoundsOpaquely(false);
+-    current_leading_width +=
+-        combo_button_->GetPreferredSize().width() +
+-        GetLayoutConstant(LayoutConstant::kTabStripPadding);
+-  }
+-
+-  if (current_leading_width > 0) {
+-    tab_strip_left_margin = current_leading_width +
+-                            GetLayoutConstant(LayoutConstant::kTabStripPadding);
+-  }
+-
+-  bool subtract_radius = current_leading_width > 0;
+-#if BUILDFLAG(IS_MAC)
+-  const bool is_immersive_mode_enabled =
+-      SafeInvoke(browser_view_->browser())
+-          .Then(
+-              Overload<BrowserWindowInterface*>(&ImmersiveModeController::From))
+-          .Then(&ImmersiveModeController::IsEnabled)
+-          .value_or(false);
+-  if (is_immersive_mode_enabled) {
+-    subtract_radius = false;
+-  }
+-#endif
+-
+-  if (subtract_radius) {
+-    tab_strip_left_margin.value() -= TabStyle::Get()->GetBottomExtensionWidth();
+-  }
+-
++  reserved_grab_handle_space_->SetProperty(
++      views::kMarginsKey,
++      gfx::Insets::TLBR(0, 0, 0, SearchButtonWidth(combo_button_)));
+   UpdateButtonBorders();
+-
+-  if (tab_strip_left_margin.has_value() || tab_strip_right_margin.has_value()) {
+-    tab_strip_->SetProperty(
+-        views::kMarginsKey,
+-        gfx::Insets::TLBR(0, tab_strip_left_margin.value_or(0), 0,
+-                          tab_strip_right_margin.value_or(0)));
+-  }
++  tab_strip_->SetProperty(
++      views::kMarginsKey,
++      gfx::Insets::TLBR(0, 0, 0, tab_strip_right_margin.value_or(0)));
+ }
+ 
+ void HorizontalTabStripRegionViewOld::AdjustViewBoundsRect(View* view,
+                                                            int offset) {
+   const gfx::Size view_size = view->GetPreferredSize();
+-  const int x = tab_strip_->x() + TabStyle::Get()->GetBottomExtensionWidth() -
+-                GetLayoutConstant(LayoutConstant::kTabStripPadding) -
+-                view_size.width() - offset;
++  const int x = reserved_grab_handle_space_->bounds().right() - offset;
+   const gfx::Rect new_bounds =
+       gfx::Rect(gfx::Point(x, GetInsets().top()), view_size);
+   view->SetBoundsRect(new_bounds);
+@@ -850,13 +801,7 @@ void HorizontalTabStripRegionViewNew::ChildPreferredSizeChanged(
+ }
+ 
+ bool HorizontalTabStripRegionViewNew::HasLeadingButtons() const {
+-  if (combo_button_ && combo_button_->GetVisible() &&
+-      ((combo_button_->start_button() &&
+-        combo_button_->start_button()->GetVisible()) ||
+-       (combo_button_->end_button() &&
+-        combo_button_->end_button()->GetVisible()))) {
+-    return true;
+-  }
++  // 搜索按钮在右侧，窗口控制按钮与首个标签之间无需额外留白。
+   return false;
+ }
+ 
+@@ -872,11 +817,11 @@ void HorizontalTabStripRegionViewNew::Layout(PassKey) {
+     const gfx::Size button_size = new_tab_button_->GetPreferredSize();
+     const int x =
+         tab_strip_view()->bounds().right() - GetNewTabButtonTrailingOverlap();
++    // Islet 的按钮靠下，离工具栏 2。
+     const int y = GetInsets().top() +
+-                  (GetLayoutConstant(LayoutConstant::kTabStripHeight) -
+-                   GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap) -
+-                   button_size.height()) /
+-                      2;
++                  GetLayoutConstant(LayoutConstant::kTabStripHeight) -
++                  GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap) -
++                  button_size.height() - 2;
+     new_tab_button_->SetBoundsRect(gfx::Rect(gfx::Point(x, y), button_size));
+   }
+ }
+@@ -916,7 +861,7 @@ gfx::Rect HorizontalTabStripRegionViewNew::GetTabStripDraggableBounds() const {
+   // handle, action container, and new tab button). This allows the tab strip to
+   // expand into available space during a drag while preventing tabs from being
+   // dragged past the new tab button into the frame grab handle area.
+-  int trailing_reserved_width = 0;
++  int trailing_reserved_width = SearchButtonWidth(combo_button_);
+   if (reserved_grab_handle_space_) {
+     trailing_reserved_width +=
+         reserved_grab_handle_space_->GetPreferredSize().width();
+@@ -1052,17 +997,6 @@ void HorizontalTabStripRegionViewNew::UpdateButtonBorders() {
+ }
+ 
+ void HorizontalTabStripRegionViewNew::UpdateTabStripMargin() {
+-#if BUILDFLAG(IS_MAC)
+-  if (HasLeadingButtons()) {
+-    // When leading buttons are present, maintain a consistent 12px gap from
+-    // the caption buttons on Mac.
+-    SetProperty(views::kInternalPaddingKey,
+-                gfx::Insets::TLBR(0, kTabStripRegionInternalPaddingMac, 0, 0));
+-  } else {
+-    ClearProperty(views::kInternalPaddingKey);
+-  }
+-#endif
+-
+   std::optional<int> tab_strip_right_margin;
+   int trailing_overlap = 0;
+   if (new_tab_button_) {
+@@ -1072,58 +1006,16 @@ void HorizontalTabStripRegionViewNew::UpdateTabStripMargin() {
+     tab_strip_right_margin = GetNewTabButtonReservedWidth(new_tab_button_);
+   }
+ 
+-  std::optional<int> tab_strip_left_margin;
+-  int current_leading_width = 0;
+-
+-  if (combo_button_ && ((combo_button_->start_button() &&
+-                         combo_button_->start_button()->GetVisible()) ||
+-                        (combo_button_->end_button() &&
+-                         combo_button_->end_button()->GetVisible()))) {
+-    combo_button_->SetPaintToLayer();
+-    combo_button_->layer()->SetFillsBoundsOpaquely(false);
+-    current_leading_width +=
+-        combo_button_->GetPreferredSize().width() +
+-        GetLayoutConstant(LayoutConstant::kTabStripPadding);
+-  }
+-
+-  if (current_leading_width > 0) {
+-    tab_strip_left_margin = current_leading_width +
+-                            GetLayoutConstant(LayoutConstant::kTabStripPadding);
+-  }
+-
+-  bool subtract_radius = current_leading_width > 0;
+-#if BUILDFLAG(IS_MAC)
+-  const bool is_immersive_mode_enabled =
+-      SafeInvoke(browser_view()->browser())
+-          .Then(
+-              Overload<BrowserWindowInterface*>(&ImmersiveModeController::From))
+-          .Then(&ImmersiveModeController::IsEnabled)
+-          .value_or(false);
+-  if (is_immersive_mode_enabled) {
+-    subtract_radius = false;
+-  }
+-#endif
+-
+-  int leading_overlap = 0;
+-  if (subtract_radius) {
+-    leading_overlap = TabStyle::Get()->GetBottomExtensionWidth();
+-    tab_strip_left_margin.value() -= leading_overlap;
+-  }
+-
++  reserved_grab_handle_space_->SetProperty(
++      views::kMarginsKey,
++      gfx::Insets::TLBR(0, 0, 0, SearchButtonWidth(combo_button_)));
+   UpdateButtonBorders();
+-
+   if (tab_strip_view()) {
+-    tab_strip_view()->SetLeadingOverlap(leading_overlap);
++    tab_strip_view()->SetLeadingOverlap(0);
+     tab_strip_view()->SetTrailingOverlap(trailing_overlap);
+-    if (tab_strip_left_margin.has_value() ||
+-        tab_strip_right_margin.has_value()) {
+-      tab_strip_view()->SetProperty(
+-          views::kMarginsKey,
+-          gfx::Insets::TLBR(0, tab_strip_left_margin.value_or(0), 0,
+-                            tab_strip_right_margin.value_or(0)));
+-    } else {
+-      tab_strip_view()->ClearProperty(views::kMarginsKey);
+-    }
++    tab_strip_view()->SetProperty(
++        views::kMarginsKey,
++        gfx::Insets::TLBR(0, 0, 0, tab_strip_right_margin.value_or(0)));
+   }
+ }
+ 
+@@ -1134,10 +1026,7 @@ void HorizontalTabStripRegionViewNew::AdjustViewBoundsRect(View* view,
+   }
+ 
+   const gfx::Size view_size = view->GetPreferredSize();
+-  const int x = tab_strip_view()->x() +
+-                TabStyle::Get()->GetBottomExtensionWidth() -
+-                GetLayoutConstant(LayoutConstant::kTabStripPadding) -
+-                view_size.width() - offset;
++  const int x = reserved_grab_handle_space_->bounds().right() - offset;
+   const gfx::Rect new_bounds =
+       gfx::Rect(gfx::Point(x, GetInsets().top()), view_size);
+   view->SetBoundsRect(new_bounds);

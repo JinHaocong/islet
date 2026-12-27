@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/favicon/BUILD.gn b/chrome/browser/favicon/BUILD.gn
+index b25f010cc397810a273bf2de799d9ba82301d4a4..ea081cdf71b268890e698dfa8819bf34fb1445a4 100644
+--- a/chrome/browser/favicon/BUILD.gn
++++ b/chrome/browser/favicon/BUILD.gn
+@@ -36,6 +36,7 @@ source_set("impl") {
+     "//chrome/browser:browser_features",
+     "//chrome/browser/history",
+     "//chrome/browser/image_fetcher",
++    "//chrome/browser/islet:pages",
+     "//chrome/browser/search",
+     "//chrome/browser/sync",
+     "//chrome/browser/ui/webui:chrome_web_ui_controller_factory",

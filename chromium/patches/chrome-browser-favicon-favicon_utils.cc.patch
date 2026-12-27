@@ -1,0 +1,25 @@
+diff --git a/chrome/browser/favicon/favicon_utils.cc b/chrome/browser/favicon/favicon_utils.cc
+index 407648984eadba6c656140604b2b455a424c1df0..dbfbf1d472c06e8513750261521f9b770826aff0 100644
+--- a/chrome/browser/favicon/favicon_utils.cc
++++ b/chrome/browser/favicon/favicon_utils.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/favicon/favicon_utils.h"
+ 
++#include "chrome/browser/islet/address.h"
++
+ #include "base/hash/sha1.h"
+ #include "build/build_config.h"
+ #include "chrome/browser/favicon/favicon_service_factory.h"
+@@ -178,6 +180,11 @@ bool ShouldThemifyFaviconForEntry(content::NavigationEntry* entry) {
+   const GURL& virtual_url = entry->GetVirtualURL();
+   const GURL& actual_url = entry->GetURL();
+ 
++  // Islet 的页面按标签的文字颜色画，见 `ThemeMonochromeFaviconForTab`。
++  if (islet::IsPage(actual_url)) {
++    return false;
++  }
++
+   if (ShouldThemifyFavicon(virtual_url)) {
+     return true;
+   }

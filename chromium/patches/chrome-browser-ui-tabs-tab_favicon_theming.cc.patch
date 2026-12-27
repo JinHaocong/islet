@@ -1,0 +1,36 @@
+diff --git a/chrome/browser/ui/tabs/tab_favicon_theming.cc b/chrome/browser/ui/tabs/tab_favicon_theming.cc
+index 81bf448b7e43c8eb263a25ab78998bfee627e53a..02a2d769e01bdb842c2a81347da161810e212bce 100644
+--- a/chrome/browser/ui/tabs/tab_favicon_theming.cc
++++ b/chrome/browser/ui/tabs/tab_favicon_theming.cc
+@@ -7,7 +7,10 @@
+ #include "chrome/browser/favicon/favicon_utils.h"
+ #include "chrome/browser/ui/color/chrome_color_id.h"
+ #include "ui/color/color_provider.h"
++#include "ui/gfx/color_analysis.h"
++#include "ui/gfx/color_utils.h"
+ #include "ui/gfx/image/image_skia.h"
++#include "ui/gfx/image/image_skia_operations.h"
+ 
+ namespace tabs {
+ 
+@@ -23,10 +26,17 @@ gfx::ImageSkia ThemeMonochromeFaviconForTab(
+     const gfx::ImageSkia& source,
+     const ui::ColorProvider& color_provider,
+     bool is_active) {
+-  return favicon::ThemeMonochromeFavicon(
++  // 线条图标跟随标签的文字颜色。会话状态的圆点是彩色的，保持原样。
++  color_utils::HSL hsl;
++  color_utils::SkColorToHSL(
++      color_utils::CalculateKMeanColorOfBitmap(*source.bitmap()), &hsl);
++  if (hsl.s > 0.2) {
++    return source;
++  }
++  return gfx::ImageSkiaOperations::CreateColorMask(
+       source, color_provider.GetColor(
+-                  is_active ? kColorTabBackgroundActiveFrameActive
+-                            : kColorTabBackgroundInactiveFrameActive));
++                  is_active ? kColorTabForegroundActiveFrameActive
++                            : kColorTabForegroundInactiveFrameActive));
+ }
+ 
+ }  // namespace tabs

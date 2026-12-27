@@ -1,0 +1,20 @@
+diff --git a/chrome/browser/ui/tabs/tab_strip_prefs.cc b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+index 9a855747c23c7f62e34b71004df2cb68850cd7d0..d9bb00b47687dc547b7386060252a987f151e837 100644
+--- a/chrome/browser/ui/tabs/tab_strip_prefs.cc
++++ b/chrome/browser/ui/tabs/tab_strip_prefs.cc
+@@ -21,6 +21,7 @@
+ namespace tabs {
+ 
+ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
++  // Islet 把标签搜索放在窗口右端，保留用户手动取消固定的选择。
+   registry->RegisterBooleanPref(prefs::kTabSearchPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kOrganizerPanelPinnedToTabstrip, true);
+   registry->RegisterBooleanPref(prefs::kEverythingMenuPinnedToTabstrip, true);
+@@ -56,6 +57,7 @@ TabSearchPosition GetTabSearchPosition(
+       return TabSearchPosition::kVerticalTabstrip;
+     }
+   }
++  // 上游只有横排和竖排两种枚举，横排中的具体位置由外框布局决定。
+   return TabSearchPosition::kLeadingHorizontalTabstrip;
+ }
+ 

@@ -1,0 +1,23 @@
+diff --git a/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc b/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
+index 5d35a355c7743111841128548855e86338bbd7c2..83cba39e60f1344c8b31c266d90ba8c2529991ff 100644
+--- a/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
++++ b/third_party/blink/renderer/modules/webgpu/gpu_adapter.cc
+@@ -12,6 +12,7 @@
+ #include "third_party/blink/renderer/bindings/modules/v8/v8_gpu_request_adapter_options.h"
+ #include "third_party/blink/renderer/core/dom/dom_exception.h"
+ #include "third_party/blink/renderer/core/inspector/console_message.h"
++#include "third_party/blink/renderer/core/islet/islet_identity.h"
+ #include "third_party/blink/renderer/modules/webgpu/dawn_enum_conversions.h"
+ #include "third_party/blink/renderer/modules/webgpu/gpu.h"
+ #include "third_party/blink/renderer/modules/webgpu/gpu_adapter_info.h"
+@@ -96,7 +97,9 @@ GPUAdapter::GPUAdapter(
+   is_xr_compatible_ = options->xrCompatible();
+ 
+   vendor_ = String::FromUtf8(info.vendor);
+-  architecture_ = String::FromUtf8(info.architecture);
++  // 架构能推断出芯片是哪一代，隐藏时留空。
++  architecture_ =
++      IsletHidesGpu() ? g_empty_string : String::FromUtf8(info.architecture);
+   if (info.deviceID <= 0xffff) {
+     device_ = Format("0x{:04x}", info.deviceID);
+   } else {

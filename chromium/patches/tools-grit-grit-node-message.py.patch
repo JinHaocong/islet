@@ -1,0 +1,16 @@
+diff --git a/tools/grit/grit/node/message.py b/tools/grit/grit/node/message.py
+index 74413e10aaeef9a863af3b0a6087f62ae4abcada..fc3a813d070a2d183550453c758445fe206241bc 100644
+--- a/tools/grit/grit/node/message.py
++++ b/tools/grit/grit/node/message.py
+@@ -291,6 +291,11 @@ class MessageNode(base.ContentNode):
+       msg = _ELLIPSIS_PATTERN.sub(_ELLIPSIS_SYMBOL, msg)
+     # Always remove all byte order marks (\uFEFF) https://crbug.com/1033305
+     msg = msg.replace('\ufeff', '')
++    # Islet: the interface shows our own name. The link to the open source
++    # project keeps the original one.
++    if 'chromium_strings' in str(self.source) and (
++        'LICENSE' not in self.attrs.get('name', '')):
++      msg = msg.replace('Chromium', 'Islet')
+     return msg.replace('[GRITLANGCODE]', lang)
+ 
+   def NameOrOffset(self):

@@ -1,0 +1,19 @@
+diff --git a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc
+index 248c12416379d5f1bc92ddc53121b664bc7630b2..fc06215875e93a9a551a1436b7f91c64991103cd 100644
+--- a/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc
++++ b/chrome/browser/ui/views/toolbar/toolbar_ink_drop_util.cc
+@@ -40,11 +40,9 @@ class ToolbarButtonHighlightPathGenerator
+     gfx::Rect rect(view->size());
+     rect.Inset(GetToolbarInkDropInsets(view));
+ 
+-    const int radii = ChromeLayoutProvider::Get()->GetCornerRadiusMetric(
+-        views::Emphasis::kMaximum, rect.size());
+-
+-    return SkPath::RRect(
+-        SkRRect::MakeRectXY(gfx::RectToSkRect(rect), radii, radii));
++    return SkPath::RRect(SkRRect::MakeRectXY(gfx::RectToSkRect(rect),
++                                             kToolbarInkDropCornerRadius,
++                                             kToolbarInkDropCornerRadius));
+   }
+ };
+ 

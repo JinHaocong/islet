@@ -1,0 +1,44 @@
+diff --git a/sandbox/policy/mac/network.sb b/sandbox/policy/mac/network.sb
+index d92719b249c807aa420b0f9db7951629589b5a7e..20325bc5c504c5b8477f3fd058964504b9b8a2f6 100644
+--- a/sandbox/policy/mac/network.sb
++++ b/sandbox/policy/mac/network.sb
+@@ -80,11 +80,14 @@
+   (allow file-read* (subpath (param network-service-test-certs-dir))))
+ 
+ ; Network socket access.
++; Islet: everything goes through the proxy on this Mac. The network process may
++; only reach the loopback interface, so WebRTC, QUIC, DNS or any other code path
++; that skips the proxy fails instead of leaking. The system resolver
++; (mDNSResponder) would query on our behalf, so it is not reachable either.
+ (allow network-outbound
+   (control-name "com.apple.netsrc")
+-  (literal "/private/var/run/mDNSResponder")
+-  (remote tcp)
+-  (remote udp)
++  (remote tcp "localhost:*")
++  (remote udp "localhost:*")
+ )
+ (allow network-bind network-inbound
+   (local tcp)
+@@ -133,8 +136,8 @@
+   ; to nehelper to access its configuration (https://crbug.com/383306185)
+   (global-name "com.apple.nehelper")
+ 
+-  ; Required by the Okta SSO which is performed using URLSession api.
+-  (global-name "com.apple.AppSSO.service-xpc")
++  ; Islet: com.apple.AppSSO.service-xpc and the Kerberos services are left out.
++  ; They would connect directly on behalf of this process.
+ )
+ 
+ (allow sysctl-read
+@@ -143,10 +146,6 @@
+ 
+ ; Kerberos support. This should be removed after GSS is moved out of the
+ ; network service. https://crbug.com/1017830
+-(allow mach-lookup
+-  (global-name "com.apple.GSSCred") ; https://crbug.com/1134449
+-  (global-name "org.h5l.kcm")
+-)
+ (allow file-read*
+   (path "/private/etc/krb5.conf")
+   (subpath "/System/Library/KerberosPlugins") ; https://crbug.com/1134449

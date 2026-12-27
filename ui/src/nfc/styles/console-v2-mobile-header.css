@@ -1,0 +1,134 @@
+/* Final-acceptance screenshot repair: the old two-segment breadcrumb wraps at
+ * 360px (and long route names also wrap at 390px). On mobile the navigation
+ * drawer already exposes the parent "工作台", so show only the current page.
+ * Keep both status badges and the user menu reachable, without shrinking text.
+ */
+@media (max-width: 767px) {
+  .nfc-v2-header .nfc-v2-breadcrumb {
+    min-width: 0;
+    max-width: min(34vw, 120px);
+    flex: 0 1 auto;
+    gap: 0;
+  }
+
+  .nfc-v2-header .nfc-v2-breadcrumb > span,
+  .nfc-v2-header .nfc-v2-breadcrumb > svg {
+    display: none;
+  }
+
+  .nfc-v2-header .nfc-v2-breadcrumb > strong {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: 1.45;
+  }
+
+  .nfc-v2-header .nfc-v2-header-left {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .nfc-v2-header .nfc-header-command-cluster {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .nfc-v2-header .nfc-v2-breadcrumb {
+    max-width: 94px;
+  }
+}
+
+/* 768px uses the desktop sidebar (not MobileDock). The old two-part crumb
+ * can shrink to vertically wrapped ideographs between nav and status rails.
+ * Keep the current page visible; the parent remains in the sidebar.
+ * Compact only the redundant username text, never the user-menu trigger,
+ * Safe Mode / Worker badges, theme control or navigation affordance.
+ */
+@media (min-width: 768px) and (max-width: 899px) {
+  .nfc-v2-header .nfc-v2-breadcrumb {
+    min-width: 0;
+    max-width: min(26vw, 150px);
+    flex: 0 1 auto;
+    gap: 0;
+  }
+
+  .nfc-v2-header .nfc-v2-breadcrumb > span,
+  .nfc-v2-header .nfc-v2-breadcrumb > svg {
+    display: none;
+  }
+
+  .nfc-v2-header .nfc-v2-breadcrumb > strong {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    line-height: 1.45;
+  }
+
+  .nfc-v2-header .nfc-v2-user-button > strong {
+    display: none;
+  }
+
+  .nfc-v2-header .nfc-v2-header-left,
+  .nfc-v2-header .nfc-header-command-cluster {
+    min-width: 0;
+  }
+}
+
+
+/* The desktop Header theme dropdown is deliberately hidden below 768px to
+ * protect status badges. Restore the real ThemeProvider control in the
+ * scrollable mobile drawer instead of forcing another cramped header icon. */
+.nfc-v2-sidebar-mobile .nfc-v2-mobile-theme-switcher {
+  flex: 0 0 auto;
+  margin: 0 12px;
+  padding: 12px 7px 14px;
+  border-top: 1px solid var(--v2-sidebar-line);
+}
+.nfc-v2-mobile-theme-label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--v2-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+.nfc-v2-mobile-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid var(--v2-sidebar-line);
+  border-radius: var(--nfc-radius-control);
+  background: var(--v2-sidebar-surface);
+}
+.nfc-v2-mobile-theme-options > button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--v2-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--nfc-motion-fast) var(--nfc-motion-ease),
+    color var(--nfc-motion-fast) var(--nfc-motion-ease);
+}
+.nfc-v2-mobile-theme-options > button.is-selected {
+  background: var(--v2-paper);
+  border-color: var(--nfc-tint-line);
+  color: var(--nfc-tint);
+  font-weight: 750;
+}
+.nfc-v2-mobile-theme-options > button:focus-visible {
+  outline: 2px solid var(--nfc-tint);
+  outline-offset: 2px;
+}

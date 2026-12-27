@@ -1,0 +1,30 @@
+diff --git a/chrome/browser/ui/views/omnibox/omnibox_placeholder_util.cc b/chrome/browser/ui/views/omnibox/omnibox_placeholder_util.cc
+index 907bc2b9c54d17261c3548bce9a00ca4147e5016..3d4848926c2064f647ee7af85f1a1af1aac0d5ee 100644
+--- a/chrome/browser/ui/views/omnibox/omnibox_placeholder_util.cc
++++ b/chrome/browser/ui/views/omnibox/omnibox_placeholder_util.cc
+@@ -8,6 +8,7 @@
+ 
+ #include "base/strings/strcat.h"
+ #include "base/time/time.h"
++#include "chrome/browser/islet/text.h"
+ #include "chrome/browser/ui/omnibox/omnibox_controller.h"
+ #include "chrome/browser/ui/omnibox/omnibox_edit_model.h"
+ #include "chrome/browser/ui/omnibox/omnibox_next_features.h"
+@@ -76,15 +77,8 @@ void ComputePlaceholderText(
+   } else if (ShouldInstallContextualTasksPlaceholderText(controller)) {
+     // For Contextual Tasks page, use the page title as placeholder text.
+     out_placeholder_text = client->GetTitle();
+-  } else if (const auto* default_provider =
+-                 client->GetTemplateURLService()->GetDefaultSearchProvider()) {
+-    // Otherwise, if a DSE is set, use the DSE placeholder text.
+-    out_placeholder_text = l10n_util::GetStringFUTF16(
+-        ShouldUseAskPlaceholderText(client->IsAimPopupEnabled(),
+-                                    client->GetTemplateURLService())
+-            ? IDS_WEBUI_OMNIBOX_PLACEHOLDER_TEXT
+-            : IDS_OMNIBOX_PLACEHOLDER_TEXT,
+-        default_provider->short_name());
++  } else {
++    out_placeholder_text = islet::Text(u"搜索或输入网址", u"Search or enter address");
+   }
+ }
+ 

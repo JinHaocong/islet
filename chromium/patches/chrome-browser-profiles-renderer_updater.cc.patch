@@ -1,0 +1,46 @@
+diff --git a/chrome/browser/profiles/renderer_updater.cc b/chrome/browser/profiles/renderer_updater.cc
+index 6d86030c8d785e777a6fa216abb1f2a4c79b72f5..583c00451d0aafab1176064a04badbe628a9ba65 100644
+--- a/chrome/browser/profiles/renderer_updater.cc
++++ b/chrome/browser/profiles/renderer_updater.cc
+@@ -76,6 +76,8 @@ RendererUpdater::RendererUpdater(Profile* profile)
+   }
+ #endif
+ 
++  islet_.Observe(&islet::State::Get());
++
+   PrefService* pref_service = profile_->GetPrefs();
+   force_google_safesearch_.Init(policy::policy_prefs::kForceGoogleSafeSearch,
+                                 pref_service);
+@@ -123,6 +125,7 @@ RendererUpdater::~RendererUpdater() {
+ 
+ void RendererUpdater::Shutdown() {
+   pref_change_registrar_.RemoveAll();
++  islet_.Reset();
+ #if BUILDFLAG(IS_CHROMEOS)
+   oauth2_login_manager_->RemoveObserver(this);
+   oauth2_login_manager_ = nullptr;
+@@ -230,6 +233,24 @@ RendererUpdater::GetBoundSessionThrottlerParams() const {
+ }
+ #endif  // BUILDFLAG(ENABLE_BOUND_SESSION_CREDENTIALS)
+ 
++void RendererUpdater::OnIsletChanged(const islet::Snapshot& before) {
++  const islet::State& now = islet::State::Get();
++  const islet::Config& config = now.config();
++  // 跟随 Mac 时，Mac 换了时区，设置本身没有变化。
++  if (config.timezone == before.config.timezone &&
++      config.language == before.config.language &&
++      config.hide_gpu == before.config.hide_gpu &&
++      now.now().mac_timezone == before.mac_timezone) {
++    return;
++  }
++  for (auto& [host, configuration] : GetRendererConfigurations()) {
++    if (host->IsInitializedAndNotDead()) {
++      configuration->SetIsletIdentity(now.timezone(), config.language,
++                                      config.hide_gpu);
++    }
++  }
++}
++
+ void RendererUpdater::UpdateAllRenderers() {
+   chrome::mojom::DynamicParamsPtr dynamic_params =
+       CreateRendererDynamicParams();

@@ -1,0 +1,20 @@
+diff --git a/ui/color/color_mixers.cc b/ui/color/color_mixers.cc
+index 582a733e38453d0e047afe37cfb9ec95082b60a1..d3e06221e2ce04347170f81c62c2b56c756dd5b9 100644
+--- a/ui/color/color_mixers.cc
++++ b/ui/color/color_mixers.cc
+@@ -8,6 +8,7 @@
+ #include "ui/color/core_default_color_mixer.h"
+ #include "ui/color/css_system_color_mixer.h"
+ #include "ui/color/fluent_ui_color_mixer.h"
++#include "ui/color/islet_color_mixer.h"
+ #include "ui/color/material_ui_color_mixer.h"
+ #include "ui/color/native_color_mixers.h"
+ #include "ui/color/ref_color_mixer.h"
+@@ -25,6 +26,7 @@ void AddColorMixers(ColorProvider* provider, const ColorProviderKey& key) {
+   AddRefColorMixer(provider, key);
+   // TODO(tluk): Determine the correct place to insert the sys color mixer.
+   AddSysColorMixer(provider, key);
++  AddIsletColorMixer(provider, key);
+ #if BUILDFLAG(IS_ANDROID)
+   AddSysColorMixerAndroid(provider, key);
+ #endif

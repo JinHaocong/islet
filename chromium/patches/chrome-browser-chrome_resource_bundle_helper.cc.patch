@@ -1,0 +1,33 @@
+diff --git a/chrome/browser/chrome_resource_bundle_helper.cc b/chrome/browser/chrome_resource_bundle_helper.cc
+index 66d195d5f21609c09bdc5dd55eca95cfc46cc826..1960a90bf7b14d333b8236634190ed729b0219f5 100644
+--- a/chrome/browser/chrome_resource_bundle_helper.cc
++++ b/chrome/browser/chrome_resource_bundle_helper.cc
+@@ -9,6 +9,8 @@
+ #include "base/strings/utf_string_conversions.h"
+ #include "base/trace_event/trace_event.h"
+ #include "build/build_config.h"
++#include "chrome/browser/islet/state.h"
++#include "chrome/browser/islet/ui/main_parts.h"
+ #include "chrome/browser/metrics/chrome_feature_list_creator.h"
+ #include "chrome/browser/prefs/chrome_command_line_pref_store.h"
+ #include "chrome/browser/prefs/chrome_pref_service_factory.h"
+@@ -75,7 +77,9 @@ std::string InitResourceBundleAndDetermineLocale(PrefService* local_state,
+   // TODO(markusheintz): Read preference pref::kApplicationLocale in order
+   // to enforce the application locale.
+   // Tests always get en-US.
+-  preferred_locale = is_running_tests ? "en-US" : std::string();
++  // Islet 的界面语言由设置决定，不跟随 Mac。
++  preferred_locale =
++      islet::State::Get().config().chinese ? "zh-CN" : "en-US";
+ #else
+   preferred_locale =
+       local_state->GetString(language::prefs::kApplicationLocale);
+@@ -120,6 +124,8 @@ std::string InitResourceBundleAndDetermineLocale(PrefService* local_state,
+ std::string LoadLocalState(
+     ChromeFeatureListCreator* chrome_feature_list_creator,
+     bool is_running_tests) {
++  islet::PrepareBrowser();
++
+   base::FilePath user_data_dir;
+   if (!base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir))
+     return std::string();

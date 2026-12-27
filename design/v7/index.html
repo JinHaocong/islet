@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Islet PRD · 交互稿 V7</title>
+<style>
+:root{color-scheme:light;--base:#f6f6f2;--paper:#fffefa;--ink:#222f28;--dim:#5d695f;--line:#dfe3da;--green:#205b49;--mint:#e6f0e9;--amber:#8a5a12;--foreground:#222f28;--border:#cfd6cb;--muted:#f1f2ed;--muted-foreground:#5d695f;--p:#205b49;--m:#b0601a}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,select,a{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}:is(a,button,select):focus-visible{outline:2px solid #2d8066;outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;height:56px;padding:0 22px;display:flex;align-items:center;gap:12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mark{width:31px;height:31px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center}.mark svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header.top strong{font-size:16px;letter-spacing:-.02em}header.top>span:not(.mark){color:var(--dim);font-size:13px}#solo{margin-left:auto;padding:7px 14px;border-radius:8px;background:var(--green);color:#fff;font-size:13px;font-weight:600;text-decoration:none}
+.shell{display:grid;grid-template-columns:216px minmax(0,1fr)}
+aside{position:sticky;top:56px;height:calc(100dvh - 56px);overflow-y:auto;padding:8px 10px 24px;background:#f1f2ed;border-right:1px solid var(--line);scrollbar-width:thin}
+aside h2{margin:15px 11px 5px;color:var(--dim);font-size:12px;font-weight:650}aside button{display:block;width:100%;min-height:33px;padding:5px 11px;border-radius:7px;text-align:left;font-size:13px}aside button:hover{background:#e7eae2}aside button[aria-current=true]{background:#dfece3;color:#184f3f;font-weight:700;box-shadow:inset 0 0 0 1px #c7ddcb}
+main{min-width:0;padding:16px clamp(16px,2vw,32px) 48px}#jump{display:none}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:12px}.head h1{margin:0;font-size:21px;letter-spacing:-.02em;line-height:1.35}.head p{margin:2px 0 0;color:#48584e}
+.tools{display:flex;align-items:center;gap:8px}.mode{display:flex;gap:2px;padding:3px;border-radius:9px;background:#e9ece6}.mode button{padding:4px 12px;border-radius:6px;color:var(--dim);font-size:13px}.mode button[aria-pressed=true]{background:var(--paper);color:var(--green);font-weight:650;box-shadow:0 1px 3px #2537201d}
+.act{height:34px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:13px}.act:hover:enabled{border-color:#a3bbae;color:var(--green)}.act:disabled{opacity:.4;cursor:default}#count{min-width:46px;text-align:center;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.stage{position:relative;margin:0 auto;border:1px solid #d3d9cf;border-radius:12px;overflow:hidden;background:#f7f6f1;box-shadow:0 10px 30px #1c332414}.stage iframe{display:block;border:0;transform-origin:0 0}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 34px;max-width:1280px;margin:20px auto 0}.spec h2{margin:0 0 6px;padding-top:12px;border-top:2px solid var(--green);font-size:14px}.spec ul{margin:0 0 14px;padding-left:18px}.spec li{margin:3px 0}.spec li::marker{color:#8aa496}
+.spec .wait{grid-column:1/-1;margin:2px 0 0;padding:9px 13px;border-radius:9px;background:#fbf1dd;color:var(--amber)}
+article{max-width:940px;margin:14px auto 0}article[hidden],.scene[hidden]{display:none}article h1{margin:0;font-size:27px;letter-spacing:-.03em}article h2{margin:32px 0 10px;font-size:17px}article .lead{margin:6px 0 22px;color:#48584e;font-size:15.5px}article a{color:var(--green);text-underline-offset:3px}article li{margin:5px 0}code{font:12.5px ui-monospace,"SF Mono",Menlo,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);font-size:13.5px}th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}thead th{background:#f0f2ec;color:var(--dim);font-size:12.5px;font-weight:650}tbody th{font-weight:650}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}.points h3{margin:0;padding-top:13px;border-top:2px solid var(--green);font-size:15px}.points p{margin:5px 0 0;color:#48584e}
+.matrix tbody th{width:28%}.y{color:#1d5a47;background:#e8f2e9}.o{color:#80540f;background:#fdf3de}.n{color:#4f5850}.x{color:#8a938b}.key{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}.key span{padding:2px 9px;border-radius:6px;border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.two ul,article>ul{padding-left:20px}.note{padding:10px 14px;border-radius:9px;background:#fbf1dd;color:var(--amber)}.note.change{margin:0 0 24px;background:var(--mint);color:#1d5a47}.reads tbody th{width:17%}.reads td:last-child{width:15%}
+article dl{margin:0;border-top:1px solid var(--line)}article dl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:11px 2px;border-bottom:1px solid var(--line)}article dt{font-weight:650}article dd{margin:0}
+.arch{margin:0;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fbfbf6;overflow-x:auto}.arch svg{display:block;width:100%;max-width:820px;min-width:640px;margin:auto}.arch figcaption{display:flex;gap:22px;justify-content:center;margin-top:14px;font-size:13px}
+.arch .b{fill:var(--paper);stroke:var(--border)}.arch .f{fill:var(--muted);stroke:var(--border)}.arch .z{fill:none;stroke:var(--p);stroke-dasharray:5 4;stroke-width:1.4}.arch text{fill:var(--ink);font-size:14px;font-weight:600}.arch .s{fill:var(--dim);font-size:12px;font-weight:400}.arch .e{fill:none;stroke:#7b867d;stroke-width:1.5;marker-end:url(#n)}.arch .ep{stroke:var(--p);stroke-width:2;marker-end:url(#p)}.arch .em{stroke:var(--m);stroke-width:2;marker-end:url(#m)}.arch text.lp,.arch .t1{fill:var(--p)}.arch text.lm,.arch .t2{fill:var(--m)}.arch text.lp,.arch text.lm{font-size:12px}.arch .zm{stroke:var(--m)}figcaption .lp{color:var(--p)}figcaption .lm{color:var(--m)}figcaption span::before{content:"";display:inline-block;width:20px;height:3px;margin-right:8px;border-radius:2px;vertical-align:middle;background:currentColor}
+.plan{padding:0;list-style:none;counter-reset:n}.plan li{counter-increment:n;display:grid;grid-template-columns:34px 170px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.plan li::before{content:counter(n);color:var(--green);font-weight:700}
+@media(max-width:900px){.shell{display:block}aside{display:none}#jump{display:block;width:100%;min-height:42px;margin-bottom:12px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.points,.two{grid-template-columns:1fr;gap:18px}.plan li{grid-template-columns:26px 1fr}.plan span{grid-column:2}article table{display:block;overflow-x:auto}header.top>span:not(.mark){display:none}.tools{flex-wrap:wrap}}
+</style></head><body>
+<header class="top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 13.5c1.2-4.2 3.500-6.500 6.500-6.500s5.300 2.300 6.500 6.500M3.500 13.500h17M6 17.200c1.300-.9 2.600-.9 4 0s2.700.9 4 0 2.700-.9 4 0"/></svg></span><strong>Islet PRD</strong><span>交互稿 V7 · 已确认</span><a id="solo" target="_blank" rel="noopener">单独打开界面</a></header>
+<div class="shell"><aside><nav id="nav" aria-label="目录"></nav></aside><main>
+<select id="jump" aria-label="选择页面"></select>
+<section class="scene" id="scene"><div class="head"><div aria-live="polite"><h1 id="name"></h1><p id="caption"></p></div><div class="tools">
+<div class="mode" role="group" aria-label="窗口"><button data-mode="wide">标准</button><button data-mode="narrow">窄窗口</button><button data-mode="dark">深色</button></div>
+<button class="act" id="reset" title="回到这个场景最初的样子">重置</button><button class="act" id="prev" aria-label="上一个场景">←</button><span id="count"></span><button class="act" id="next" aria-label="下一个场景">→</button></div></div>
+<div class="stage" id="stage"><iframe id="frame" title="Islet 界面，可以直接点击"></iframe></div><div class="spec" id="spec"></div></section>
+<article id="doc-overview" data-title="产品概览">
+<h1>Islet 产品概览</h1>
+<p class="lead">一个 Mac 桌面应用：改过的 Chromium 浏览器，里面可以直接打开 Claude Code，Orca 和终端也能调用它。</p>
+<p class="note change">这一版按你的意见定稿：下拉箭头左移，终端命令默认打开，Git 用户名默认不隐藏。其余与 V5 相同。</p>
+<div class="points">
+<section><h3>网络只走一个端口</h3><p>网页和 Claude 只通过你指定的端口上网。端口断开就停止，不会改用 Mac 的网络。</p></section>
+<section><h3>登录单独，内容共用</h3><p>登录和设备标识单独一份。项目、技能、说明、记忆和聊天记录直接用 Mac 上现有的。</p></section>
+<section><h3>命令在 Mac 上执行</h3><p>git、pnpm、Xcode 等和你自己在终端里运行一样，不用 Docker，也不用虚拟机。</p></section>
+</div>
+<h2>第一版做什么</h2>
+<table><thead><tr><th>做</th><th>不做</th></tr></thead><tbody>
+<tr><td>Chromium 浏览器，保留标签页、书签、历史、下载和扩展</td><td>谷歌账号同步</td></tr>
+<tr><td>Claude 标签页、会话列表、后台运行</td><td>官方 Claude 浏览器扩展</td></tr>
+<tr><td>指定端口、断网保护、自定义时区和语言</td><td>内置代理软件或节点管理</td></tr>
+<tr><td>隐藏能隐藏的设备信息</td><td>编造假的型号或序列号</td></tr>
+<tr><td>islet-claude 命令，供 Orca 和终端使用</td><td>Windows、Linux、对外发布</td></tr>
+<tr><td>自己合并和编译更新</td><td>自动更新</td></tr>
+</tbody></table>
+<h2>已经确定</h2>
+<ul><li>名字用 Islet，技术方案为 Chromium、Rust 后台和 TypeScript 界面。</li><li>界面沿用 nas-file-center 的组件、颜色和字体。</li><li>命令能看到真实时区、主机名和 IP，可以接受，因此对命令的隐藏默认关闭。</li><li>以后卸载 Mac 上的 Claude Code 时，只删程序，保留 ~/.claude。</li><li>布局、样式和各个状态按这份稿件实现。</li><li>系统版本和使用统计默认隐藏，Git 用户名默认不隐藏。</li><li>终端命令默认打开，可以在设置里关闭。</li></ul>
+</article>
+
+<article id="doc-boundary" data-title="隔离清单">
+<h1>隔离清单</h1>
+<p class="lead">Claude 程序本身被隔离，它执行的命令默认不隔离。在 Islet、Orca 和终端里用 islet-claude 都一样，Mac 上原来的 claude 不受保护。</p>
+<table class="matrix"><thead><tr><th>内容</th><th>网页</th><th>Claude 程序</th><th>Claude 执行的命令</th></tr></thead><tbody>
+<tr><th>网络</th><td class="y">只走指定端口</td><td class="y">只走指定端口</td><td class="n">Mac 的网络</td></tr>
+<tr><th>时区</th><td class="y">自定义</td><td class="y">自定义</td><td class="o">Mac 的，可改</td></tr>
+<tr><th>语言</th><td class="y">自定义</td><td class="y">自定义，待测</td><td class="o">Mac 的，可改</td></tr>
+<tr><th>主机名、型号、芯片、序列号、硬件编号</th><td class="x">本来就读不到</td><td class="y">读不到</td><td class="o">能读到，可隐藏</td></tr>
+<tr><th>系统版本</th><td class="n">能看到，和 Chrome 一样</td><td class="y">只剩 Darwin</td><td class="o">能读到，可隐藏</td></tr>
+<tr><th>网卡</th><td class="y">读不到局域网 IP</td><td class="y">读不到</td><td class="o">能读到，可隐藏</td></tr>
+<tr><th>Git 用户名</th><td class="x">不涉及</td><td class="o">能看到，可隐藏</td><td class="n">照常使用</td></tr>
+<tr><th>Mac 的环境变量</th><td class="x">不涉及</td><td class="y">只传必需的几项</td><td class="n">全部可用</td></tr>
+<tr><th>使用统计和错误报告</th><td class="x">不涉及</td><td class="y">不发送</td><td class="x">不涉及</td></tr>
+<tr><th>显卡型号</th><td class="y">只有通用名称</td><td class="y">随型号一起隐藏</td><td class="n">能读到</td></tr>
+<tr><th>文件</th><td class="x">只有你选择上传的</td><td class="n">可以读写</td><td class="n">可以读写</td></tr>
+<tr><th>本机服务</th><td class="n">可以访问</td><td class="n">可以访问</td><td class="n">可以访问</td></tr>
+</tbody></table>
+<p class="key"><span class="y">隔离</span><span class="o">默认不隔离，可以开启</span><span class="n">不隔离</span><span class="x">不涉及</span></p>
+<div class="two"><section><h2>单独一份</h2><ul><li>Claude 登录、设备标识和偏好</li><li>浏览器的 Cookie、历史、密码和扩展</li><li>端口、时区、语言等设置</li><li>Claude Code 程序和它的版本</li></ul></section>
+<section><h2>和 Mac 共用</h2><ul><li>项目和其他文件</li><li>技能、全局说明、记忆和聊天记录</li><li>Orca 的 hooks，启动时读取，不写回</li><li>localhost、Orca、本机 MCP</li></ul></section></div>
+<h2>隐藏不了</h2>
+<ul><li><b>登录的账号</b>：同一个账号，Anthropic 知道是同一个人。</li><li><b>系统类型和处理器架构</b>：请求里会写明 MacOS 和 arm64。</li><li><b>用户名</b>：项目路径里就有，例如 /Users/名字/MyProject。</li><li><b>命令的输出</b>：Claude 能看到输出，里面可能有真实时区、主机名和 IP。</li><li><b>网页能看到的常规信息</b>：屏幕大小、处理器核数和字体。</li></ul>
+<p class="note">Claude 程序那一列已用本机 Claude Code 2.1.358 验证，语言和显卡除外。网页那一列要等 Chromium 编译后实测。</p>
+</article>
+
+<article id="doc-reads" data-title="Claude Code 读取什么">
+<h1>Claude Code 会读取和发送什么</h1>
+<p class="lead">能单独一份的已经单独，能隐藏的已经隐藏，剩下的列在最后。</p>
+<table class="reads"><thead><tr><th>什么时候</th><th>内容</th><th>Islet 怎么处理</th><th>依据</th></tr></thead><tbody>
+<tr><th>每次请求</th><td>设备标识、账号编号、会话编号</td><td>设备标识单独一份，账号和会话编号无法隐藏</td><td>实测</td></tr>
+<tr><th></th><td>程序版本、系统类型 MacOS、架构 arm64</td><td>无法隐藏</td><td>实测</td></tr>
+<tr><th>每次对话的说明</th><td>系统版本</td><td>隐藏，变成 “Darwin unknown”</td><td>实测</td></tr>
+<tr><th></th><td>Git 用户名</td><td>默认不隐藏。在设置里打开后隐藏，分支信息保留</td><td>实测</td></tr>
+<tr><th></th><td>日期、工作目录、Shell 名称、Git 分支和状态</td><td>日期按自定义时区，其余保留，Claude 需要它们</td><td>实测</td></tr>
+<tr><th></th><td>登录账号的邮箱</td><td>无法隐藏</td><td>实测</td></tr>
+<tr><th>使用统计，默认开启</th><td>设备标识、终端、包管理器、内存大小、处理器占用、仓库标识的哈希值、功能使用次数</td><td>关闭，实测变为 0 条</td><td>实测，<a href="https://code.claude.com/docs/en/data-usage">官方说明</a></td></tr>
+<tr><th>程序启动时</th><td>主机名、系统版本、处理器核数</td><td>禁止读取</td><td>实测</td></tr>
+<tr><th>系统语言</th><td>是否读取还不确定，抓到的请求里没有看到</td><td>按 Islet 的设置指定，并禁止读取 Mac 的语言设置</td><td>待测</td></tr>
+<tr><th>程序里有读取代码</th><td>型号、芯片、硬件编号、网卡</td><td>禁止读取。抓到的请求里没有看到这些内容</td><td>实测</td></tr>
+<tr><th>主动开启监控时</th><td>主机名、未加密处理的硬件编号</td><td>不开启。官方默认也是关闭</td><td><a href="https://code.claude.com/docs/en/monitoring-usage">官方说明</a></td></tr>
+<tr><th>抓取网页前</th><td>目标网站的域名，用来核对安全名单</td><td>保留，走指定端口</td><td><a href="https://code.claude.com/docs/en/data-usage">官方说明</a></td></tr>
+</tbody></table>
+<h2>怎么测的</h2>
+<p>用本机的 Claude Code 2.1.358，在断网环境里配假账号，截取它要发送的内容。隐藏设备信息、系统版本和网卡后，它都能正常回复。没有用你的订阅发请求。</p>
+<h2>要注意</h2>
+<ul><li>以后的版本可能读取新的内容，所以固定版本，每次升级先重新检查。</li><li>关闭使用统计后，部分依赖远程开关的功能可能不可用，例如远程控制。</li><li>打开“隐藏 Git 用户名”后，项目里单独设置过的名字仍会显示。</li></ul>
+<h2>其他参考</h2>
+<ul><li><a href="https://code.claude.com/docs/en/authentication">官方：独立的配置目录和登录</a></li><li><a href="https://www.theregister.com/2026/04/01/claude_code_source_leak_privacy_nightmare/">The Register：启动时上报的内容</a>，第三方报道</li><li><a href="https://openedclaude.github.io/claude-reviews-claude/chapters/17-telemetry-privacy-operations">社区对旧版本的分析</a>，仅供参考</li></ul>
+</article>
+
+<article id="doc-architecture" data-title="技术架构">
+<h1>技术架构</h1>
+<p class="lead">浏览器自己上网，Claude 在受限区里运行，命令交给外面的后台执行。</p>
+<figure class="arch"><svg viewBox="0 0 760 812" role="img" aria-label="Islet 架构：网页和 Claude 走指定端口，命令走 Mac 网络，登录单独保存，技能记忆和项目共用">
+<defs><marker id="n" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l8 4-8 4z" style="fill:var(--muted-foreground,#777)"/></marker>
+<marker id="p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l8 4-8 4z" style="fill:var(--p)"/></marker>
+<marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l8 4-8 4z" style="fill:var(--m)"/></marker></defs>
+<rect class="f" x="1" y="1" width="505" height="117" rx="14"/><text x="17" y="25">Islet 应用</text><text class="s" x="88" y="25">改过的 Chromium，C++</text>
+<rect class="b" x="17" y="40" width="183" height="62" rx="10"/><text x="31" y="66">网页标签</text><text class="s" x="31" y="87">固定端口、时区、语言</text>
+<rect class="b" x="250" y="40" width="240" height="62" rx="10"/><text x="264" y="66">Claude 标签页、设置页</text><text class="s" x="264" y="87">TypeScript、xterm.js</text>
+<rect class="b" x="556" y="40" width="203" height="62" rx="10"/><text x="570" y="66">Orca、终端</text><text class="s" x="570" y="87">都运行 islet-claude</text>
+<rect class="f" x="250" y="172" width="240" height="248" rx="14"/><text x="264" y="196">后台服务 isletd</text><text class="s" x="372" y="196">Rust</text>
+<rect class="b" x="264" y="210" width="212" height="48" rx="9"/><text x="276" y="230">会话管理</text><text class="s" x="276" y="248">终端、后台运行、占用</text>
+<rect class="b" x="264" y="286" width="212" height="48" rx="9"/><text x="276" y="306">网络出口</text><text class="s" x="276" y="324">转到指定端口</text>
+<rect class="b" x="264" y="358" width="212" height="48" rx="9"/><text x="276" y="378">命令执行</text><text class="s" x="276" y="396">以你的身份在 Mac 上运行</text>
+<rect class="b" x="556" y="203" width="203" height="62" rx="10"/><text x="570" y="229">islet-claude</text><text class="s" x="570" y="250">统一的启动器，Rust</text>
+<rect class="z" x="548" y="290" width="211" height="132" rx="14"/><text class="lp" x="562" y="310">受限区</text>
+<rect class="b" x="562" y="320" width="183" height="88" rx="10"/><text x="576" y="341">Claude Code</text><text class="s" x="576" y="360">官方程序，不修改</text><text class="s" x="576" y="378">读不到设备信息、系统版本</text><text class="s" x="576" y="396">直接用外部技能、记忆</text>
+<rect class="b" x="1" y="474" width="199" height="62" rx="10"/><text x="17" y="500">你的代理软件</text><text class="s" x="17" y="521">指定端口，断开就停止</text>
+<rect class="b" x="250" y="474" width="240" height="62" rx="10"/><text x="264" y="500">Mac 上的命令</text><text class="s" x="264" y="521">git、pnpm、hooks、本机 MCP</text>
+<rect class="b" x="556" y="474" width="203" height="62" rx="10"/><text x="570" y="500">Mac 自己的网络</text><text class="s" x="570" y="521">git push、pnpm install</text>
+<path class="e" d="M370 102V170"/><text class="s" x="380" y="146">本机通道</text>
+<path class="e" d="M657 102V201"/>
+<path class="e" d="M490 234H554"/><text class="s" x="507" y="226">启动</text>
+<path class="e" d="M657 265V288"/>
+<path class="e ep" d="M548 326H492"/><text class="lp" x="508" y="318">上网</text>
+<path class="e em" d="M548 382H492"/><text class="lm" x="508" y="374">命令</text>
+<path class="e ep" d="M60 102V472"/><text class="lp" x="70" y="290">上网</text>
+<path class="e ep" d="M250 310H150V472"/>
+<path class="e em" d="M370 420V472"/><path class="e em" d="M490 505H554"/>
+<rect class="z" x="1" y="572" width="372" height="238" rx="14"/><text class="t1" x="17" y="598">单独一份</text>
+<text x="17" y="630">Claude 登录、设备标识、偏好</text><text class="s" x="17" y="649">~/.islet/claude，登录凭证在系统钥匙串</text>
+<text x="17" y="682">浏览器的 Cookie、历史、扩展</text><text class="s" x="17" y="701">~/Library/Application Support/Islet</text>
+<text x="17" y="734">端口、时区、语言等设置</text><text class="s" x="17" y="753">~/.islet/config.json</text>
+<text x="17" y="786">Claude Code 程序</text><text class="s" x="146" y="786">~/.islet/versions</text>
+<rect class="z zm" x="387" y="572" width="372" height="238" rx="14"/><text class="t2" x="403" y="598">和 Mac 共用</text>
+<text x="403" y="630">项目文件和其他文件</text><text class="s" x="403" y="649">原来的位置，Claude 可以读写</text>
+<text x="403" y="682">技能、全局说明、记忆、聊天记录</text><text class="s" x="403" y="701">~/.claude，两边是同一份</text>
+<text x="403" y="734">Orca 的 hooks</text><text class="s" x="403" y="753">启动时读取，不写回</text>
+<text x="403" y="786">本机服务</text><text class="s" x="471" y="786">localhost、Orca、本机 MCP</text>
+</svg>
+<figcaption><span class="lp">隔离，只走指定端口</span><span class="lm">不隔离，用 Mac 的环境和网络</span></figcaption></figure>
+<h2>各部分负责什么</h2>
+<table><thead><tr><th>部分</th><th>技术</th><th>负责什么</th></tr></thead><tbody>
+<tr><th>Islet 应用</th><td>Chromium，C++</td><td>网页、标签栏、书签和扩展，固定端口、时区和语言</td></tr>
+<tr><th>Claude 标签页、设置页</th><td>TypeScript、React、xterm.js</td><td>会话列表、终端显示和设置，打包在应用里</td></tr>
+<tr><th>isletd</th><td>Rust</td><td>后台服务：管理会话、转发网络、执行命令</td></tr>
+<tr><th>islet-claude</th><td>Rust</td><td>启动器：准备环境、进入受限区、启动 Claude Code。Islet、Orca 和终端都用它</td></tr>
+<tr><th>islet-exec</th><td>Rust</td><td>在受限区里把命令交给 isletd</td></tr>
+<tr><th>Claude Code</th><td>官方程序</td><td>不修改，固定版本</td></tr>
+</tbody></table>
+<h2>主要流程</h2>
+<dl><div><dt>打开网页</dt><dd>网页直接连指定端口，不经过后台。后台出问题，也不影响看网页。</dd></div>
+<div><dt>和 Claude 对话</dt><dd>Claude 标签页让 isletd 启动 islet-claude。Claude 上网时先到 isletd，再转到指定端口，所以支持 SOCKS5，换端口也不用重开会话。</dd></div>
+<div><dt>执行命令</dt><dd>Claude Code 通过官方设置 CLAUDE_CODE_SHELL_PREFIX 把命令交给 islet-exec，由 isletd 在受限区外执行，结果直接传回。</dd></div>
+<div><dt>从 Orca 或终端使用</dt><dd>运行 islet-claude 后，它直接变成 Claude Code 进程，参数和输入输出不经过转换。启动时把当前的环境变量交给 isletd，Claude 执行的命令沿用这份环境。</dd></div></dl>
+<h2>数据放在哪里</h2>
+<table><tbody>
+<tr><th>应用设置</th><td><code>~/.islet/config.json</code></td></tr><tr><th>Claude 的设备标识和偏好</th><td><code>~/.islet/claude</code>，登录凭证在系统钥匙串</td></tr>
+<tr><th>Claude Code 程序</th><td><code>~/.islet/versions/版本号</code></td></tr><tr><th>运行状态和日志</th><td><code>~/.islet/run</code>、<code>~/.islet/logs</code>，不记录聊天内容和凭证</td></tr>
+<tr><th>终端命令</th><td><code>~/.local/bin/islet-claude</code>，指向应用里的启动器，默认添加，可以在设置里关闭</td></tr><tr><th>浏览器数据</th><td><code>~/Library/Application Support/Islet</code></td></tr><tr><th>技能、说明、记忆、聊天记录</th><td><code>~/.claude</code>，和 Mac 上的是同一份</td></tr>
+</tbody></table>
+<h2>出错时</h2>
+<table><tbody><tr><th>端口断开</th><td>网页和 Claude 停止上网，正在执行的命令继续</td></tr><tr><th>isletd 退出</th><td>网页不受影响。系统自动重启它，应用里的会话要从聊天记录恢复</td></tr>
+<tr><th>浏览器崩溃</th><td>后台会话、Orca 和终端不受影响</td></tr><tr><th>限制没有生效</th><td>不启动 Claude</td></tr></tbody></table>
+<h2>主要风险</h2>
+<ul><li>受限区使用 macOS 的系统沙箱接口，苹果已标为弃用。Chromium 自己也在用，短期移除的可能较低，但不能保证。</li><li>如果以后失效，网络部分可以改用 macOS 网络扩展，需要付费开发者账号，设备信息届时可能无法隐藏。</li><li>用“程序加参数”形式写的 hooks 会留在受限区里，需要改成普通命令形式。</li></ul>
+</article>
+
+<article id="doc-plan" data-title="实施顺序">
+<h1>实施顺序</h1>
+<p class="lead">风险高的先验证，每一步通过后再做下一步。</p>
+<ol class="plan"><li><b>验证内核</b><span>编译未修改的 Chromium，检查谷歌登录、单独时区和语言、断网保护。有一项不行，就先调整方案。</span></li>
+<li><b>后台服务</b><span>完成独立登录、端口限制、隐藏信息和命令执行，先在终端里跑通。</span></li>
+<li><b>接入终端和 Orca</b><span>先在终端里完整用一遍，再用 Orca 的测试配置验证，通过后由你决定是否修改日常配置。</span></li>
+<li><b>Claude 标签页和设置页</b><span>按这份稿件实现。</span></li>
+<li><b>合成应用</b><span>改名称、图标和外观，打包并完整验收。</span></li>
+<li><b>更新流程</b><span>写好合并、编译和退回步骤，实际演练一次。</span></li></ol>
+<p>全部验收通过前，Mac 上现有的 Claude 和 Orca 配置都不改动、不卸载。</p>
+<div class="two"><section><h2>已经测过</h2><ul><li>Claude 及其子进程只能连指定端口。</li><li>隐藏设备信息后能正常回复。</li><li>命令能交给外面执行，输出和退出码正确。</li><li>登录分开时，能用外部的技能、说明和记忆，并接着外部的聊天。</li><li>Orca 的主要启动参数和 hooks，用假数据跑通。</li></ul></section>
+<section><h2>还没测过</h2><ul><li>Chromium 的单独时区和语言、断网保护、谷歌登录和隐藏显卡。</li><li>有版权保护的视频，部分影视网站可能无法播放。</li><li>Claude 程序是否还会读到 Mac 的系统语言。</li><li>中断信号、长时间命令和大量输出。</li><li>真实终端里的表现，以及命令沿用当前终端的环境变量。</li><li>真实的 Orca 界面和共用插件。</li><li>对命令也隐藏时，对 Xcode、pnpm 的影响。</li></ul></section></div>
+</article>
+
+</main></div>
+<script>
+const groups=[["首次使用",[["setup-port","填写上网端口","第一次打开时，先确定从哪个端口上网。",["支持 HTTP 和 SOCKS5，地址固定为本机。","能连上才能进入下一步。","端口范围为 1 到 65535，填错时不保存，并在输入框下说明。"],["连不上时说明原因，留在这一步。"],["填对端口后，网页能打开。","关掉代理软件再测试，会提示连不上。"]],["setup-port-error","端口连不上","代理软件没有运行或端口写错时的样子。",["说明要检查什么，不提供“直接上网”的选项。"],["代理软件恢复后点“重试”，就能继续。"],["连不上时，“下一步”不能点。"]],["setup-locale","选择时区和语言","决定网站和 Claude 看到的时间和语言。",["时区和语言分开选，网页和 Claude 用同一份设置。","Claude 回复用什么语言，仍由你说的语言决定。","命令默认用 Mac 的时区和语言，因此 git 提交时间不变。"],[],["网页读到的时区、语言与这里一致。"],"Chromium 能否单独设置时区和语言，要在第一步验证。Claude 程序是否还会读到 Mac 的系统语言，要在第二步验证。"],["setup-login","登录 Claude","登录单独保存，其余内容用 Mac 上现有的。",["官方登录页在 Islet 的标签页里打开，走指定端口。","可以先跳过，只用浏览器。"],["登录中断后，可以从设置或新建会话时再次登录。"],["登录后，Mac 上原来的 Claude 登录不变。","两边的设备标识不同。"]],["setup-check","检查隔离","逐项检查，全部通过才能启动 Claude。",["以后每次启动 Claude 前都会自动检查。","设置里关掉的项目显示“未开启”，不算失败。"],["任何一项没通过，都不启动 Claude，浏览器可以继续用。"],["检查结果来自实际测试，例如绕过端口去连接，确认会失败。"]]]],["浏览网页",[["newtab","新标签页","同一个入口，可以打开网页，也可以开始 Claude 会话。",["默认是网页，可切换到 Claude。","下方显示最近两个 Claude 会话。"],[],["输入网址或搜索词都能打开。","⌘T 打开这一页。"]],["web","浏览网页","普通网页由 Chromium 在本机渲染，不是传过来的画面。",["示例网页列出了网站能看到的信息，用来核对设置。","改了时区、语言或显卡设置后，刷新网页才更新。"],[],["视频、下载、上传、扩展正常。","能在网页中登录谷歌账号。"],"自己编译的 Chromium 能否登录谷歌、播放有版权保护的视频，还没测。"],["env","查看当前环境","点右上角的端口按钮，一眼看清现在的状态。",["每一行都能点进对应的设置。","可以从这里重新检查隔离。"],["端口断开时按钮变红，浮层里改为“重试连接”。"],["显示的内容与设置一致。"]],["menu","主菜单","常用操作集中在这里。",["历史、下载、书签和扩展沿用 Chromium 自带页面。"],[],["快捷键与 Chrome 一致，只多一个新建 Claude 会话。"]],["offline","端口断开","停止上网，不会改用 Mac 的网络。",["网页停止加载，已打开的内容不自动刷新。","本机页面（localhost）仍能打开。"],["可以重试，或去修改端口。"],["断开时抓包，没有任何直接连到外网的请求，包括域名查询和 WebRTC。"],"断网时是否完全没有泄漏，要在第一步用 Chromium 实测。"]]],["使用 Claude",[["claude-new","新建会话","选项目和权限，写不写要做的事都可以。",["留空会直接打开 Claude Code。","权限选项与 Claude Code 一致，默认每次询问。"],["项目文件夹被移走时，提示重新选择，不自动新建。"],["⇧⌘C 打开这一页。","能选择任意文件夹。"]],["claude-login","没有登录","只影响 Claude，网页照常使用。",["点登录会打开官方登录页，完成后回到这里。"],[],["登录后，不用重新选择就能开始。"]],["claude-ask","等你确认","Claude 要执行命令时停下来等你。",["确认框由 Claude Code 自己显示，这里是示意。","可以点选，也可以用方向键、回车或数字键。","标签页和会话列表都有橙色圆点提醒。"],[],["审批、中断、粘贴图片、斜杠命令和中文输入与终端一致。"],"中断信号、长时间命令和大量输出还没测。"],["claude-run","正在运行","命令在 Mac 上执行，和你自己在终端里运行一样。",["使用 Mac 的环境变量、时区和网络。","左侧切换会话时，运行中的会话不会停。"],["后台服务意外退出时自动重启，会话中断的原因会写明，可从聊天记录恢复。"],["git push、pnpm install 的结果与终端一致。"]],["claude-done","完成","可以继续说，也可以关掉，聊天记录会保留。",["聊天记录与 ~/.claude 是同一份。","右侧详情可以收起，也可以打开项目文件夹。"],[],["在 Mac 原来的 Claude 里能找到这个聊天，并接着聊。"]],["claude-orca","正在 Orca 里使用","同一个会话同一时间只在一处使用。",["点“在这里接着用”后，Orca 那边断开。"],["Mac 上原来的 claude 打开的聊天识别不了，要避免同时打开同一个。"],["接回后，历史内容完整。"],"还没接入真实的 Orca 界面。"],["claude-offline","端口断开时的会话","Claude 暂时连不上，正在执行的命令继续。",["端口恢复后，在原会话里继续。","换端口不用重开会话。"],["断开期间不会改用 Mac 的网络。"],["断开再恢复后，会话还在。"]],["claude-close","关闭运行中的会话","每次询问：放到后台，或结束会话。",["右上角关闭等于取消。","可在设置里改成固定选择。"],[],["放到后台后，能从会话列表重新打开并接着用。"]],["quit","退出应用","有会话在运行时先问一声。",["可以让会话在后台继续，也可以全部结束。","Orca 和终端里的会话不受影响。"],[],["选择后台继续后，再次打开 Islet 能看到这些会话。"]]]],["在终端中使用",[["set-terminal-on","默认就能用","首次设置完成后，任意终端都能输入 islet-claude。",["默认打开，首次设置完成时把命令添加到 ~/.local/bin。","参数和 claude 一样，原样传入。","测试只检查能否启动，不发送对话。"],[],["复制的命令能直接在终端运行。"]],["set-terminal","关闭终端命令","不需要时可以关掉，之后随时能再打开。",["关闭时移除 ~/.local/bin 里的命令，再打开时重新添加。","不需要管理员密码。","输入 claude 用的仍是 Mac 上原来的 Claude。"],["同名文件已经存在且不是 Islet 建的，不覆盖，提示你处理。","~/.local/bin 不在终端的搜索路径里时，给出要添加的那一行，不自动改终端配置。"],["打开后，在系统终端、iTerm 和 VS Code 终端里都能运行。","关闭后命令消失，正在使用的会话不受影响。"]],["set-terminal-taken","已有同名文件","文件不是 Islet 建的，不改动，由你处理。",["写明是哪个文件，可以在访达中找到它。","处理好后点“重新检查”，命令就能用。","收起“测试启动”和“常用写法”，这时运行的不会是 Islet。"],["终端先找到的是别处的同名程序时，也用这个提示，写明那个文件。","重新检查后仍有同名文件时，提示保留。","首次设置时遇到，不打断设置。"],["打开和关闭开关，都不会改动原来的文件。"]],["set-terminal-missing","终端找不到命令","命令已添加，但终端不会去 ~/.local/bin 里找。",["给出要添加的一行和对应的配置文件，可以复制。","文件和写法按你的终端决定：zsh、bash 或 fish。","不自动改终端配置。"],["读不到终端的搜索路径时不提示，以实际使用为准。"],["照做并新开终端后，命令能直接使用。"]],["term-run","在终端里运行","和平时用 claude 一样。这里可以直接输入命令试试。",["可以试 islet-claude、islet-claude --resume、islet-claude -p \"问题\"，在对话里输入 /exit 退出。","不用打开 Islet 窗口，后台服务自动启动。","Claude 执行的命令使用当前终端的环境变量，例如已激活的虚拟环境。","版本由 Islet 管理，运行 islet-claude update 时提示去设置里更新。"],[],["对话、审批、中断、粘贴图片、调整窗口大小与 claude 一致。","用 -p 时，输出和退出码可以用在脚本里。"],"在真实终端里的表现，以及沿用当前终端的环境变量，还没测。"],["term-login","还没有登录","登录页在 Islet 里打开，终端等着继续。",["登录页只在 Islet 里打开，不用 Mac 的默认浏览器，保证走指定端口。"],["取消登录后，终端回到命令行。","用 -p 时不等待，直接提示并退出。"],["登录后，终端自动继续，不用重新输入命令。"]],["term-offline","端口连不上","不启动 Claude，说明原因后回到命令行。",["不会改用 Mac 的网络。"],["对话途中断开时会话保留，端口恢复后继续。"],["退出码不为 0，脚本能判断失败。"]],["term-blocked","隔离检查没有通过","和 Islet 窗口里的规则一样，不启动 Claude。",["写明哪一项没有生效。"],["更新 Islet 后重新运行。"],["模拟限制失效时，终端里也启动不了。"]],["claude-terminal","会话正在终端里使用","在 Islet 里能看到这个会话，也可以接回来。",["同一个会话同一时间只在一处使用。","点“在这里接着用”后，终端里的会退出，并提示已在 Islet 中继续。"],["Mac 上原来的 claude 打开的聊天识别不了。"],["接回后，历史内容完整。"]]]],["隔离",[["isolation","隔离与隐私","能单独一份的单独保存，能隐藏的隐藏。",["主机名、型号、芯片、序列号、网卡和环境变量始终隐藏。","系统版本、使用统计、显卡默认隐藏，可以关掉。","Git 用户名默认不隐藏，可以打开。","命令能看到真实信息，默认不隐藏。","读不到时为空或通用名称，不编造假信息。"],["开启“对命令也隐藏”后，Xcode 等工具可能出错。"],["修改后重新打开会话，检查结果与设置一致。"],"对命令也隐藏时，对 Xcode、pnpm 的影响还没测。"],["isolation-check","检查通过","可以随时查看每一项的结果。",["点“重新检查”会重新实际测试一遍。"],[],["没有隐藏的项目显示“未开启”，例如默认的 Git 用户名。"]],["isolation-fail","检查没有通过","说明哪一项没生效，并且不启动 Claude。",["限制没有生效时不会降级运行。"],["先更新 Islet，再重新检查。"],["模拟限制失效时，Claude 不会启动。"]],["claude-blocked","Claude 没有启动","检查没通过时，新建会话的样子。",["网页照常使用。","给出原因和重新检查的入口。"],[],["重新检查通过后，直接恢复成可以新建会话。"]]]],["设置",[["set-network","网络","修改端口，查看哪些内容不走这个端口。",["端口断开就停止上网，这一项不能关闭。","本机服务直接连接。","Claude 执行的命令使用 Mac 的网络。"],["端口写错时不保存。"],["换端口后，不用重开应用。"]],["set-locale","语言和时区","只影响 Islet，不改 Mac 的系统设置。",["时区可以跟随 Mac。","“命令也用这里的时区和语言”默认关闭。","网站的定位默认拒绝。"],[],["网页刷新后生效，Claude 会话重新打开后生效。"]],["set-claude","Claude","看清哪些是单独的，哪些和 Mac 共用。",["登录、设备标识和偏好单独保存。","项目、技能、说明、记忆和聊天记录共用。","读取外部的 hooks 时，忽略其中的代理和密钥设置。"],["退出登录前先确认。"],["新增技能或修改记忆后，另一边能直接看到。"],"共用插件还没测。"],["set-orca","Orca","只要替换 Orca 里 Claude 的启动命令。",["Arguments 不用改，参数原样传入。","使用 Orca 时不需要打开 Islet 窗口。","Orca 原有的聊天可以接着聊。"],[],["在 Orca 中新建、审批、中断、切换模型、恢复聊天都正常。"],"启动参数和 hooks 已用假数据跑通，真实 Orca 还没接。日常配置不会改动。"],["set-look","界面显示","浅色、深色或跟随系统。",["只影响 Islet 自己的界面，不改网页。"],[],["切换后立即生效。"]],["set-update","更新","浏览器内核要自己合并和编译。",["显示落后几个版本，并给出步骤。","Claude Code 版本固定，新版本通过隔离检查后才启用。"],["更新出问题时可以退回上一版。"],["按步骤能完成一次更新和一次退回。"]]]]];
+const scenes=groups.flatMap(([,items])=>items),docs=[...document.querySelectorAll('article')],$=id=>document.getElementById(id);
+let index=0,mode='wide';
+const button=(text,key)=>{const b=document.createElement('button');b.textContent=text;b.dataset.key=key;b.onclick=()=>{location.hash=key};return b};
+function section(title,items){const h=document.createElement('h2');h.textContent=title;$('nav').append(h);const g=document.createElement('optgroup');g.label=title;$('jump').append(g);for(const [key,text] of items){$('nav').append(button(text,key));g.append(new Option(text,key))}}
+section('文档',docs.map(d=>[d.id.slice(4),d.dataset.title]));groups.forEach(([title,items])=>section(title,items));
+/** 界面按固定窗口尺寸运行，只整体缩放，保证看到的布局和实际窗口一致。 */
+function fit(){const [w,h]=mode==='narrow'?[820,760]:[1280,800];const room=Math.max(420,innerHeight-$('stage').getBoundingClientRect().top-scrollY-56);const scale=Math.min(1,$('scene').clientWidth/w,Math.max(room/h,.62));const s=$('stage').style,f=$('frame').style;s.width=w*scale+'px';s.height=h*scale+'px';f.width=w+'px';f.height=h+'px';f.transform=`scale(${scale})`}
+function load(){const q=`try.html?scene=${scenes[index][0]}&theme=${mode==='dark'?'dark':'light'}`;$('frame').contentWindow.location.replace(new URL(q+'&embed=1',location.href));$('solo').href=q}
+function list(title,items){if(!items.length)return'';return `<section><h2>${title}</h2><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul></section>`}
+function show(){const key=location.hash.slice(1)||'overview',doc=docs.find(d=>d.id==='doc-'+key),at=scenes.findIndex(s=>s[0]===key);
+ docs.forEach(d=>d.hidden=d!==doc);$('scene').hidden=at<0;document.querySelectorAll('#nav button').forEach(b=>{b.setAttribute('aria-current',b.dataset.key===key);if(b.dataset.key===key)b.scrollIntoView({block:'nearest'})});$('jump').value=key;scrollTo(0,0);
+ if(at<0){if(!doc)location.hash='overview';$('solo').href='try.html';return}
+ index=at;const [,name,caption,rules,edges,accept,wait]=scenes[at];$('name').textContent=name;$('caption').textContent=caption;$('count').textContent=`${at+1} / ${scenes.length}`;$('prev').disabled=!at;$('next').disabled=at===scenes.length-1;
+ $('spec').innerHTML=list('规则',rules)+list('异常处理',edges)+list('验收',accept)+(wait?`<p class="wait"><b>还没验证：</b>${wait}</p>`:'');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));fit();load()}
+const step=d=>{const next=scenes[index+d];if(next&&!$('scene').hidden)location.hash=next[0]};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('reset').onclick=load;$('jump').onchange=e=>{location.hash=e.target.value};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;show()});
+addEventListener('hashchange',show);addEventListener('resize',()=>{if(!$('scene').hidden)fit()});
+addEventListener('keydown',e=>{if(e.target.closest('select,input')||e.metaKey||e.altKey)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+show();
+</script></body></html>

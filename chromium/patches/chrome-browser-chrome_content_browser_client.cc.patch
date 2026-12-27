@@ -1,0 +1,43 @@
+diff --git a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc
+index 1289aceab092fc63029505440315fb241c4f5c1c..258315e8ad2f68e11e3bc04f54e386a1c244b2bf 100644
+--- a/chrome/browser/chrome_content_browser_client.cc
++++ b/chrome/browser/chrome_content_browser_client.cc
+@@ -115,6 +115,7 @@
+ #include "chrome/browser/hid/chrome_hid_delegate.h"
+ #include "chrome/browser/history/history_service_factory.h"
+ #include "chrome/browser/interstitials/enterprise_util.h"
++#include "chrome/browser/islet/state.h"
+ #include "chrome/browser/language_detection/language_detection_model_service_factory.h"
+ #include "chrome/browser/lifetime/browser_shutdown.h"
+ #include "chrome/browser/loader/keep_alive_request_tracker.h"
+@@ -241,6 +242,7 @@
+ #include "chrome/common/crash_keys.h"
+ #include "chrome/common/env_vars.h"
+ #include "chrome/common/google_url_loader_throttle.h"
++#include "chrome/common/islet/identity.h"
+ #include "chrome/common/logging_chrome.h"
+ #include "chrome/common/pref_names.h"
+ #include "chrome/common/profiler/main_thread_stack_sampling_profiler.h"
+@@ -3166,6 +3168,11 @@ void ChromeContentBrowserClient::AppendExtraCommandLineSwitches(
+ #endif
+ 
+   if (process_type == switches::kRendererProcess) {
++    const islet::State& islet = islet::State::Get();
++    islet::AddIdentity({.timezone = islet.timezone(),
++                        .language = islet.config().language,
++                        .hide_gpu = islet.config().hide_gpu},
++                       *command_line);
+     content::RenderProcessHost* process =
+         content::RenderProcessHost::FromID(child_process_id);
+     if (process) {
+@@ -4131,8 +4138,8 @@ GetPreferredColorScheme(const WebPreferences& web_prefs,
+       !security_principal.IsWebUI()) {
+     preferred_color_scheme = blink::mojom::PreferredColorScheme::kLight;
+   } else {
+-    if (profile.IsIncognitoProfile() && !security_principal.IsWebUI()) {
+-      // Incognito contents follow the device color mode by default.
++    // Islet 的深浅色只影响自己的界面，网页跟随 Mac。
++    if (!security_principal.IsWebUI()) {
+       preferred_color_scheme = ToBlinkPreferredColorScheme(
+           ui::NativeTheme::GetInstanceForWeb()->preferred_color_scheme());
+     } else {

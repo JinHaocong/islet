@@ -1,0 +1,126 @@
+/* Console v2 Quarantine bulk Draft dialogs, scoped to Radix portal roots. */
+/* Bulk Restore/Purge portals share the 1300 confirm scrim; never leave
+   the dialog behind it or mask the keyboard/pointer targets. */
+.nfc-v2-quarantine-bulk-dialog.nfc-v2-dialog[data-state='closed'],
+.nfc-v2-quarantine-bulk-dialog.nfc-v2-dialog[data-state='open'] { z-index:1301; }
+.nfc-v2-quarantine-bulk-dialog {
+  --nfc-bulk-bg:var(--nfc-surface-1,#fff);
+  --nfc-bulk-soft:var(--nfc-surface-2,#f5f5f3);
+  --nfc-bulk-ink:var(--nfc-text,#20201f);
+  --nfc-bulk-muted:var(--nfc-text-muted,#696965);
+  --nfc-bulk-line:var(--nfc-hairline,#eaeae7);
+  --nfc-bulk-accent:var(--nfc-accent,#262625);
+  width:min(94vw,760px);max-width:760px;max-height:min(90dvh,980px);
+  overflow-y:auto;overscroll-behavior:contain;color:var(--nfc-bulk-ink);
+}
+/* The shared maintenance shell (imported later) paints warm paper; bulk Draft
+   dialogs keep the Pure White surface their panels are tuned against. */
+.nfc-v2-dialog.nfc-maintenance-dialog.nfc-v2-quarantine-bulk-dialog { background:var(--nfc-bulk-bg); }
+[data-theme='dark'] .nfc-v2-quarantine-bulk-dialog {
+  --nfc-bulk-bg:var(--nfc-surface-1,#242422);
+  --nfc-bulk-soft:var(--nfc-surface-2,#2d2d2a);
+  --nfc-bulk-ink:var(--nfc-text,#f5f5f2);
+  --nfc-bulk-muted:var(--nfc-text-muted,#b6b6b0);
+  --nfc-bulk-line:var(--nfc-hairline,#383834);
+  --nfc-bulk-accent:var(--nfc-accent,#e9e9e6);
+}
+/* Screenshot-led: on narrow screens the long Purge Preview put the DELETE
+   field and all action buttons below the visible modal scroll viewport.
+   Keep the header + Draft-only actions in view, scroll only the diagnostic body.
+   Restore intentionally retains its pre-existing compact layout. */
+.nfc-quarantine-bulk-purge-modal.nfc-v2-quarantine-bulk-dialog {
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.nfc-quarantine-bulk-purge-modal > .nfc-v2-dialog-heading,
+.nfc-quarantine-bulk-purge-modal > .nfc-v2-confirm-actions {
+  flex:0 0 auto;
+}
+.nfc-quarantine-bulk-purge-modal > .nfc-v2-quarantine-bulk-body {
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;padding:15px 24px 19px;
+}
+.nfc-quarantine-bulk-purge-modal > .nfc-v2-confirm-actions {
+  position:relative;z-index:1;border-top:1px solid var(--nfc-bulk-line);
+  background:var(--nfc-bulk-bg);
+}
+.nfc-v2-quarantine-bulk-dialog .nfc-v2-dialog-heading { align-items:flex-start; }
+.nfc-v2-quarantine-bulk-dialog .nfc-v2-dialog-heading > div { min-width:0;flex:1; }
+.nfc-v2-quarantine-bulk-description { margin:6px 0 0;color:var(--nfc-bulk-muted);
+  font-size:11px;line-height:1.65; }
+.nfc-v2-quarantine-bulk-body { display:grid;gap:14px;min-width:0;padding:7px 0; }
+.nfc-v2-quarantine-bulk-note { display:flex;gap:10px;align-items:flex-start;min-width:0;
+  border:1px solid var(--nfc-bulk-line);border-radius:10px;padding:12px;
+  color:var(--nfc-bulk-ink);background:var(--nfc-bulk-soft);font-size:12px;line-height:1.65; }
+.nfc-v2-quarantine-bulk-note > svg { flex:0 0 auto;margin-top:2px;color:var(--nfc-bulk-accent); }
+.nfc-v2-quarantine-bulk-note > div { min-width:0;overflow-wrap:anywhere; }
+.nfc-v2-quarantine-bulk-note.is-danger { border-color:color-mix(in srgb,#ce4962 62%,var(--nfc-bulk-line)); }
+.nfc-v2-quarantine-bulk-note.is-danger > svg { color:#ce4962; }
+.nfc-v2-quarantine-bulk-note.is-warning { border-color:color-mix(in srgb,#d6a45f 62%,var(--nfc-bulk-line)); }
+.nfc-v2-quarantine-bulk-note.is-success { border-color:color-mix(in srgb,#288f6b 55%,var(--nfc-bulk-line)); }
+.nfc-v2-quarantine-bulk-note p { margin:4px 0 0;color:var(--nfc-bulk-muted); }
+.nfc-v2-quarantine-bulk-copy { margin-top:5px;color:var(--nfc-bulk-muted); }
+.nfc-v2-quarantine-bulk-copy ul { margin:6px 0 0;padding-left:20px; }
+.nfc-v2-quarantine-bulk-copy li { margin:4px 0;overflow-wrap:anywhere; }
+.nfc-v2-quarantine-bulk-dialog code { font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:var(--nfc-bulk-ink);white-space:normal;overflow-wrap:anywhere; }
+.nfc-v2-quarantine-bulk-options { display:grid;gap:9px;min-width:0;border:0;margin:0;padding:0; }
+.nfc-v2-quarantine-bulk-options legend { margin:0 0 10px;font-size:12px;font-weight:700; }
+.nfc-v2-quarantine-bulk-options label { display:flex;align-items:flex-start;gap:10px;
+  min-height:42px;box-sizing:border-box;
+  border:1px solid var(--nfc-bulk-line);border-radius:9px;
+  background:var(--nfc-bulk-bg);padding:11px 12px;
+  cursor:pointer;color:var(--nfc-bulk-ink);font-size:12px;line-height:1.6; }
+.nfc-v2-quarantine-bulk-options label.is-selected { border-color:var(--nfc-bulk-line);
+  background:var(--nfc-bulk-soft); }
+.nfc-v2-quarantine-bulk-options label:focus-within {
+  outline:2px solid var(--nfc-bulk-accent);outline-offset:2px; }
+.nfc-v2-quarantine-bulk-options input { accent-color:var(--nfc-bulk-accent);
+  width:17px;height:17px;flex:0 0 auto;margin-top:1px; }
+.nfc-v2-quarantine-bulk-options:disabled label { opacity:.58;cursor:not-allowed; }
+.nfc-v2-quarantine-bulk-options label:has(input:disabled) {
+  opacity:.58;cursor:not-allowed; }
+.nfc-v2-quarantine-bulk-help { margin:0;color:var(--nfc-bulk-muted);
+  font-size:12px;line-height:1.7;overflow-wrap:anywhere; }
+.nfc-v2-quarantine-bulk-results { display:grid;gap:12px;min-width:0; }
+.nfc-v2-quarantine-bulk-metrics { display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  font-size:11px;line-height:1.6;font-variant-numeric:tabular-nums; }
+.nfc-v2-quarantine-bulk-metrics > span { border:1px solid var(--nfc-bulk-line);
+  border-radius:7px;background:var(--nfc-bulk-soft);padding:4px 8px;font-weight:700; }
+.nfc-v2-quarantine-bulk-metrics > .is-blocked { border-color:#ce4962; }
+.nfc-v2-quarantine-bulk-metrics > .is-allowed { border-color:#288f6b; }
+.nfc-v2-quarantine-bulk-metrics code { color:var(--nfc-bulk-muted); }
+.nfc-v2-quarantine-bulk-blocked { margin:0;padding:11px 12px 11px 28px;
+  border:1px solid #ce4962;border-radius:9px;color:var(--nfc-bulk-ink);background:var(--nfc-bulk-soft);
+  font-size:12px;line-height:1.7; }
+.nfc-v2-quarantine-bulk-blocked li { margin:4px 0;overflow-wrap:anywhere; }
+.nfc-v2-quarantine-bulk-card { display:grid;gap:11px;min-width:0;padding:12px;
+  overflow-wrap:anywhere;
+  border:1px solid var(--nfc-bulk-line);border-radius:10px;background:var(--nfc-bulk-bg);
+  font-size:12px; }
+.nfc-v2-quarantine-bulk-token { display:grid;gap:8px;min-width:0;color:var(--nfc-bulk-ink);
+  font-size:12px;line-height:1.7; }
+.nfc-v2-quarantine-bulk-token input { box-sizing:border-box;width:100%;min-height:42px;
+  border:1px solid var(--nfc-bulk-line);border-radius:9px;
+  background:var(--nfc-bulk-bg);color:var(--nfc-bulk-ink);padding:10px 11px;
+  font:inherit;font-size:12px; }
+.nfc-v2-quarantine-bulk-token input[aria-invalid='true'] { border-color:#ce4962; }
+.nfc-v2-quarantine-bulk-error { color:#bd3e5b;font-size:11px;font-weight:650; }
+[data-theme='dark'] .nfc-v2-quarantine-bulk-error { color:#ffafbf; }
+.nfc-v2-quarantine-bulk-dialog :is(button,input):focus-visible {
+  outline:2px solid var(--nfc-bulk-accent);outline-offset:2px; }
+.nfc-v2-quarantine-bulk-dialog input:disabled { opacity:.58;cursor:not-allowed; }
+@media(max-width:767px) {
+  .nfc-v2-quarantine-bulk-dialog { width:min(96vw,760px);max-height:calc(100dvh - 16px); }
+  .nfc-quarantine-bulk-purge-modal > .nfc-v2-quarantine-bulk-body {
+    padding:14px 18px 16px;
+  }
+  .nfc-v2-quarantine-bulk-dialog .nfc-v2-dialog-heading button {
+    min-width:44px;min-height:44px; }
+  .nfc-v2-quarantine-bulk-dialog .nfc-v2-confirm-actions { flex-wrap:wrap; }
+  .nfc-v2-quarantine-bulk-dialog .nfc-console-button,
+  .nfc-v2-quarantine-bulk-token input { min-height:44px; }
+  .nfc-v2-quarantine-bulk-options label { min-height:48px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nfc-v2-quarantine-bulk-dialog * { animation:none;transition:none;scroll-behavior:auto; }
+}

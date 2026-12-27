@@ -1,0 +1,23 @@
+diff --git a/chrome/browser/chrome_browser_interface_binders_webui_parts_features.cc b/chrome/browser/chrome_browser_interface_binders_webui_parts_features.cc
+index 9e5ff58848ee4a750eaabb9e96a064d790552be5..135c650daa50b5ccd892148512a306b223629e95 100644
+--- a/chrome/browser/chrome_browser_interface_binders_webui_parts_features.cc
++++ b/chrome/browser/chrome_browser_interface_binders_webui_parts_features.cc
+@@ -12,6 +12,8 @@
+ #include "chrome/browser/glic/host/glic_overlay_ui.h"
+ #include "chrome/browser/glic/host/glic_ui.h"
+ #include "chrome/browser/glic/public/glic_enabling.h"
++#include "chrome/browser/islet/page.mojom.h"
++#include "chrome/browser/islet/ui/islet_ui.h"
+ #include "chrome/browser/ui/ui_features.h"
+ #include "chrome/browser/ui/webui/private_ai_internals/private_ai_internals_ui.h"
+ #include "chrome/common/buildflags.h"
+@@ -191,6 +193,9 @@ void PopulateChromeWebUIFrameBindersPartsFeatures(
+       tab_strip_internals::mojom::PageHandlerFactory, TabStripInternalsUI>(map);
+ #endif
+ 
++  RegisterWebUIControllerInterfaceBinder<islet::mojom::PageHandlerFactory,
++                                         islet::IsletUI>(map);
++
+ #if BUILDFLAG(ENTERPRISE_WATERMARK)
+   RegisterWebUIControllerInterfaceBinder<watermark::mojom::PageHandlerFactory,
+                                          WatermarkUI>(map);

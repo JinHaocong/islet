@@ -1,0 +1,141 @@
+diff --git a/chrome/browser/ui/layout_constants.cc b/chrome/browser/ui/layout_constants.cc
+index 01c89d9f34609f6e53cc8a0ca09ca32d7772e714..1f3817c68db6a6b4cb1b708172b14f665e91f14b 100644
+--- a/chrome/browser/ui/layout_constants.cc
++++ b/chrome/browser/ui/layout_constants.cc
+@@ -17,6 +17,7 @@
+ #include "chromeos/constants/chromeos_features.h"
+ #endif
+ 
++// 标签栏和工具栏的尺寸按 Islet 的稿件改过。
+ int GetLayoutConstant(LayoutConstant constant) {
+   const bool touch_ui = ui::TouchUiController::Get()->touch_ui();
+   switch (constant) {
+@@ -54,7 +55,7 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kLocationBarChildInternalSpacing:
+       return touch_ui ? 10 : 4;
+     case LayoutConstant::kLocationBarChildCornerRadius:
+-      return 12;
++      return 8;
+     case LayoutConstant::kLocationBarChipIconSize:
+       return 16;
+     case LayoutConstant::kLocationBarChipPadding:
+@@ -70,9 +71,9 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kLocationBarPageInfoIconDangerousTrailingPadding:
+       return 10;
+     case LayoutConstant::kLocationBarLeadingDecorationEdgePadding:
+-      return 5;
++      return 9;
+     case LayoutConstant::kLocationBarLeadingDecorationInnerPadding:
+-      return 8;
++      return 4;
+     case LayoutConstant::kLocationBarInputIconIndent:
+       return 7;
+     case LayoutConstant::kLocationBarInputTextIndent:
+@@ -82,13 +83,13 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kLocationBarKeywordInputTextIndent:
+       return -9;
+     case LayoutConstant::kLocationBarTrailingDecorationEdgePadding:
+-      return touch_ui ? 3 : 12;
++      return touch_ui ? 3 : 5;
+     case LayoutConstant::kLocationBarTrailingDecorationAimEdgePadding:
+       return 5;
+     case LayoutConstant::kLocationBarTrailingDecorationInnerPadding:
+       return touch_ui ? 3 : 8;
+     case LayoutConstant::kLocationBarHeight:
+-      return touch_ui ? 36 : 34;
++      return touch_ui ? 36 : 33;
+     // LINT.IfChange(LocationBarIconSize)
+     case LayoutConstant::kLocationBarIconSize:
+       return touch_ui ? 20 : 16;
+@@ -100,59 +101,58 @@ int GetLayoutConstant(LayoutConstant constant) {
+     case LayoutConstant::kLocationBarLeadingIconSize:
+       return GetLayoutConstant(LayoutConstant::kLocationBarIconSize);
+     case LayoutConstant::kLocationBarTrailingIconSize:
+-      return 20;
++      return 15;
+     case LayoutConstant::kNewTabButtonLeadingMargin:
+       return 0;
+     case LayoutConstant::kStarRatingIconSize:
+       return 14;
+     case LayoutConstant::kTabAfterTitlePadding:
+-      return touch_ui ? 8 : 4;
++      return 6;
+     case LayoutConstant::kTabAlertIndicatorCaptureIconWidth:
+       return 16;
+     case LayoutConstant::kTabAlertIndicatorIconWidth:
+       return touch_ui ? 12 : 16;
+     case LayoutConstant::kTabCloseButtonSize:
+-      return touch_ui ? 24 : (features::IsRoundedIconsEnabled() ? 14 : 16);
++      return 13;
+     case LayoutConstant::kTabHeight:
+-      return 34 + GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap);
++      return 33 + GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap);
+     case LayoutConstant::kTabStripHeight:
+       return GetLayoutConstant(LayoutConstant::kTabHeight) +
+              GetLayoutConstant(LayoutConstant::kTabStripPadding);
+     case LayoutConstant::kTabStripPadding:
+-      return 6;
++      return 7;
+     case LayoutConstant::kTabSeparatorHeight:
+       return touch_ui ? 24 : 20;
+     case LayoutConstant::kTabPreTitlePadding:
+-      return 8;
++      return 7;
+     case LayoutConstant::kTabVerticalPadding:
+       return 6;
+     case LayoutConstant::kTabHorizontalPadding:
+-      return 8;
++      return 12;
+     case LayoutConstant::kTabStackDistance:
+       return touch_ui ? 4 : 6;
+     case LayoutConstant::kTabstripToolbarOverlap:
+       return 1;
+     case LayoutConstant::kToolbarButtonHeight:
+-      return touch_ui ? 48 : 34;
++      return 31;
+     case LayoutConstant::kToolbarButtonIconSize:
+-      return touch_ui ? kDefaultTouchableIconSize
+-                      : kDefaultIconSizeChromeRefresh;
++      return 17;
+     case LayoutConstant::kToolbarDividerCornerRadius:
+       return 1;
+     case LayoutConstant::kToolbarDividerHeight:
+       return touch_ui ? 20 : 16;
+     case LayoutConstant::kToolbarDividerSpacing:
+-      return 9;
++      return 7;
+     case LayoutConstant::kToolbarDividerWidth:
+-      return 2;
++      return 1;
+     case LayoutConstant::kToolbarElementPadding:
+       return touch_ui ? 0 : 4;
+     case LayoutConstant::kToolbarIconDefaultMargin:
+-      return touch_ui ? 0 : 2;
++      return 4;
+     case LayoutConstant::kToolbarButtonRefreshExpandedMargin:
+       return 5;
+     case LayoutConstant::kLocationBarMargin:
+-      return touch_ui ? 12 : 9;
++      return 10;
+     case LayoutConstant::kSidePanelInset:
+       return 8;
+     case LayoutConstant::kPageInfoIconSize:
+@@ -218,7 +218,7 @@ gfx::Insets GetLayoutInsets(LayoutInset inset) {
+       return touch_ui ? gfx::Insets::VH(5, 10)
+                       : (features::IsPageActionsElevatedToolbarEnabled()
+                              ? gfx::Insets::VH(3, 3)
+-                             : gfx::Insets::VH(2, 2));
++                             : gfx::Insets::VH(6, 6));
+ 
+     case TOOLBAR_ACTION_VIEW: {
+       // TODO(afakhry): Unify all toolbar button sizes on all platforms.
+@@ -250,7 +250,8 @@ gfx::Insets GetLayoutInsets(LayoutInset inset) {
+       }
+ 
+     case TOOLBAR_INTERIOR_MARGIN:
+-      return touch_ui ? gfx::Insets::VH(4, 0) : gfx::Insets::VH(6, 6);
++      // 地址栏上下各留 8，含底部分隔线共 50。
++      return gfx::Insets::VH(8, 12);
+ 
+     case WEBUI_TAB_STRIP_TOOLBAR_INTERIOR_MARGIN:
+       return gfx::Insets::VH(4, 0);

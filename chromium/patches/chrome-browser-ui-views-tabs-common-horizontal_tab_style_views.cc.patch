@@ -1,0 +1,42 @@
+diff --git a/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc b/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
+index eb4c423198c59c28f268c300344dbddab253f854..2ea132adfc4f7b343f774537922860e500f87c06 100644
+--- a/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
++++ b/chrome/browser/ui/views/tabs/common/horizontal_tab_style_views.cc
+@@ -96,18 +96,13 @@ SkPath HorizontalTabStyleViews::GetPath(TabStyle::PathType path_type,
+     float bottom_right_corner_radius = content_corner_radius;
+     float tab_height = GetLayoutConstant(LayoutConstant::kTabHeight) * scale;
+ 
+-    // The hit test extends the full height to make it easier to select tabs.
++    // Islet 悬停的标签与当前标签形状相同，一直到工具栏。
+     if (path_type != TabStyle::PathType::kHitTest) {
+-      tab_height -= GetLayoutConstant(LayoutConstant::kTabStripPadding) * scale;
+       tab_height -=
+           GetLayoutConstant(LayoutConstant::kTabstripToolbarOverlap) * scale;
+     }
+-
+-    // Don't round the bottom corners to avoid creating dead space between tabs.
+-    if (path_type == TabStyle::PathType::kHitTest) {
+-      bottom_left_corner_radius = 0;
+-      bottom_right_corner_radius = 0;
+-    }
++    bottom_left_corner_radius = 0;
++    bottom_right_corner_radius = 0;
+ 
+     float left = aligned_bounds.x() + extension_corner_radius;
+     float top = aligned_bounds.y() +
+@@ -534,10 +529,11 @@ TabStyle::SeparatorOpacities HorizontalTabStyleViews::GetSeparatorOpacities(
+ 
+ float HorizontalTabStyleViews::GetSeparatorOpacity(bool for_layout,
+                                                    bool leading) const {
+-  // Do not show separators if the tab strip is in a decluttered state.
+-  if (features::IsTabStripDeclutterEnabled() &&
+-      delegate_->GetTabCount() >=
+-          TabStyle::kTabStripDeclutterMinTabsForSeparatorHide) {
++  // 仅在相邻标签之间绘制分隔线。
++  if (!delegate_->GetAdjacentTab(leading) ||
++      (features::IsTabStripDeclutterEnabled() &&
++       delegate_->GetTabCount() >=
++           TabStyle::kTabStripDeclutterMinTabsForSeparatorHide)) {
+     return 0.0f;
+   }
+ 

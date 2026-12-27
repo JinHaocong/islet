@@ -1,0 +1,31 @@
+.islet-panel > .islet-popover { background: var(--islet-bar); color: var(--islet-ink); font: 13px/1.45 var(--islet-ui); }
+.islet-panel .islet-environment { padding: 0 18px; }
+.islet-environment header { display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--islet-rule); }
+.islet-environment header strong { font-size: 17px; font-weight: 600; }
+.islet-environment header .islet-icon { color: var(--islet-ink); background: var(--islet-soft); }
+.islet-environment header .islet-icon:hover { background: var(--islet-selected); }
+.islet-environment header small { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.islet-environment small::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--islet-dim); }
+.islet-environment [data-status='pass']::before { background: var(--islet-success); }
+.islet-environment [data-status='fail']::before { background: var(--studio-danger-ink); }
+.islet-env-row {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 43px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid var(--islet-light);
+  background: none;
+  color: var(--islet-grey);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.islet-env-row strong { color: var(--islet-ink); font-weight: 500; text-align: end; overflow-wrap: anywhere; }
+.islet-env-row:hover { background: var(--islet-soft); box-shadow: 7px 0 var(--islet-soft), -7px 0 var(--islet-soft); }
+.islet-env-row:hover svg:last-child { color: var(--islet-ink); transform: translateX(2px); }
+.islet-environment footer { padding: 12px 0; border: none; }
+.islet-panel .islet-environment footer .nfc-console-button-sm { height: 35px; padding: 0 16px; font-size: 13px; font-weight: 500; box-shadow: none; }

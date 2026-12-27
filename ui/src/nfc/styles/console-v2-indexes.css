@@ -1,0 +1,128 @@
+/* Console v2 Index roots — semantic list/inspector without Ant Design. */
+.nfc-v2-indexes-page {
+  --nfc-idx-bg:var(--v2-paper,#ffffff);
+  --nfc-idx-soft:var(--v2-canvas,#f7f7f5);
+  --nfc-idx-text:var(--v2-text,#20201f);
+  --nfc-idx-muted:var(--v2-muted,#62625e);
+  --nfc-idx-line:var(--v2-line,#eaeae7);
+  --nfc-idx-accent:var(--v2-indigo,#262625);
+  /* v056 still paints mobile list and card via this inherited token.
+     Scope its surface to the Indexes page's own Pure White paper. */
+  --nfc-w2-surface:var(--nfc-idx-bg);
+}
+.nfc-v2-indexes-page > .nfc-page-header { margin-bottom:20px; }
+.nfc-v2-shell .nfc-v2-indexes-page .nfc-data-panel-body {
+  padding:0;overflow:hidden;border:1px solid var(--nfc-idx-line);
+  border-radius:13px;background:var(--nfc-idx-bg);box-shadow:var(--v2-shadow);
+}
+.nfc-v2-indexes-table-scroll { width:100%;max-width:100%;overflow-x:auto;scrollbar-width:thin; }
+.nfc-v2-indexes-table { width:100%;min-width:818px;border-collapse:collapse;table-layout:fixed;
+  color:var(--nfc-idx-text);font-size:12px;line-height:1.6; }
+.nfc-v2-indexes-table thead th { background:var(--nfc-idx-soft);
+  border-bottom:1px solid var(--nfc-idx-line);padding:13px 12px;
+  color:var(--nfc-idx-muted);font-size:11px;font-weight:700;text-align:left; }
+.nfc-v2-indexes-table th:nth-child(1) { width:26%; }
+.nfc-v2-indexes-table th:nth-child(2) { width:11%; }
+.nfc-v2-indexes-table th:nth-child(3),.nfc-v2-indexes-table th:nth-child(4) { width:7%; }
+.nfc-v2-indexes-table th:nth-child(5) { width:16%; }
+.nfc-v2-indexes-table th:nth-child(6) { width:13%; }
+.nfc-v2-indexes-table th:nth-child(7) { width:20%; }
+.nfc-v2-indexes-table :is(th, td):is(:nth-child(3), :nth-child(4)) { text-align:end;font-variant-numeric:tabular-nums; }
+.nfc-v2-indexes-table :is(td:nth-child(5), td:nth-child(6)) { overflow-wrap:anywhere; }
+.nfc-v2-indexes-table td { border-bottom:1px solid var(--nfc-idx-line);
+  padding:13px 12px;vertical-align:middle;min-width:0; }
+.nfc-v2-indexes-table tbody tr:last-child td { border-bottom:0; }
+.nfc-v2-indexes-table tbody tr:hover { background:color-mix(in srgb,var(--nfc-idx-soft) 72%,transparent); }
+.nfc-v2-indexes-table tbody tr:focus-within { background:var(--nfc-idx-soft); }
+.nfc-v2-indexes-page .nfc-index-record-summary > span { display:inline-flex;align-items:center;gap:6px; }
+.nfc-v2-indexes-page .nfc-index-record-summary > span > svg { flex:none;color:var(--nfc-tint); }
+.nfc-v2-indexes-page .nfc-index-record-summary strong { font-variant-numeric:tabular-nums; }
+.nfc-v2-indexes-table .nfc-path-cell,.nfc-v2-indexes-mobile .nfc-index-mobile-path {
+  display:flex;align-items:flex-start;gap:8px;min-width:0; }
+.nfc-v2-indexes-table .nfc-path-cell > svg,
+.nfc-v2-indexes-mobile .nfc-index-mobile-path > svg { flex:0 0 auto;color:var(--nfc-idx-accent); }
+.nfc-v2-indexes-table .nfc-code-path,.nfc-v2-indexes-mobile .nfc-code-path {
+  min-width:0;max-width:100%;overflow-wrap:anywhere; }
+.nfc-v2-index-actions { display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0; }
+.nfc-v2-index-actions > span { display:inline-flex; }
+.nfc-v2-index-actions .nfc-console-button { padding-inline:8px; }
+.nfc-v2-indexes-page .nfc-console-pagination { border-top:1px solid var(--nfc-idx-line);
+  padding:13px 16px; }
+.nfc-v2-indexes-loading,.nfc-v2-indexes-error { text-align:center;
+  padding:30px 17px;color:var(--nfc-idx-muted);font-size:12px;line-height:1.75; }
+.nfc-v2-indexes-error strong { color:var(--nfc-idx-text);font-size:14px; }
+.nfc-v2-indexes-error p { margin:8px 0 14px; }
+.nfc-v2-indexes-mobile { display:grid;gap:11px;padding:11px; }
+.nfc-v2-indexes-mobile .nfc-index-mobile-card { background:var(--nfc-idx-bg);
+  border:1px solid var(--nfc-idx-line);border-radius:11px;min-width:0; }
+.nfc-v2-indexes-mobile .nfc-index-mobile-card:focus-within { border-color:var(--nfc-tint-line); }
+@media (prefers-reduced-motion: no-preference) {
+  .nfc-v2-indexes-table tbody tr { transition:background-color 140ms ease; }
+}
+.nfc-v2-indexes-page :is(button,select,input):focus-visible {
+  outline:2px solid var(--nfc-idx-accent);outline-offset:2px;
+}
+[data-theme='dark'] .nfc-v2-indexes-page {
+  --nfc-idx-bg:var(--v2-paper,#242422);
+  --nfc-idx-soft:var(--v2-canvas,#171716);
+  --nfc-idx-text:var(--v2-text,#f5f5f2);
+  --nfc-idx-muted:var(--v2-muted,#bebeba);
+  --nfc-idx-line:var(--v2-line,#383834);
+  --nfc-idx-accent:var(--v2-indigo,#e9e9e6);
+}
+/* Create is a base-layer dialog (1100/1101), not a 1300 destructive confirm.
+   Its nested DirectoryPicker (1200/1201) and favorite confirm (1300/1301)
+   must stay above it, including while scrolling or using keyboard focus. */
+.nfc-v2-index-create-dialog {
+  --nfc-idx-form-bg:var(--nfc-surface-1,#ffffff);
+  --nfc-idx-form-ink:var(--nfc-text,#20201f);
+  --nfc-idx-form-muted:var(--nfc-text-muted,#62625e);
+  --nfc-idx-form-line:var(--nfc-hairline,#eaeae7);
+  --nfc-idx-form-accent:var(--nfc-accent,#262625);
+  width:min(94vw,640px);max-width:640px;max-height:min(88dvh,830px);overflow-y:auto;
+  color:var(--nfc-idx-form-ink);
+}
+[data-theme='dark'] .nfc-v2-index-create-dialog {
+  --nfc-idx-form-bg:var(--nfc-surface-1,#242422);
+  --nfc-idx-form-ink:var(--nfc-text,#f5f5f2);
+  --nfc-idx-form-muted:var(--nfc-text-muted,#bebeba);
+  --nfc-idx-form-line:var(--nfc-hairline,#383834);
+  --nfc-idx-form-accent:var(--nfc-accent,#e9e9e6);
+}
+.nfc-v2-index-create-dialog .nfc-v2-dialog-heading { align-items:flex-start; }
+.nfc-v2-index-create-dialog .nfc-v2-dialog-heading > div { flex:1;min-width:0; }
+.nfc-v2-index-dialog-subtitle { color:var(--nfc-idx-form-muted);
+  font-size:11px;line-height:1.65;margin:6px 0 0; }
+/* The base dialog intentionally has padding:0. The create form must own
+   its own gutters; otherwise the label, picker, and note touch the modal rim. */
+.nfc-v2-index-form { display:grid;gap:12px;min-width:0;margin:0;padding:20px 24px 0; }
+.nfc-v2-index-form > .nfc-v2-confirm-actions {
+  margin:6px -24px 0;
+  padding:17px 24px 22px;
+}
+.nfc-v2-index-form-label { color:var(--nfc-idx-form-ink);font-size:12px;font-weight:700; }
+.nfc-v2-index-form .nfc-v2-directory-picker { min-width:0; }
+.nfc-v2-index-form .nfc-form-note { font-size:11px;line-height:1.7;
+  color:var(--nfc-idx-form-muted);margin:0; }
+.nfc-v2-index-field-error { color:#c14158;font-size:11px;margin:0; }
+[data-theme='dark'] .nfc-v2-index-field-error { color:#ffa8b6; }
+.nfc-v2-index-create-dialog :is(button,input,textarea):focus-visible {
+  outline:2px solid var(--nfc-idx-form-accent);outline-offset:2px;
+}
+@media(max-width:767px) {
+  .nfc-v2-indexes-mobile .nfc-row-actions { flex-wrap:wrap; }
+  .nfc-v2-indexes-page .nfc-console-button,
+  .nfc-v2-indexes-page .nfc-console-pagination :is(button,select),
+  .nfc-v2-index-create-dialog .nfc-console-button { min-height:44px; }
+  .nfc-v2-index-create-dialog { width:min(96vw,640px);max-height:92dvh; }
+  .nfc-v2-index-form { padding:18px 18px 0; }
+  .nfc-v2-index-form > .nfc-v2-confirm-actions {
+    margin-inline:-18px;
+    padding:15px 18px 19px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nfc-v2-indexes-page *, .nfc-v2-index-create-dialog * {
+    animation:none;transition:none;scroll-behavior:auto;
+  }
+}

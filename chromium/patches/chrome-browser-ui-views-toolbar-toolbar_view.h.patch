@@ -1,0 +1,36 @@
+diff --git a/chrome/browser/ui/views/toolbar/toolbar_view.h b/chrome/browser/ui/views/toolbar/toolbar_view.h
+index be2907861d483b48576a7c7e87f8c9cc59840afc..8d74b634673d413998b484d0893bed22a48f325c 100644
+--- a/chrome/browser/ui/views/toolbar/toolbar_view.h
++++ b/chrome/browser/ui/views/toolbar/toolbar_view.h
+@@ -69,6 +69,12 @@ class ToolbarDivider;
+ class OverflowButton;
+ class PerformanceInterventionButton;
+ 
++namespace islet {
++class EnvironmentButton;
++class Panels;
++class SetupMode;
++}  // namespace islet
++
+ namespace views {
+ class FlexLayout;
+ class LabelButton;
+@@ -177,6 +183,7 @@ class ToolbarView : public views::AccessiblePaneView,
+   void RecordHitTestMetrics(bool is_caption_area);
+ 
+   // Accessors.
++  islet::Panels* islet_panels() const { return islet_panels_.get(); }
+   BrowserWindowInterface* browser() const { return browser_; }
+   views::Button* GetChromeLabsButton() const;
+   ExtensionsToolbarDesktop* extensions_container_for_testing() const {
+@@ -414,6 +421,10 @@ class ToolbarView : public views::AccessiblePaneView,
+   raw_ptr<MediaToolbarButton> media_button_ = nullptr;
+   raw_ptr<BrowserAppMenuButton> app_menu_button_ = nullptr;
+ 
++  std::unique_ptr<islet::Panels> islet_panels_;
++  raw_ptr<islet::EnvironmentButton> islet_environment_ = nullptr;
++  std::unique_ptr<islet::SetupMode> islet_setup_;
++
+   // The button currently holding the lock to be shown/hidden.
+   raw_ptr<glic::GlicButtonInterface> locked_expansion_button_ = nullptr;
+   raw_ptr<GlicAndActorButtonsContainer> glic_actor_button_container_ = nullptr;

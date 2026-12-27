@@ -1,0 +1,12 @@
+diff --git a/chrome/browser/ui/views/omnibox/BUILD.gn b/chrome/browser/ui/views/omnibox/BUILD.gn
+index 054c00d691b2b03096849cd19655d8ac71cd7642..8dfa9207143b1e5acd2886209d862a5ae9baf1b7 100644
+--- a/chrome/browser/ui/views/omnibox/BUILD.gn
++++ b/chrome/browser/ui/views/omnibox/BUILD.gn
+@@ -307,6 +307,7 @@ source_set("test_support") {
+     ":omnibox",
+     "//base",
+     "//chrome/browser/autocomplete",
++    "//chrome/browser/islet",
+     "//chrome/browser/themes",
+     "//chrome/browser/themes:test_support",
+     "//chrome/browser/ui/color:color_headers",

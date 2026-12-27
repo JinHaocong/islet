@@ -1,0 +1,298 @@
+/* 侧栏跟随 Islet 主题，中央会话的深色底与 xterm 共用。 */
+.islet-claude.nfc-file-workspace {
+  --library-bg: #f5f4ef;
+  --library-folder: #5c5b55;
+  --library-title: #4d4c45;
+  --library-current: #e5e3dc;
+  --islet-terminal-bg: #191918;
+  --islet-terminal-ink: #edede8;
+  min-height: 0;
+  font: 13px/1.45 var(--islet-ui, var(--studio-font));
+  color: var(--islet-ink);
+}
+[data-theme='dark'] .islet-claude.nfc-file-workspace {
+  --library-bg: var(--islet-paper);
+  --library-folder: var(--islet-grey);
+  --library-title: #d1d0ca;
+  --library-current: var(--islet-selected);
+}
+.islet-chat-layout { display: flex; height: 100%; min-height: 0; position: relative; }
+.islet-chat-layout > :is(aside, section) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border: 0;
+}
+.islet-chat-layout svg { flex: none; }
+.islet-chat-layout .islet-chat-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0;
+  background: none;
+  color: var(--islet-grey);
+  cursor: pointer;
+}
+.islet-chat-icon:hover, .islet-library :is(button, summary):hover { background: var(--islet-selected); }
+.islet-chat-layout :is(button, summary):focus-visible { outline: 2px solid var(--islet-accent); outline-offset: 1px; }
+.islet-chat-layout :is(.islet-library-head, .islet-details-head, .nfc-file-workspace-toolbar, footer) {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.islet-chat-layout h2 { font: inherit; font-size: 14px; font-weight: 580; margin: 0; }
+.islet-chat-layout .nfc-status-badge {
+  flex: none;
+  min-height: 0;
+  padding: 0;
+  gap: 8px;
+  color: var(--islet-grey);
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  font: 500 12.5px/1.4 var(--islet-ui, var(--studio-font));
+  white-space: nowrap;
+}
+.islet-chat-layout .nfc-status-dot { width: 6px; height: 6px; background: currentColor; }
+.islet-chat-layout .nfc-status-warning { color: var(--islet-accent); }
+.islet-chat-layout :is(.nfc-status-info, .nfc-status-success) { color: var(--islet-success); }
+
+/* 项目分组可以折叠。插画跟随列表滚动，避免会话多时文字盖住插画。 */
+.islet-chat-layout .nfc-file-workspace-rail {
+  flex: 0 0 var(--islet-left);
+  container: islet-rail / inline-size;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--library-bg);
+}
+.islet-library-head { height: 72px; padding: 0 13px 0 20px; justify-content: space-between; }
+.islet-library-head .islet-wordmark { font-size: 43px; translate: 0 3px; }
+.islet-chat-layout .nfc-console-button.islet-new-session {
+  flex: none;
+  width: auto;
+  height: 37px;
+  min-height: 37px;
+  margin: 0 15px;
+  padding-block: 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 550;
+  background: var(--islet-ink);
+  color: var(--islet-paper);
+}
+.islet-library {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 25px 13px 21px;
+}
+.islet-library details { flex: none; }
+.islet-library details + details { margin-top: 22px; }
+.islet-library :is(summary, button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 10px 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--library-title);
+  font: inherit;
+  font-weight: 450;
+  text-align: start;
+  gap: 6px;
+  height: 37px;
+  cursor: pointer;
+}
+.islet-library summary {
+  height: 28px;
+  margin-block: -5px 5px;
+  padding: 0 9px;
+  gap: 9px;
+  font-weight: 550;
+  color: var(--library-folder);
+  list-style: none;
+}
+.islet-library summary::-webkit-details-marker { display: none; }
+.islet-library summary svg:last-child { margin-inline-start: auto; color: var(--islet-dim); }
+.islet-library details:not([open]) summary svg:last-child { rotate: -90deg; }
+.islet-library span, .islet-chat-project > span, .islet-chat-layout .nfc-file-workspace-toolbar h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.islet-library button[aria-current] { background: var(--library-current); color: var(--islet-ink); font-weight: 500; }
+.islet-library button small { flex: none; color: var(--islet-grey); font-weight: 400; white-space: nowrap; }
+.islet-library .islet-tab-dot { width: 7px; height: 7px; background: var(--islet-accent); }
+.islet-library .islet-tab-dot[data-state='running'] { background: var(--islet-success); }
+.islet-library-art {
+  width: 103%;
+  align-self: center;
+  margin-top: auto;
+  padding-top: 24px;
+  opacity: .29;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+[data-theme='dark'] .islet-library-art { mix-blend-mode: screen; }
+.islet-library-foot {
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--islet-rule);
+  gap: 7px;
+  color: var(--islet-grey);
+  font-size: 11.5px;
+}
+@container islet-rail (width < 241px) {
+  .islet-library { padding-inline: 10px; }
+  .islet-library button { padding-inline: 12px 7px; }
+}
+
+/* 按终端实际可用宽度缩减次要文字，两侧面板可独立开关。 */
+.islet-chat-layout .nfc-file-workspace-center {
+  flex: 1;
+  container: islet-console / inline-size;
+  background: var(--islet-terminal-bg);
+  color: var(--islet-terminal-ink);
+}
+.islet-claude .nfc-file-workspace-center > .nfc-file-workspace-toolbar {
+  height: 57px;
+  padding: 0 14px 0 21px;
+  gap: 12px;
+  background: #20201e;
+  color: #f4f3ec;
+  border-bottom: 1px solid #ffffff1c;
+}
+.islet-chat-layout .nfc-file-workspace-toolbar h2 { flex: 1; min-width: 0; }
+.islet-chat-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 33%;
+  color: #b8b8b0;
+  font: 12px var(--islet-mono, monospace);
+}
+.islet-chat-separator { width: 1px; height: 16px; margin-inline-start: 4px; background: #ffffff29; }
+.nfc-file-workspace-toolbar .islet-chat-icon { color: inherit; }
+.nfc-file-workspace-toolbar .islet-chat-icon:hover { background: #ffffff15; }
+.islet-chat-layout .nfc-file-workspace-toolbar .nfc-status-badge { color: #c8c7c1; font-size: 12px; }
+.islet-chat-layout .nfc-file-workspace-toolbar .nfc-status-warning { color: #f3a272; }
+.islet-chat-layout .nfc-file-workspace-toolbar :is(.nfc-status-info, .nfc-status-success) { color: #8ad0a7; }
+.islet-chat-layout .islet-terminal { min-width: 0; }
+.islet-chat-layout .islet-terminal.is-live {
+  --inset-start: 24px;
+  --inset-end: 18px;
+  padding: 22px var(--inset-end) 12px var(--inset-start);
+  color-scheme: dark;
+}
+.islet-terminal.is-live > div { overflow: hidden; }
+.islet-terminal.is-live .xterm-screen { font-variant-ligatures: none; }
+.islet-chat-layout .islet-terminal .dim { color: #b8b6ad; }
+.islet-chat-layout .islet-halt { margin-inline: auto; font-family: var(--studio-font); }
+.islet-chat-layout .islet-halt p { color: #b8b6ad; }
+.islet-chat-foot {
+  gap: 21px;
+  padding: 6px 21px;
+  min-height: 43px;
+  border-top: 1px solid #ffffff1c;
+  background: #20201e;
+  color: #b8b6ad;
+  font-size: 11.5px;
+}
+.islet-chat-foot span { display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
+.islet-chat-foot span:last-child { margin-inline-start: auto; color: #a7a69d; }
+@container islet-console (width < 660px) {
+  .islet-chat-foot span:last-child { display: none; }
+}
+@container islet-console (width < 495px) {
+  .islet-chat-project, .islet-chat-separator { display: none; }
+  .islet-claude .nfc-file-workspace-center > .nfc-file-workspace-toolbar { padding-inline: 10px; gap: 8px; }
+  .islet-chat-layout .islet-terminal.is-live { padding: 12px 8px 8px 12px; }
+  .islet-chat-foot { gap: 8px; padding-inline: 12px; flex-wrap: wrap; }
+  .islet-chat-layout .islet-notice { flex-wrap: wrap; }
+}
+
+/* 会话详情 */
+.islet-chat-layout .nfc-file-workspace-inspector {
+  flex: 0 0 var(--islet-right);
+  background: var(--islet-bar);
+}
+.islet-details-head {
+  justify-content: space-between;
+  height: 57px;
+  padding-inline: 21px 13px;
+  border-bottom: 1px solid var(--islet-rule);
+}
+.islet-details-body { flex: 1; overflow-y: auto; padding: 0 21px; overscroll-behavior: contain; }
+.islet-chat-folder { display: flex; align-items: center; gap: 11px; padding: 22px 0 24px; border-bottom: 1px solid var(--islet-rule); }
+.islet-chat-folder > svg {
+  box-sizing: content-box;
+  padding: 8px;
+  background: var(--islet-soft);
+  border: 1px solid var(--islet-light);
+  border-radius: 10px;
+}
+.islet-chat-folder > div { min-width: 0; overflow-wrap: anywhere; }
+.islet-chat-folder strong { font-size: 14px; font-weight: 600; }
+.islet-chat-folder code { display: block; margin-top: 3px; font: 11.5px var(--islet-mono, monospace); color: var(--islet-grey); }
+.islet-details-body dl { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--islet-rule); }
+.islet-details-body dl > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; }
+.islet-details-body dl > div:nth-child(4) { margin-top: 10px; padding-top: 21px; border-top: 1px solid var(--islet-rule); }
+.islet-details-body dt { flex: none; color: var(--islet-grey); }
+.islet-details-body dd { margin: 0; font-weight: 500; text-align: end; overflow-wrap: anywhere; }
+.islet-details-body p { display: flex; gap: 7px; margin: 17px 0; color: var(--islet-grey); font-size: 12px; line-height: 1.7; }
+.islet-details-body p svg { margin-top: 3px; }
+.islet-details-actions { gap: 10px; min-height: 68px; padding: 8px 18px; border-top: 1px solid var(--islet-rule); }
+.islet-details-actions .nfc-console-button.nfc-console-button-sm {
+  flex: auto;
+  height: 35px;
+  min-height: 35px;
+  padding: 0 8px;
+  background: var(--islet-surface);
+  color: var(--islet-ink);
+  border: 1px solid var(--islet-border);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px #26201407;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.islet-details-actions .nfc-console-button.nfc-console-button-sm:hover:enabled { background: var(--islet-selected); }
+:lang(en) .islet-details-actions { padding-inline: 10px; gap: 6px; }
+
+/* 视口不含约 90px 的标签和地址栏。 */
+@media (max-height: 730px) { .islet-library-art { width: 90%; } }
+@media (max-height: 660px) {
+  .islet-library details + details { margin-top: 14px; }
+  .islet-library-art { display: none; }
+  .islet-chat-foot { min-height: 38px; }
+  .islet-details-body dl > div { padding-block: 8px; }
+  .islet-details-body dl > div:nth-child(4) { padding-top: 15px; }
+  .islet-chat-folder { padding-block: 16px; }
+}
+@media (max-width: 1100px) {
+  .islet-chat-foot span:last-child { display: none; }
+}
+@media (max-width: 760px) {
+  .islet-chat-project { display: none; }
+}
+@media (max-width: 575px) {
+  .islet-chat-layout .nfc-file-workspace-inspector, .islet-chat-layout .nfc-file-workspace-rail {
+    position: absolute;
+    inset-block: 0;
+    z-index: 2;
+    box-shadow: 0 10px 38px #0003;
+  }
+  .islet-chat-layout .nfc-file-workspace-inspector { inset-inline-end: 0; width: 257px; }
+  .islet-chat-layout .nfc-file-workspace-rail { inset-inline-start: 0; width: 220px; }
+}

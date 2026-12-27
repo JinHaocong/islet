@@ -1,0 +1,14 @@
+diff --git a/ui/color/BUILD.gn b/ui/color/BUILD.gn
+index 4535fc502ddc9b5498d50f710bdc4a09ed1cb199..d2a924362affdbad973b58bbfdda329cf719eb21 100644
+--- a/ui/color/BUILD.gn
++++ b/ui/color/BUILD.gn
+@@ -192,6 +192,9 @@ component("mixers") {
+     "native_color_mixers.h",
+     "ref_color_mixer.cc",
+     "ref_color_mixer.h",
++    "islet_color_mixer.cc",
++    "islet_color_mixer.h",
++    "islet_palette.h",
+     "sys_color_mixer.cc",
+     "sys_color_mixer.h",
+     "ui_color_mixer.cc",
